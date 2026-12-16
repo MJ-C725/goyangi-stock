@@ -65,6 +65,8 @@ main{padding:14px 0 120px}
 .log th{font-size:13px;color:var(--mut);font-weight:600}
 .plus{color:var(--ok);font-weight:700}.minus{color:var(--out);font-weight:700}
 /* compact */
+.setr{display:grid;grid-template-columns:minmax(0,1fr) 3.9em minmax(0,1fr) 3.9em auto auto;gap:3px;align-items:center;margin-bottom:6px}.setr input{min-height:34px;padding:4px 5px;font-size:13px}.setr button{min-height:34px;padding:0 6px;font-size:12px}.setr small{grid-column:1/-1;font-size:11px;margin-top:-2px}.seth{font-size:11px;color:var(--mut);margin-bottom:0}
+.cw{display:flex;gap:4px}.cw input{flex:1}.cw button{flex:none;font-size:12px;padding:0 8px}
 .t-off{color:var(--mut);background:color-mix(in srgb,var(--mut) 16%,transparent)}.it.offi{opacity:.6}
 .selbar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:20;display:flex;gap:6px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 10px;box-shadow:0 8px 30px rgba(0,0,0,.25);flex-wrap:wrap;max-width:calc(100vw - 16px)}.selbar span{font-weight:700;font-size:14px;padding:0 4px}
 .selm .it{cursor:pointer}.selm .it .qty{pointer-events:none;opacity:.4}.it.sel{outline:3px solid var(--a);outline-offset:-1px;background:color-mix(in srgb,var(--a) 12%,var(--card))}
@@ -131,7 +133,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
   <button id="tpBtn" class="pri" hidden>토스 확인 필요</button>
   <button id="csBtn" style="background:rgba(255,255,255,.6);border:0">위탁 정산</button>
   <button id="tossBtn" hidden style="background:rgba(255,255,255,.6);border:0">토스 판매 반영</button>
-  <button class="pri" id="addBtn">+ 품목 추가</button>
+  <button id="setBtn">설정</button><button class="pri" id="addBtn">+ 품목 추가</button>
  </div>
  <div class="stats" id="stats">
   <button class="st" data-f="all"><b id="sAll">–</b><span>전체 품목</span></button>
@@ -177,10 +179,10 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
  <h2 id="edTitle">품목 추가</h2>
  <div class="seg" id="edCat"><button type="button" data-c="소품">소품</button><button type="button" data-c="위탁">위탁</button><button type="button" data-c="카페">카페 재료</button></div>
  <label>이름<input id="fName" required></label>
- <div class="row"><label>분류<input id="fGroup" list="grpList" placeholder="예: 문구, 식기, 키링"><datalist id="grpList"></datalist></label><label id="lVendor">거래처<input id="fVendor"></label></div>
+ <div class="row"><label id="lRule">분류<select id="fRule"></select></label><label id="lGroup">분류<input id="fGroup" list="grpList" placeholder="예: 유제품, 포장재"><datalist id="grpList"></datalist></label><label id="lVendor">거래처<input id="fVendor"></label></div>
  <div class="row"><label>현재 수량<input id="fQty" type="number" inputmode="decimal" step="any" value="0"></label><label>최소 재고 (이하면 부족 표시)<input id="fMin" type="number" inputmode="decimal" step="any" min="0"></label></div>
  <div class="row"><label>단위<input id="fUnit" placeholder="개, 팩, 봉, kg"></label><label>판매가 / 단가 (원)<input id="fPrice" type="number" inputmode="numeric" min="0"></label></div>
- <div class="row"><label>코드 / 바코드<input id="fCode"></label><label>보관 위치<input id="fPlace"></label></div>
+ <div class="row"><label>코드 / 바코드<span class="cw"><input id="fCode"><button type="button" id="fAuto">자동 생성</button></span></label><label>보관 위치<input id="fPlace"></label></div>
  <label>메모<input id="fMemo"></label>
  <div class="acts"><button type="button" class="danger" id="edDel" hidden>삭제</button><span style="flex:1"></span><button type="button" id="edCancel">취소</button><button class="pri" type="submit">저장</button></div>
 </form></dialog>
@@ -193,6 +195,14 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
  <details><summary class="sub">파일 대신 붙여넣기</summary><textarea id="tsText" rows="4" placeholder="엑셀에서 '상품 주문 합계' 표를 제목 줄까지 복사해 붙여넣기"></textarea><button type="button" id="tsParse">붙여넣은 내용 읽기</button></details>
  <div id="tsOut"></div>
  <div class="acts"><button type="button" id="tsCancel">닫기</button><button class="pri" id="tsApply" type="submit" disabled>재고에 반영</button></div>
+</form></dialog>
+<dialog id="set"><form class="dlg" method="dialog">
+ <h2>설정 · 분류와 바코드 규칙</h2>
+ <div class="sub">코드는 <b>대분류코드-소분류코드-번호</b>로 만들어져요 (예: ACC-PAP-001). 번호는 그 분류에서 쓰인 번호 다음으로 붙고, 기존 코드와 절대 겹치지 않아요. 코드를 모르면 “자동”을 누르세요. 이름을 바꾸면 그 분류 품목들도 같이 바뀌어요.</div>
+ <div class="setr seth"><span>대분류</span><span>코드</span><span>소분류</span><span>코드</span><span></span><span></span></div>
+ <div id="setList"></div>
+ <div class="acts" style="justify-content:flex-start"><button type="button" id="setAdd">+ 분류 추가</button></div>
+ <div class="acts"><button type="button" id="setClose">닫기</button><button type="button" id="setSave" class="pri">저장</button></div>
 </form></dialog>
 <dialog id="addPick"><form class="dlg" method="dialog">
  <h2>품목 추가</h2>
