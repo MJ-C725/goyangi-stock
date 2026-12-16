@@ -65,6 +65,7 @@ main{padding:14px 0 120px}
 .log th{font-size:13px;color:var(--mut);font-weight:600}
 .plus{color:var(--ok);font-weight:700}.minus{color:var(--out);font-weight:700}
 /* compact */
+.bpr{display:grid;grid-template-columns:auto minmax(0,1fr) 4.5em;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.bpr input[type=checkbox]{width:20px;height:20px;min-height:0}.bpr input[type=number]{min-height:34px;padding:2px 6px;text-align:center}.bpr small{display:block;font-size:11px}
 .setg.lock input[readonly]{border-color:transparent;background:transparent;pointer-events:none}.setg .gEdit{font-weight:700}
 .setg{border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:8px;background:var(--card);display:grid;gap:4px}.setgh,.sets{display:grid;gap:4px;align-items:center}.setgh{grid-template-columns:minmax(0,1fr) 4.2em auto auto}.setgh input{font-weight:700;font-size:15px;min-height:36px;padding:4px 8px}.sets{grid-template-columns:1.2em minmax(0,1fr) 4.2em auto auto;padding-left:4px}.sets input{min-height:32px;padding:3px 6px;font-size:13px}.sets small{grid-column:2/-1;font-size:11px;margin-top:-2px}.setg button{min-height:32px;padding:0 7px;font-size:12px}.setg .sAdd{justify-self:start;margin-left:1.4em}.code{text-transform:uppercase;text-align:center}.dash{text-align:center}
 .setr{display:grid;grid-template-columns:minmax(0,1fr) 3.9em minmax(0,1fr) 3.9em auto auto;gap:3px;align-items:center;margin-bottom:6px}.setr input{min-height:34px;padding:4px 5px;font-size:13px}.setr button{min-height:34px;padding:0 6px;font-size:12px}.setr small{grid-column:1/-1;font-size:11px;margin-top:-2px}.seth{font-size:11px;color:var(--mut);margin-bottom:0}
@@ -205,6 +206,14 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
  <div class="acts" style="justify-content:flex-start"><button type="button" id="setAdd">+ 대분류 추가</button></div>
  <div class="acts"><button type="button" id="setClose">닫기</button><button type="button" id="setSave" class="pri">저장</button></div>
 </form></dialog>
+<dialog id="bp"><form class="dlg" method="dialog">
+ <h2>바코드 출력</h2>
+ <div class="sub">출력할 품목을 고르고 장수를 확인하세요. 엑셀로 내려받아져요.</div>
+ <div class="acts" style="justify-content:flex-start"><button type="button" id="bpAll">모두 선택</button><button type="button" id="bpNone">모두 해제</button></div>
+ <div id="bpList"></div>
+ <div id="bpSum" class="sub"></div>
+ <div class="acts"><button type="button" id="bpClose">닫기</button><button type="button" id="bpGo" class="pri">엑셀 내려받기</button></div>
+</form></dialog>
 <dialog id="addPick"><form class="dlg" method="dialog">
  <h2>품목 추가</h2>
  <button type="button" id="apOne">하나씩 추가</button>
@@ -214,14 +223,14 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 </form></dialog>
 <dialog id="bi"><form class="dlg" method="dialog">
  <h2>여러 개 한 번에 추가·입고</h2>
- <div class="sub">상품명(또는 바코드)과 수량을 넣으세요. 목록에 없는 이름은 새 품목으로 추가되고 코드가 자동으로 붙어요. <b>입고 저장</b>은 재고만 늘려요. <b>바코드 엑셀 내려받기</b>는 엑셀(큐알·상품명·가격·수량)만 받고 재고는 그대로예요. 둘 다 필요하면 하나씩 누르세요.</div>
+ <div class="sub">상품명(또는 바코드)과 수량을 넣으세요. 목록에 없는 이름은 새 품목으로 추가되고 코드가 자동으로 붙어요. <b>입고 저장</b>은 재고만 늘려요. <b>바코드 출력</b>은 출력할 품목을 골라 엑셀(큐알·상품명·가격·수량)로 받고 재고는 그대로예요. 둘 다 필요하면 하나씩 누르세요.</div>
  <div class="row"><label>새 품목 구분<select id="biCat"><option value="소품">매입</option><option>위탁</option></select></label><label>거래처 (새 품목)<input id="biVendor"></label></div>
  <label>메모 (선택)<input id="biMemo" placeholder="예: 12/16 도매꾹 입고"></label>
  <datalist id="biItems"></datalist>
  <div id="biRows"></div>
  <div class="acts" style="justify-content:space-between"><button type="button" id="biMore">줄 5개 더</button><button type="button" id="biClear">비우기</button></div>
  <div id="biSum" class="sub"></div>
- <div class="acts"><button type="button" id="biClose">닫기</button><button type="button" id="biXls">바코드 엑셀 내려받기</button><button type="button" id="biSave" class="pri">입고 저장</button></div>
+ <div class="acts"><button type="button" id="biClose">닫기</button><button type="button" id="biXls">바코드 출력</button><button type="button" id="biSave" class="pri">입고 저장</button></div>
 </form></dialog>
 <dialog id="tp"><form class="dlg" method="dialog">
  <h2>토스 판매 확인 필요</h2>
