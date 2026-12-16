@@ -65,7 +65,7 @@ main{padding:14px 0 120px}
 .log th{font-size:13px;color:var(--mut);font-weight:600}
 .plus{color:var(--ok);font-weight:700}.minus{color:var(--out);font-weight:700}
 /* compact */
-.logbar{display:flex;gap:6px;align-items:center;padding:0 0 8px;overflow-x:auto;white-space:nowrap}.lbm{display:flex;gap:4px;flex:none}.lbm button{min-height:32px;padding:0 10px;font-size:13px;border-radius:999px;flex:none}.lbm button.on{background:var(--acc,var(--ink));color:#fff;font-weight:700}.lbd{display:flex;gap:3px;align-items:center;flex:none;font-size:13px;color:var(--mut)}.lbd input{width:8.6em;min-height:32px;padding:2px 4px;font-size:13px}
+.logbar{display:flex;gap:4px;align-items:center;padding:0 0 8px;flex-wrap:wrap}.lbr{min-height:32px;padding:0 12px;font-size:13px;border-radius:999px;flex:none}.lbr.on{background:var(--acc,var(--ink));color:#fff;font-weight:700}#lbMonth{width:auto;flex:none;min-height:32px;padding:2px 8px;font-size:13px}.lbm{display:flex;gap:4px;flex:none}.lbm button{min-height:32px;padding:0 10px;font-size:13px;border-radius:999px;flex:none}.lbm button.on{background:var(--acc,var(--ink));color:#fff;font-weight:700}.lbd{display:flex;gap:3px;align-items:center;flex:none;font-size:13px;color:var(--mut)}.lbd input{width:7.9em;min-height:32px;padding:2px 2px;font-size:12px}
 .bpr{display:grid;grid-template-columns:auto minmax(0,1fr) 4.5em;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.bpr input[type=checkbox]{width:20px;height:20px;min-height:0}.bpr input[type=number]{min-height:34px;padding:2px 6px;text-align:center}.bpr small{display:block;font-size:11px}
 .setg.lock input[readonly]{border-color:transparent;background:transparent;pointer-events:none}.setg .gEdit{font-weight:700}
 .setg{border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:8px;background:var(--card);display:grid;gap:4px}.setgh,.sets{display:grid;gap:4px;align-items:center}.setgh{grid-template-columns:minmax(0,1fr) 4.2em auto auto}.setgh input{font-weight:700;font-size:15px;min-height:36px;padding:4px 8px}.sets{grid-template-columns:1.2em minmax(0,1fr) 4.2em auto auto;padding-left:4px}.sets input{min-height:32px;padding:3px 6px;font-size:13px}.sets small{grid-column:2/-1;font-size:11px;margin-top:-2px}.setg button{min-height:32px;padding:0 7px;font-size:12px}.setg .sAdd{justify-self:start;margin-left:1.4em}.code{text-transform:uppercase;text-align:center}.dash{text-align:center}
@@ -165,7 +165,7 @@ dialog{background:var(--bg)}
  <div class="tabs" id="tabs">
   <button data-t="all" class="on">전체</button><button data-t="소품">매입</button><button data-t="위탁">위탁</button><button data-t="카페">카페 재료</button><button data-t="log">입출고 기록</button>
  </div>
- <div class="logbar" id="logBar" hidden><div class="lbm" id="lbMonths"></div><span class="lbd"><input type="date" id="lbFrom" aria-label="시작 날짜">~<input type="date" id="lbTo" aria-label="끝 날짜"></span></div>
+ <div class="logbar" id="logBar" hidden><button type="button" id="lbRecent" class="lbr">최근</button><select id="lbMonth" aria-label="월 선택"></select><span class="lbd"><input type="date" id="lbFrom" aria-label="시작 날짜">~<input type="date" id="lbTo" aria-label="끝 날짜"></span></div>
  <div class="bar" id="bar">
   <input id="q" type="search" placeholder="상품명, 분류, 거래처, 코드로 찾기" aria-label="검색">
   <select id="sort" aria-label="정렬"><option value="status">부족한 것 먼저</option><option value="name">이름순</option><option value="qty">수량 적은 순</option><option value="recent">최근 바뀐 순</option></select>
