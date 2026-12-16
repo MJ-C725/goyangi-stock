@@ -209,6 +209,26 @@ nav .stats{padding-bottom:20px!important}
 @media print{#prt .csP{display:none}#prt .od{padding:0}#prt .odT{font-size:30px}#prt .odL th{-webkit-print-color-adjust:exact;print-color-adjust:exact}#prt .odSum td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .od .odH td,.od .odH th{white-space:nowrap}.od .odL td:nth-child(3) .csP{width:100%;min-width:0}
 .od .odH td:last-child{white-space:normal!important;word-break:keep-all}.od{overflow-x:auto}
+/* home menu */
+.vbar{display:none;align-items:center;gap:10px;padding:0 0 12px}
+.vbar button{min-height:36px;padding:0 12px;border-radius:8px;background:#fff!important;border:1px solid #D9C8B6!important;color:#6B4528!important;font-size:14px!important}
+.vbar b{font-size:16px}
+body.vw .vbar{display:flex}
+.hc2{display:none!important}
+.home{display:none;padding:18px 0 8px}
+body.hm .home{display:grid;gap:18px}
+body.hm nav,body.hm #note,body.hm #list,body.hm #more,body.hm #log,body.hm #selBar{display:none!important}
+.hg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hgL{grid-column:1/3;font-size:13px;font-weight:700;color:var(--mut);padding:0 2px}
+.hg button{display:grid;justify-items:start;gap:2px;text-align:left;padding:14px;min-height:92px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.hg button i{font-style:normal;font-size:22px;line-height:1}
+.hg button b{font-size:15px;margin-top:6px;color:var(--ink)}
+.hg button small{font-size:12px;color:var(--mut)}
+.hg button:active{background:var(--soft)}
+body.vw-log nav .tabs,body.vw-cafe nav .tabs{display:none!important}
+body.vw-log nav #logBar{margin-top:16px}
+body.vw-cafe nav .bar{margin-top:16px}
+nav .tabs button[data-t="log"],nav .tabs button[data-t="카페"]{display:none!important}
 </style>
 </head>
 <body>
@@ -223,6 +243,7 @@ nav .stats{padding-bottom:20px!important}
   </div>
  </div>
   <div class="hc2"><button class="pri" id="addBtn">입고</button><button id="setBtn">카테고리 설정</button><i class="hsep"></i><button id="csBtn">위탁 정산</button><button id="selBtn" type="button" class="ho">바코드 출력</button><button id="tossBtn" hidden>토스 판매 반영</button></div>
+  <div class="vbar" id="vbar"><button type="button" id="backBtn">‹ 메뉴</button><b id="vTitle"></b></div>
 </div></header>
 <nav><div class="wrap">
  <div class="tabs" id="tabs">
@@ -245,6 +266,20 @@ nav .stats{padding-bottom:20px!important}
  </div>
 </div></nav>
 <main><div class="wrap">
+ <div class="home" id="home">
+  <div class="hg"><span class="hgL">재고</span>
+   <button type="button" data-go="stock"><i>📦</i><b>재고 보기</b><small>전체 · 매입 · 위탁</small></button>
+   <button type="button" data-go="add"><i>➕</i><b>입고</b><small>새 품목 · 여러 개 입고</small></button>
+   <button type="button" data-go="log"><i>🗒️</i><b>입출고 기록</b><small>날짜별 기록</small></button>
+   <button type="button" data-go="cafe"><i>☕</i><b>카페 재료</b><small>재료 재고</small></button>
+  </div>
+  <div class="hg"><span class="hgL">출력 · 정산</span>
+   <button type="button" data-go="barcode"><i>🏷️</i><b>바코드 출력</b><small>골라서 엑셀로</small></button>
+   <button type="button" data-go="cs"><i>🧾</i><b>위탁 정산</b><small>정산서 · 이메일</small></button>
+   <button type="button" data-go="toss"><i>⬆️</i><b>토스 포스 업로드</b><small>새 상품 엑셀</small></button>
+   <button type="button" data-go="set"><i>⚙️</i><b>카테고리 설정</b><small>분류 · 코드 규칙</small></button>
+  </div>
+ </div>
  <p class="note" id="note"></p>
  <div class="grid" id="list"></div>
  <button class="more" id="more" hidden>더 보기</button>
@@ -306,8 +341,6 @@ nav .stats{padding-bottom:20px!important}
  <button type="button" id="apOne">새 품목 하나 추가</button>
  <button type="button" id="apMany" class="pri">여러 개 한 번에 추가·입고</button>
  <div class="sub">여러 개 한 번에: 새 품목과 기존 품목 입고를 한 화면에서 하고, 바코드 엑셀도 같이 받아요.</div>
- <div class="tsx"><b>토스 등록 엑셀</b><div class="sub">이 날짜 이후 새로 추가한 매입 상품을 토스에 올릴 엑셀로 받아요.</div>
- <div class="tsxr"><input type="date" id="tsFrom" aria-label="기준 날짜"><span id="tsN" class="sub"></span><button type="button" id="tsGo">엑셀 받기</button></div></div>
  <div class="acts"><button type="button" id="apClose">닫기</button></div>
 </form></dialog>
 <dialog id="bi"><form class="dlg" method="dialog">
@@ -333,8 +366,16 @@ nav .stats{padding-bottom:20px!important}
  <div class="sub">정산월, 거래처, 수수료율만 고르면 그 달 판매 내역으로 정산서를 만들어요. 수수료율은 거래처마다 기억해요.</div>
  <div class="row"><label>정산월<input id="csMonth" type="month"></label><label>거래처<select id="csVendor"></select></label></div>
  <div class="row"><label>수수료율 (%)<input id="csRate" type="number" inputmode="decimal" min="0" max="100" step="any"></label><label class="tpa" style="align-self:end"><input id="csVat" type="checkbox"> 수수료 부가세(10%) 빼기</label></div>
+ <div class="row"><label>거래처 이메일<input id="csMail" type="email" inputmode="email" placeholder="작가 이메일 (거래처마다 기억해요)"></label></div>
  <div id="csOut"></div>
- <div class="acts"><button type="button" id="csClose">닫기</button><button type="button" id="csCopy">글로 복사</button><button type="button" class="pri" id="csPrint">인쇄 · PDF 저장</button></div>
+ <div class="acts"><button type="button" id="csClose">닫기</button><button type="button" id="csCopy">글로 복사</button><button type="button" id="csMailGo">이메일 보내기</button><button type="button" class="pri" id="csPrint">인쇄 · PDF 저장</button></div>
+</form></dialog>
+<dialog id="tsDlg"><form class="dlg" method="dialog">
+ <h2>토스 포스 업로드</h2>
+ <div class="tsx"><div class="sub">이 날짜 이후 새로 추가한 매입 상품을 토스에 올릴 엑셀로 받아요.</div>
+ <div class="tsxr"><input type="date" id="tsFrom" aria-label="기준 날짜"><span id="tsN" class="sub"></span><button type="button" id="tsGo">엑셀 받기</button></div></div>
+ <div class="sub">받은 엑셀을 토스 포스의 상품 한 번에 등록에 올려 주세요.</div>
+ <div class="acts"><button type="button" id="tsClose">닫기</button></div>
 </form></dialog>
 <dialog id="cf"><form class="dlg" method="dialog"><h2 id="cfMsg"></h2><div class="acts"><button value="no">취소</button><button value="yes" class="pri danger" id="cfYes">삭제</button></div></form></dialog>
 <div id="toast" role="status"></div>
