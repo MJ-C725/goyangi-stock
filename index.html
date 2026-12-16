@@ -240,6 +240,11 @@ dialog.page h2{margin-top:6px}
 .od .csP{font-size:13px!important;padding:2px 6px!important;text-align:right}
 .hgW{grid-column:1/3}.hp h3{font-size:15px;margin:16px 0 6px}.hp p,.hp li{font-size:14px;line-height:1.6;margin:4px 0}.hp ol{padding-left:20px;margin:4px 0}.hp .warn{font-size:13px}.mvHint{font-size:13px;color:#6B4528;background:#F6F1EB;border-radius:8px;padding:8px 10px;line-height:1.5}
 .setgh{grid-template-columns:minmax(0,1fr) 4.2em auto auto auto}.sets{grid-template-columns:1.2em minmax(0,1fr) 4.2em auto auto auto}.setg.off,.sets.off{opacity:.55}.setg .tag{align-self:center;justify-self:end}
+#cs .row{display:flex!important;flex-direction:column;gap:12px;margin:0!important;padding:0!important}#cs .row>label{margin:0!important}
+#cs .row>label:not(.tpa){display:grid!important;grid-template-columns:6.2em minmax(0,1fr);align-items:center;gap:8px;color:#3b2a20;font-size:15px;font-weight:600;margin:0}
+#cs .row>label:not(.tpa)>input,#cs .row>label:not(.tpa)>select{margin:0;width:100%;color:#2a1d16;font-weight:500}
+#cs .row>label.tpa{align-self:flex-end!important;color:#3b2a20;font-size:15px;font-weight:600}
+#cs>.dlg>.sub{color:#5a4638}
 </style>
 </head>
 <body>
@@ -378,8 +383,8 @@ dialog.page h2{margin-top:6px}
  <h2>위탁 판매 정산</h2>
  <div class="sub">정산월, 거래처, 수수료율만 고르면 그 달 판매 내역으로 정산서를 만들어요. 수수료율은 거래처마다 기억해요.</div>
  <div class="row"><label>정산월<input id="csMonth" type="month"></label><label>거래처<select id="csVendor"></select></label></div>
- <div class="row"><label>수수료율 (%)<input id="csRate" type="number" inputmode="decimal" min="0" max="100" step="any"></label><label class="tpa" style="align-self:end"><input id="csVat" type="checkbox"> 수수료 부가세(10%) 받기</label></div>
- <div class="row"><label>거래처 이메일<input id="csMail" type="email" inputmode="email" placeholder="작가 이메일 (거래처마다 기억해요)"></label></div>
+ <div class="row"><label>수수료율(%)<input id="csRate" type="number" inputmode="decimal" min="0" max="100" step="any"></label><label class="tpa" style="align-self:end"><input id="csVat" type="checkbox"> 수수료 부가세(10%) 받기</label></div>
+ <div class="row"><label>이메일<input id="csMail" type="email" inputmode="email" placeholder="작가 이메일 (거래처마다 기억해요)"></label></div>
  <div id="csOut"></div>
  <div class="acts"><button type="button" id="csClose">닫기</button><button type="button" id="csCopy">글로 복사</button><button type="button" id="csMailGo">이메일 보내기</button><button type="button" class="pri" id="csPrint">인쇄 · PDF 저장</button></div>
 </form></dialog>
