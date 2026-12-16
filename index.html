@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>고양이서랍 재고관리</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffd23f">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141316);--ink:light-dark(#18171b,#f2f0ea);--mut:light-dark(#6b6872,#a29fa8);--line:light-dark(#e6e3dd,#2c2a30);--card:light-dark(#faf9f6,#1d1c20);--y:#ffd23f;--yi:#18171b;--a:light-dark(#e2541b,#ff8a55);--ok:light-dark(#1f8a4c,#4fcf86);--low:light-dark(#c27a00,#ffbf3f);--out:light-dark(#d1342f,#ff6b63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Gothic A1",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 14px;background:var(--card);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+input,select,textarea{font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);width:100%}
+header{background:var(--y);color:var(--yi)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;gap:14px;padding:18px 0 10px;flex-wrap:wrap}
+.top svg{flex:none}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.05;margin:0;font-weight:800}
+.sub{font-size:14px;opacity:.75}
+.top .sp{flex:1}
+.pri{background:var(--yi);color:var(--y);border:0;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:8px 0 18px}
+.st{background:rgba(255,255,255,.55);border-radius:14px;padding:10px 12px;border:0;text-align:start;min-height:auto;color:var(--yi)}
+.st b{display:block;font-size:clamp(22px,4vw,32px);line-height:1.1}
+.st span{font-size:13px}
+.st.on{background:var(--yi);color:var(--y)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0}
+.tabs button{flex:none;border-radius:999px;background:transparent}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.bar{display:flex;gap:8px;padding:0 0 10px;flex-wrap:wrap}
+.bar input{flex:1 1 220px}
+.bar select{flex:0 1 160px;width:auto}
+main{padding:14px 0 120px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center}
+.it .nm{font-weight:700;cursor:pointer;line-height:1.3;overflow-wrap:anywhere}
+.it .meta{font-size:13px;color:var(--mut);grid-column:1}
+.qty{grid-row:1/3;grid-column:2;display:flex;align-items:center;gap:6px}
+.qty button{width:44px;padding:0;font-size:22px;font-weight:700}
+.qty .n{min-width:3.2em;text-align:center;font-weight:800;font-size:22px;line-height:1}
+.qty .n small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;margin-inline-end:6px}
+.t-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.t-low{color:var(--low);background:color-mix(in srgb,var(--low) 16%,transparent)}
+.t-out{color:var(--out);background:color-mix(in srgb,var(--out) 14%,transparent)}
+.it.low{border-color:color-mix(in srgb,var(--low) 60%,var(--line))}
+.it.out{border-color:color-mix(in srgb,var(--out) 60%,var(--line))}
+.empty{text-align:center;color:var(--mut);padding:40px 16px}
+.empty svg{display:block;margin:0 auto 12px}
+.note{font-size:14px;color:var(--mut);margin:0 0 10px}
+.more{display:block;margin:14px auto 0}
+.log h3{font-size:16px;margin:18px 0 6px}
+.log table{width:100%;border-collapse:collapse;font-size:14px}
+.log td,.log th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.log th{font-size:13px;color:var(--mut);font-weight:600}
+.plus{color:var(--ok);font-weight:700}.minus{color:var(--out);font-weight:700}
+dialog{border:0;border-radius:20px;padding:0;width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 20px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dlg{padding:18px;display:grid;gap:12px}
+.dlg h2{margin:0;font-size:22px;line-height:1.2;overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.step{display:flex;gap:8px;align-items:center}
+.step input{text-align:center;font-size:22px;font-weight:800}
+.step button{flex:none;width:52px;font-size:22px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.danger{color:var(--out)}
+.tsl{max-height:260px;overflow:auto;font-size:14px;border:1px solid var(--line);border-radius:12px;padding:6px 10px}.tsl div{display:flex;gap:8px;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)}.tsl div:last-child{border:0}.warn{color:var(--out);font-weight:700}
+.hist{font-size:13px;color:var(--mut);max-height:160px;overflow:auto;border-top:1px solid var(--line);padding-top:8px}
+.gate{min-height:100dvh;display:grid;place-items:center;background:var(--y);color:var(--yi);text-align:center;padding:24px}.gate h1{margin:12px 0 4px}.gate p{margin:0 0 20px}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}.foot span{flex:1 1 100%}.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 32px);z-index:20}
+#toast.show{opacity:1}
+#status{font-size:13px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr)}table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section id="gate" class="gate"><div><svg width="96" height="96" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 26 14 6l14 12h8l14-12 4 20v6c0 14-10 24-22 24S10 46 10 32z" fill="#18171b"/><rect x="18" y="30" width="28" height="18" rx="3" fill="#ffd23f"/><rect x="28" y="37" width="8" height="3" rx="1.5" fill="#18171b"/><circle cx="24" cy="23" r="3" fill="#ffd23f"/><circle cx="40" cy="23" r="3" fill="#ffd23f"/></svg><h1>고양이서랍 재고</h1><p>등록된 구글 계정으로 로그인해 주세요.</p><button class="pri" id="loginBtn">구글로 로그인</button></div></section>
+<div id="app" hidden>
+<header><div class="wrap">
+ <div class="top">
+  <svg width="54" height="54" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 26 14 6l14 12h8l14-12 4 20v6c0 14-10 24-22 24S10 46 10 32z" fill="#18171b"/><rect x="18" y="30" width="28" height="18" rx="3" fill="#ffd23f"/><rect x="28" y="37" width="8" height="3" rx="1.5" fill="#18171b"/><circle cx="24" cy="23" r="3" fill="#ffd23f"/><circle cx="40" cy="23" r="3" fill="#ffd23f"/></svg>
+  <div><h1>고양이서랍 재고</h1><div class="sub">소품 · 위탁 · 카페 재료 <span id="status">불러오는 중…</span></div></div>
+  <span class="sp"></span>
+  <button id="tossBtn" style="background:rgba(255,255,255,.6);border:0">토스 판매 반영</button>
+  <button class="pri" id="addBtn">+ 품목 추가</button>
+ </div>
+ <div class="stats" id="stats">
+  <button class="st" data-f="all"><b id="sAll">–</b><span>전체 품목</span></button>
+  <button class="st" data-f="low"><b id="sLow">–</b><span>부족 (최소재고 이하)</span></button>
+  <button class="st" data-f="out"><b id="sOut">–</b><span>품절</span></button>
+  <button class="st" id="orderBtn" data-f="order"><b id="sOrd">복사</b><span>발주 목록 복사</span></button>
+ </div>
+</div></header>
+<nav><div class="wrap">
+ <div class="tabs" id="tabs">
+  <button data-t="all" class="on">전체</button><button data-t="소품">소품</button><button data-t="위탁">위탁</button><button data-t="카페">카페 재료</button><button data-t="log">입출고 기록</button>
+ </div>
+ <div class="bar" id="bar">
+  <input id="q" type="search" placeholder="상품명, 분류, 거래처, 코드로 찾기" aria-label="검색">
+  <select id="sort" aria-label="정렬"><option value="status">부족한 것 먼저</option><option value="name">이름순</option><option value="qty">수량 적은 순</option><option value="recent">최근 바뀐 순</option></select>
+ </div>
+</div></nav>
+<main><div class="wrap">
+ <p class="note" id="note"></p>
+ <div class="grid" id="list"></div>
+ <button class="more" id="more" hidden>더 보기</button>
+ <div class="log" id="log" hidden></div>
+ <div class="foot"><span id="who"></span><button id="bkOut">백업 내려받기</button><label class="btn">백업 불러오기<input id="bkIn" type="file" accept=".json,application/json" hidden></label><button id="logoutBtn">로그아웃</button></div>
+</div></main>
+</div>
+
+<dialog id="mv"><form class="dlg" id="mvForm" method="dialog">
+ <h2 id="mvName"></h2>
+ <div class="sub" id="mvMeta"></div>
+ <div class="seg" id="mvType"></div>
+ <label>수량<div class="step"><button type="button" data-s="-1">−</button><input id="mvAmt" type="number" inputmode="numeric" min="0" step="any" value="1"><button type="button" data-s="1">+</button></div></label>
+ <div class="sub" id="mvPrev"></div>
+ <label>메모 (선택)<input id="mvMemo" placeholder="예: 거래처 입고, 시음용"></label>
+ <div class="acts"><button type="button" id="mvEdit">정보 수정</button><span style="flex:1"></span><button type="button" id="mvCancel">닫기</button><button class="pri" id="mvSave" type="submit">저장</button></div>
+ <div class="hist" id="mvHist"></div>
+</form></dialog>
+
+<dialog id="ed"><form class="dlg" id="edForm" method="dialog">
+ <h2 id="edTitle">품목 추가</h2>
+ <div class="seg" id="edCat"><button type="button" data-c="소품">소품</button><button type="button" data-c="위탁">위탁</button><button type="button" data-c="카페">카페 재료</button></div>
+ <label>이름<input id="fName" required></label>
+ <div class="row"><label>분류<input id="fGroup" placeholder="예: 문구, 유제품, 포장재"></label><label id="lVendor">거래처<input id="fVendor"></label></div>
+ <div class="row"><label>현재 수량<input id="fQty" type="number" inputmode="decimal" step="any" value="0"></label><label>최소 재고 (이하면 부족 표시)<input id="fMin" type="number" inputmode="decimal" step="any" min="0"></label></div>
+ <div class="row"><label>단위<input id="fUnit" placeholder="개, 팩, 봉, kg"></label><label>판매가 / 단가 (원)<input id="fPrice" type="number" inputmode="numeric" min="0"></label></div>
+ <div class="row"><label>코드 / 바코드<input id="fCode"></label><label>보관 위치<input id="fPlace"></label></div>
+ <label>메모<input id="fMemo"></label>
+ <div class="acts"><button type="button" class="danger" id="edDel" hidden>삭제</button><span style="flex:1"></span><button type="button" id="edCancel">취소</button><button class="pri" type="submit">저장</button></div>
+</form></dialog>
+
+<dialog id="ts"><form class="dlg" id="tsForm" method="dialog">
+ <h2>토스 매출리포트로 판매 빼기</h2>
+ <div class="sub">토스플레이스에서 받은 매출리포트 엑셀 파일을 고르면, 소품·위탁 판매 수량만큼 재고를 빼요. 음료·디저트는 건너뛰어요.</div>
+ <label>매출리포트 파일 (.xlsx)<input id="tsFile" type="file" accept=".xlsx,.xls,.csv"></label>
+ <details><summary class="sub">파일 대신 붙여넣기</summary><textarea id="tsText" rows="4" placeholder="엑셀에서 '상품 주문 합계' 표를 제목 줄까지 복사해 붙여넣기"></textarea><button type="button" id="tsParse">붙여넣은 내용 읽기</button></details>
+ <div id="tsOut"></div>
+ <div class="acts"><button type="button" id="tsCancel">닫기</button><button class="pri" id="tsApply" type="submit" disabled>재고에 반영</button></div>
+</form></dialog>
+<dialog id="cf"><form class="dlg" method="dialog"><h2 id="cfMsg"></h2><div class="acts"><button value="no">취소</button><button value="yes" class="pri danger" id="cfYes">삭제</button></div></form></dialog>
+<div id="toast" role="status"></div>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
