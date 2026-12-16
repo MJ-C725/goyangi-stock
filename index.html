@@ -269,7 +269,7 @@ dialog.page h2{margin-top:6px}
  <div class="logbar" id="logBar" hidden><button type="button" id="lbRecent" class="lbr">최근</button><select id="lbMonth" aria-label="월 선택"></select><span class="lbd"><input type="date" id="lbFrom" aria-label="시작 날짜">~<input type="date" id="lbTo" aria-label="끝 날짜"></span></div>
  <div class="bar" id="bar">
   <input id="q" type="search" placeholder="상품명, 분류, 거래처, 코드로 찾기" aria-label="검색">
-  <select id="sort" aria-label="정렬"><option value="status">부족 먼저</option><option value="name">이름순</option><option value="qty">수량 적은순</option><option value="recent">최근 바뀐순</option></select>
+  <select id="sort" aria-label="정렬"><option value="recent" selected>최근 바뀐순</option><option value="status">부족 먼저</option><option value="name">이름순</option><option value="qty">수량 적은순</option></select>
   <button id="hoBtn" type="button" class="ho" hidden>품절 숨기기</button>
   <button id="lowBtn" type="button" class="ho">부족만 보기</button>
   <label class="ochk"><input type="checkbox" id="outChk">품절</label>
@@ -405,6 +405,8 @@ dialog.page h2{margin-top:6px}
  <p class="warn">− / + 버튼은 판매·입고로 기록돼요. 실제 재고를 맞출 때는 쓰지 마세요.</p>
  <h3>판매가 바꾸기</h3>
  <p>판매가는 <b>상품 정보 수정</b>에서만 바꿀 수 있어요. 바꾼 날짜를 기억해서, 그 전에 팔린 건 예전 가격으로 정산돼요.</p>
+ <h3>목록 순서</h3>
+ <p>서랍 재고, 카페 재고, 바코드 출력 목록은 처음에 <b>최근 바뀐순</b>으로 나와요. 위 정렬 칸에서 부족 먼저, 이름순, 수량 적은순으로 바꿀 수 있어요.</p>
  <h3>입고</h3>
  <p>메뉴 › 입고 › 새 품목 하나 추가, 또는 여러 개 한 번에 추가·입고. 여러 개 입고 화면에서 바코드 엑셀도 같이 받을 수 있어요.</p>
  <h3>바코드 출력</h3>
