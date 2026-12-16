@@ -130,7 +130,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 <header><div class="wrap">
  <div class="top">
   <img src="icon-192.png" width="54" height="54" alt="" style="border-radius:22%">
-  <div><h1>고양이서랍 재고</h1><div class="sub">소품 · 위탁 · 카페 재료 <span id="status">불러오는 중…</span></div></div>
+  <div><h1>고양이서랍 재고</h1><div class="sub" id="statusLine"><span id="status">불러오는 중…</span></div></div>
   <span class="sp"></span>
   <button id="tpBtn" class="pri" hidden>토스 확인 필요</button>
   <button id="csBtn" style="background:rgba(255,255,255,.6);border:0">위탁 정산</button>
@@ -146,7 +146,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 </div></header>
 <nav><div class="wrap">
  <div class="tabs" id="tabs">
-  <button data-t="all" class="on">전체</button><button data-t="소품">소품</button><button data-t="위탁">위탁</button><button data-t="카페">카페 재료</button><button data-t="log">입출고 기록</button>
+  <button data-t="all" class="on">전체</button><button data-t="소품">매입</button><button data-t="위탁">위탁</button><button data-t="카페">카페 재료</button><button data-t="log">입출고 기록</button>
  </div>
  <div class="bar" id="bar">
   <input id="q" type="search" placeholder="상품명, 분류, 거래처, 코드로 찾기" aria-label="검색">
@@ -179,7 +179,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 
 <dialog id="ed"><form class="dlg" id="edForm" method="dialog">
  <h2 id="edTitle">품목 추가</h2>
- <div class="seg" id="edCat"><button type="button" data-c="소품">소품</button><button type="button" data-c="위탁">위탁</button><button type="button" data-c="카페">카페 재료</button></div>
+ <div class="seg" id="edCat"><button type="button" data-c="소품">매입</button><button type="button" data-c="위탁">위탁</button><button type="button" data-c="카페">카페 재료</button></div>
  <label>이름<input id="fName" required></label>
  <div class="row"><label id="lRule">분류<select id="fRule"></select></label><label id="lGroup">분류<input id="fGroup" list="grpList" placeholder="예: 유제품, 포장재"><datalist id="grpList"></datalist></label><label id="lVendor">거래처<input id="fVendor"></label></div>
  <div class="row"><label>현재 수량<input id="fQty" type="number" inputmode="decimal" step="any" value="0"></label><label>최소 재고 (이하면 부족 표시)<input id="fMin" type="number" inputmode="decimal" step="any" min="0"></label></div>
@@ -191,7 +191,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 
 <dialog id="ts"><form class="dlg" id="tsForm" method="dialog">
  <h2>토스 매출리포트로 판매 빼기</h2>
- <div class="sub">토스플레이스에서 받은 매출리포트 엑셀 파일을 고르면, 소품·위탁 판매 수량만큼 재고를 빼요. 음료·디저트는 건너뛰어요.</div>
+ <div class="sub">토스플레이스에서 받은 매출리포트 엑셀 파일을 고르면, 매입·위탁 판매 수량만큼 재고를 빼요. 음료·디저트는 건너뛰어요.</div>
  <p class="warn">지금은 토스 판매가 30분마다 자동으로 반영되고 있어요. 자동 반영이 시작된 뒤의 판매를 여기서 또 반영하면 두 번 빠져요.</p>
  <label>매출리포트 파일 (.xlsx)<input id="tsFile" type="file" accept=".xlsx,.xls,.csv"></label>
  <details><summary class="sub">파일 대신 붙여넣기</summary><textarea id="tsText" rows="4" placeholder="엑셀에서 '상품 주문 합계' 표를 제목 줄까지 복사해 붙여넣기"></textarea><button type="button" id="tsParse">붙여넣은 내용 읽기</button></details>
@@ -215,7 +215,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 <dialog id="bi"><form class="dlg" method="dialog">
  <h2>여러 개 한 번에 추가·입고</h2>
  <div class="sub">상품명(또는 바코드)과 수량을 넣으세요. 목록에 없는 이름은 새 품목으로 추가되고 코드가 자동으로 붙어요. 저장하면 재고가 늘고, 바코드 엑셀(큐알·상품명·가격·수량)이 내려받아져요.</div>
- <div class="row"><label>새 품목 구분<select id="biCat"><option>소품</option><option>위탁</option></select></label><label>거래처 (새 품목)<input id="biVendor"></label></div>
+ <div class="row"><label>새 품목 구분<select id="biCat"><option value="소품">매입</option><option>위탁</option></select></label><label>거래처 (새 품목)<input id="biVendor"></label></div>
  <label>메모 (선택)<input id="biMemo" placeholder="예: 12/16 도매꾹 입고"></label>
  <datalist id="biItems"></datalist>
  <div id="biRows"></div>
