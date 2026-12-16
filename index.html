@@ -87,6 +87,8 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 #toast.show{opacity:1}
 #status{font-size:13px}
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr)}table{font-size:13px}}
+.cst{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.cst th,.cst td{border:1px solid var(--line);padding:6px 8px;text-align:left}.cst td:last-child{text-align:right}.cst td:nth-child(n+3),.cst th{white-space:nowrap}.cst td:first-child{white-space:nowrap}#prt{display:none}
+@media print{body>*:not(#prt){display:none!important}#prt{display:block;color:#000;background:#fff;padding:10mm}#prt .cst th,#prt .cst td{border:1px solid #999}#prt h3{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -99,6 +101,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
   <div><h1>고양이서랍 재고</h1><div class="sub">소품 · 위탁 · 카페 재료 <span id="status">불러오는 중…</span></div></div>
   <span class="sp"></span>
   <button id="tpBtn" class="pri" hidden>토스 확인 필요</button>
+  <button id="csBtn" style="background:rgba(255,255,255,.6);border:0">위탁 정산</button>
   <button id="tossBtn" style="background:rgba(255,255,255,.6);border:0">토스 판매 반영</button>
   <button class="pri" id="addBtn">+ 품목 추가</button>
  </div>
@@ -166,9 +169,18 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
  <div id="tpList"></div>
  <div class="acts"><button type="button" id="tpClose">닫기</button></div>
 </form></dialog>
+<dialog id="cs"><form class="dlg" method="dialog">
+ <h2>위탁 판매 정산</h2>
+ <div class="sub">정산월, 거래처, 수수료율만 고르면 그 달 판매 내역으로 정산서를 만들어요. 수수료율은 거래처마다 기억해요.</div>
+ <div class="row"><label>정산월<input id="csMonth" type="month"></label><label>거래처<select id="csVendor"></select></label></div>
+ <div class="row"><label>수수료율 (%)<input id="csRate" type="number" inputmode="decimal" min="0" max="100" step="any"></label><label class="tpa" style="align-self:end"><input id="csVat" type="checkbox"> 수수료 부가세(10%) 빼기</label></div>
+ <div id="csOut"></div>
+ <div class="acts"><button type="button" id="csClose">닫기</button><button type="button" id="csCopy">글로 복사</button><button type="button" class="pri" id="csPrint">인쇄 · PDF 저장</button></div>
+</form></dialog>
 <dialog id="cf"><form class="dlg" method="dialog"><h2 id="cfMsg"></h2><div class="acts"><button value="no">취소</button><button value="yes" class="pri danger" id="cfYes">삭제</button></div></form></dialog>
 <div id="toast" role="status"></div>
+<div id="prt"></div>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
