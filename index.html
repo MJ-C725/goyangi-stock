@@ -65,6 +65,9 @@ main{padding:14px 0 120px}
 .log th{font-size:13px;color:var(--mut);font-weight:600}
 .plus{color:var(--ok);font-weight:700}.minus{color:var(--out);font-weight:700}
 /* compact */
+.selbar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:20;display:flex;gap:6px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 10px;box-shadow:0 8px 30px rgba(0,0,0,.25);flex-wrap:wrap;max-width:calc(100vw - 16px)}.selbar span{font-weight:700;font-size:14px;padding:0 4px}
+.selm .it{cursor:pointer}.selm .it .qty{pointer-events:none;opacity:.4}.it.sel{outline:3px solid var(--a);outline-offset:-1px;background:color-mix(in srgb,var(--a) 12%,var(--card))}
+.bir{border:1px solid var(--line);border-radius:10px;padding:8px;display:grid;gap:6px}.bir2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.biS{font-size:12px}#biRows{display:grid;gap:6px}
 .csP{min-height:32px;padding:2px 6px;font-size:14px;width:7em}@media print{.csP{border:0}}
 .ho{flex:none;min-height:38px;font-size:14px}.ho.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
 body{font-size:15px}
@@ -125,7 +128,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
   <div><h1>고양이서랍 재고</h1><div class="sub">소품 · 위탁 · 카페 재료 <span id="status">불러오는 중…</span></div></div>
   <span class="sp"></span>
   <button id="tpBtn" class="pri" hidden>토스 확인 필요</button>
-  <button id="csBtn" style="background:rgba(255,255,255,.6);border:0">위탁 정산</button>
+  <button id="biBtn">한꺼번에 입고</button><button id="csBtn" style="background:rgba(255,255,255,.6);border:0">위탁 정산</button>
   <button id="tossBtn" style="background:rgba(255,255,255,.6);border:0">토스 판매 반영</button>
   <button class="pri" id="addBtn">+ 품목 추가</button>
  </div>
@@ -144,12 +147,14 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
   <input id="q" type="search" placeholder="상품명, 분류, 거래처, 코드로 찾기" aria-label="검색">
   <select id="sort" aria-label="정렬"><option value="status">부족한 것 먼저</option><option value="name">이름순</option><option value="qty">수량 적은 순</option><option value="recent">최근 바뀐 순</option></select>
   <button id="hoBtn" type="button" class="ho">품절 숨기기</button>
+  <button id="selBtn" type="button" class="ho">바코드 고르기</button>
  </div>
 </div></nav>
 <main><div class="wrap">
  <p class="note" id="note"></p>
  <div class="grid" id="list"></div>
  <button class="more" id="more" hidden>더 보기</button>
+ <div id="selBar" class="selbar" hidden><span id="selN"></span><button type="button" id="selAll">보이는 것 모두</button><button type="button" id="selCancel">취소</button><button type="button" id="selGo" class="pri">바코드 엑셀 만들기</button></div>
  <div class="log" id="log" hidden></div>
  <div class="foot"><span id="who"></span><button id="bkOut">백업 내려받기</button><label class="btn">백업 불러오기<input id="bkIn" type="file" accept=".json,application/json" hidden></label><button id="logoutBtn">로그아웃</button></div>
 </div></main>
@@ -186,6 +191,17 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
  <details><summary class="sub">파일 대신 붙여넣기</summary><textarea id="tsText" rows="4" placeholder="엑셀에서 '상품 주문 합계' 표를 제목 줄까지 복사해 붙여넣기"></textarea><button type="button" id="tsParse">붙여넣은 내용 읽기</button></details>
  <div id="tsOut"></div>
  <div class="acts"><button type="button" id="tsCancel">닫기</button><button class="pri" id="tsApply" type="submit" disabled>재고에 반영</button></div>
+</form></dialog>
+<dialog id="bi"><form class="dlg" method="dialog">
+ <h2>한꺼번에 입고 · 바코드 엑셀</h2>
+ <div class="sub">상품명(또는 바코드)과 수량을 넣으세요. 목록에 없는 이름은 새 품목으로 추가되고 코드가 자동으로 붙어요. 저장하면 재고가 늘고, 바코드 엑셀(큐알·상품명·가격·수량)이 내려받아져요.</div>
+ <div class="row"><label>새 품목 구분<select id="biCat"><option>소품</option><option>위탁</option></select></label><label>거래처 (새 품목)<input id="biVendor"></label></div>
+ <label>메모 (선택)<input id="biMemo" placeholder="예: 12/16 도매꾹 입고"></label>
+ <datalist id="biItems"></datalist>
+ <div id="biRows"></div>
+ <div class="acts" style="justify-content:space-between"><button type="button" id="biMore">줄 5개 더</button><button type="button" id="biClear">비우기</button></div>
+ <div id="biSum" class="sub"></div>
+ <div class="acts"><button type="button" id="biClose">닫기</button><button type="button" id="biXls">엑셀만 받기</button><button type="button" id="biSave" class="pri">입고 저장 + 엑셀</button></div>
 </form></dialog>
 <dialog id="tp"><form class="dlg" method="dialog">
  <h2>토스 판매 확인 필요</h2>
