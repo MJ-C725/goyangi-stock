@@ -238,6 +238,7 @@ dialog.page .dlg{max-width:720px;margin:0 auto;padding:0 16px 24px}
 dialog.page h2{margin-top:6px}
 .pgBack:focus{outline:none!important;box-shadow:none!important}
 .od .csP{font-size:13px!important;padding:2px 6px!important;text-align:right}
+.hgW{grid-column:1/3}.hp h3{font-size:15px;margin:16px 0 6px}.hp p,.hp li{font-size:14px;line-height:1.6;margin:4px 0}.hp ol{padding-left:20px;margin:4px 0}.hp .warn{font-size:13px}.mvHint{font-size:13px;color:#6B4528;background:#F6F1EB;border-radius:8px;padding:8px 10px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -288,6 +289,7 @@ dialog.page h2{margin-top:6px}
    <button type="button" data-go="toss"><i>⬆️</i><b>토스 포스 업로드</b><small>새 상품 엑셀</small></button>
    <button type="button" data-go="set"><i>⚙️</i><b>카테고리 설정</b><small>분류 · 코드 규칙</small></button>
   </div>
+  <div class="hg"><button type="button" data-go="help" class="hgW"><i>📖</i><b>사용법</b><small>자주 하는 일 정리</small></button></div>
  </div>
  <p class="note" id="note"></p>
  <div class="grid" id="list"></div>
@@ -304,6 +306,7 @@ dialog.page h2{margin-top:6px}
  <div class="seg" id="mvType"></div>
  <label>수량<div class="step"><button type="button" data-s="-1">−</button><input id="mvAmt" type="number" inputmode="numeric" min="0" step="any" value="1"><button type="button" data-s="1">+</button></div></label>
  <div class="sub" id="mvPrev"></div>
+ <div class="mvHint" id="mvHint" hidden>실제로 센 개수를 넣어 주세요. 메모에 '실사' 같은 이유를 적으면 기록에 남아요. 판매로 잡히지 않아서 위탁 정산에는 들어가지 않아요.</div>
  <label>메모 (선택)<input id="mvMemo" placeholder="예: 거래처 입고, 시음용"></label>
  <div class="acts"><button type="button" id="mvEdit">정보 수정</button><button type="button" id="mvOff">비활성화</button><span style="flex:1"></span><button type="button" id="mvCancel">닫기</button><button class="pri" id="mvSave" type="submit">저장</button></div>
  <div class="hist" id="mvHist"></div>
@@ -385,6 +388,30 @@ dialog.page h2{margin-top:6px}
  <div class="tsxr"><input type="date" id="tsFrom" aria-label="기준 날짜"><span id="tsN" class="sub"></span><button type="button" id="tsGo">엑셀 받기</button></div></div>
  <div class="sub">받은 엑셀을 토스 포스의 상품 한 번에 등록에 올려 주세요.</div>
  <div class="acts"><button type="button" id="tsClose">닫기</button></div>
+</form></dialog>
+<dialog id="help" class="page"><form class="dlg" method="dialog"><div class="pgBar"><button type="button" class="pgBack" autofocus>‹ 메뉴</button></div>
+ <h2>사용법</h2>
+ <div class="hp">
+ <h3>실제 재고와 숫자가 다를 때</h3>
+ <ol><li>재고 보기에서 상품 <b>이름</b>을 눌러요.</li><li>종류에서 <b>수량 맞추기</b>를 골라요.</li><li>실제로 센 개수를 넣고, 메모에 '실사' 같은 이유를 적고 저장해요.</li></ol>
+ <p>기록에 얼마나 달랐는지 남고, 판매로 잡히지 않아 위탁 정산에도 들어가지 않아요.</p>
+ <p class="warn">− / + 버튼은 판매·입고로 기록돼요. 실제 재고를 맞출 때는 쓰지 마세요.</p>
+ <h3>판매가 바꾸기</h3>
+ <p>판매가는 <b>상품 정보 수정</b>에서만 바꿀 수 있어요. 바꾼 날짜를 기억해서, 그 전에 팔린 건 예전 가격으로 정산돼요.</p>
+ <h3>입고</h3>
+ <p>메뉴 › 입고 › 새 품목 하나 추가, 또는 여러 개 한 번에 추가·입고. 여러 개 입고 화면에서 바코드 엑셀도 같이 받을 수 있어요.</p>
+ <h3>바코드 출력</h3>
+ <p>메뉴 › 바코드 출력에서 상품을 눌러 골라요. 꾹 누른 채 위아래로 끌면 여러 개가 한 번에 골라져요. 다 고르면 '바코드 엑셀 만들기'.</p>
+ <h3>위탁 정산</h3>
+ <p>정산월과 거래처를 고르면 정산서가 나와요. 가격 칸이 보이면 앱에 가격이 없는 예전 상품이라, 한 번 넣으면 기억해요. '이메일 보내기'는 메일 앱을 열어 내용을 채워 줘요. 보내기는 직접 눌러 주세요.</p>
+ <h3>토스 판매</h3>
+ <p>토스에서 팔린 건 30분마다 자동으로 빠져요. 앱 상품과 이름이 안 맞는 판매는 오른쪽 위 <b>미분류 판매</b>에 모여요. 눌러서 어느 상품인지 골라 주세요.</p>
+ <h3>토스 포스 업로드</h3>
+ <p>날짜를 고르면 그 뒤에 새로 추가한 매입 상품을 엑셀로 받아요. 토스 포스 › 상품 한 번에 등록에 올려요.</p>
+ <h3>앱이 예전 화면으로 보일 때</h3>
+ <p>최근 앱 목록에서 밀어서 완전히 닫았다가 다시 열어 주세요.</p>
+ </div>
+ <div class="acts"><button type="button" class="pgBack2">닫기</button></div>
 </form></dialog>
 <dialog id="cf"><form class="dlg" method="dialog"><h2 id="cfMsg"></h2><div class="acts"><button value="no">취소</button><button value="yes" class="pri danger" id="cfYes">삭제</button></div></form></dialog>
 <div id="toast" role="status"></div>
