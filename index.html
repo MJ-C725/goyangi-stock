@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>고양이서랍 매장 관리</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#FBFAF6">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -123,17 +123,19 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 .cst{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.cst th,.cst td{border:1px solid var(--line);padding:6px 8px;text-align:left}.cst td:last-child{text-align:right}.cst td:nth-child(n+3),.cst th{white-space:nowrap}.cst td:first-child{white-space:nowrap}#prt{display:none}
 @media print{body>*:not(#prt){display:none!important}#prt{display:block;color:#000;background:#fff;padding:10mm}#prt .cst th,#prt .cst td{border:1px solid #999}#prt h3{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-/* theme: 크림 + 세이지 그린 */
-:root{--bg:light-dark(#FBFAF6,#161a17);--ink:light-dark(#2F3B33,#e8efe6);--mut:light-dark(#8A948C,#a3ada5);--line:light-dark(#E6E9E2,#2d332e);--card:light-dark(#ffffff,#1f2420);--y:light-dark(#FBFAF6,#161a17);--yi:light-dark(#2F3B33,#e8efe6);--acc:#7A9E7E;--soft:light-dark(#E8EFE6,#28302a)}
+/* theme: B 화이트 + 모카 */
+:root{--bg:light-dark(#FFFFFF,#1c1612);--ink:light-dark(#2B211A,#f4ebe2);--mut:light-dark(#8F8073,#b9a595);--line:light-dark(#EEE7DF,#3a2e26);--card:light-dark(#FAF8F5,#251d18);--y:light-dark(#FFFFFF,#1c1612);--yi:light-dark(#2B211A,#f4ebe2);--acc:#8B5E3C;--soft:light-dark(#F6F1EB,#2e241d);--out:light-dark(#D63F31,#ff6b63)}
 header{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+h1{font-weight:800}
 button{background:var(--soft);border-color:transparent}
-.pri,.st.on,.tabs button.on,.seg button.on,.ho.on{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}
-.tabs button{background:transparent;border-color:var(--line)}
+.pri,.st.on,.tabs button.on,.seg button.on,.ho.on{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important;font-weight:700}
+.tabs button{background:var(--soft);border-color:transparent}
 .st{background:var(--card);border:1px solid var(--line);color:var(--ink)}
 .it{background:var(--card);border-color:var(--line)}
 .it.low,.it.out{border-color:var(--line)}
+.t-out{color:#D63F31;background:#FDE8E6}
 #csBtn{background:var(--soft)!important}
-input,select,textarea{background:var(--card)}
+input,select,textarea{background:#fff;border-color:var(--line)}
 dialog{background:var(--bg)}
 .setg,.bir{background:var(--card)}
 </style>
