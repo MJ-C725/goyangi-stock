@@ -239,6 +239,7 @@ dialog.page h2{margin-top:6px}
 .pgBack:focus{outline:none!important;box-shadow:none!important}
 .od .csP{font-size:13px!important;padding:2px 6px!important;text-align:right}
 .hgW{grid-column:1/3}.hp h3{font-size:15px;margin:16px 0 6px}.hp p,.hp li{font-size:14px;line-height:1.6;margin:4px 0}.hp ol{padding-left:20px;margin:4px 0}.hp .warn{font-size:13px}.mvHint{font-size:13px;color:#6B4528;background:#F6F1EB;border-radius:8px;padding:8px 10px;line-height:1.5}
+.setgh{grid-template-columns:minmax(0,1fr) 4.2em auto auto auto}.sets{grid-template-columns:1.2em minmax(0,1fr) 4.2em auto auto auto}.setg.off,.sets.off{opacity:.55}.setg .tag{align-self:center;justify-self:end}
 </style>
 </head>
 <body>
@@ -377,7 +378,7 @@ dialog.page h2{margin-top:6px}
  <h2>위탁 판매 정산</h2>
  <div class="sub">정산월, 거래처, 수수료율만 고르면 그 달 판매 내역으로 정산서를 만들어요. 수수료율은 거래처마다 기억해요.</div>
  <div class="row"><label>정산월<input id="csMonth" type="month"></label><label>거래처<select id="csVendor"></select></label></div>
- <div class="row"><label>수수료율 (%)<input id="csRate" type="number" inputmode="decimal" min="0" max="100" step="any"></label><label class="tpa" style="align-self:end"><input id="csVat" type="checkbox"> 수수료 부가세(10%) 빼기</label></div>
+ <div class="row"><label>수수료율 (%)<input id="csRate" type="number" inputmode="decimal" min="0" max="100" step="any"></label><label class="tpa" style="align-self:end"><input id="csVat" type="checkbox"> 수수료 부가세(10%) 받기</label></div>
  <div class="row"><label>거래처 이메일<input id="csMail" type="email" inputmode="email" placeholder="작가 이메일 (거래처마다 기억해요)"></label></div>
  <div id="csOut"></div>
  <div class="acts"><button type="button" id="csClose">닫기</button><button type="button" id="csCopy">글로 복사</button><button type="button" id="csMailGo">이메일 보내기</button><button type="button" class="pri" id="csPrint">인쇄 · PDF 저장</button></div>
@@ -403,11 +404,14 @@ dialog.page h2{margin-top:6px}
  <h3>바코드 출력</h3>
  <p>메뉴 › 바코드 출력에서 상품을 눌러 골라요. 꾹 누른 채 위아래로 끌면 여러 개가 한 번에 골라져요. 다 고르면 '바코드 엑셀 만들기'.</p>
  <h3>위탁 정산</h3>
- <p>정산월과 거래처를 고르면 정산서가 나와요. 가격 칸이 보이면 앱에 가격이 없는 예전 상품이라, 한 번 넣으면 기억해요. '이메일 보내기'는 메일 앱을 열어 내용을 채워 줘요. 보내기는 직접 눌러 주세요.</p>
+ <p>정산월과 거래처를 고르면 정산서가 나와요. 가격 칸이 보이면 앱에 가격이 없는 예전 상품이라, 한 번 넣으면 기억해요. 수수료에 부가세를 받는 거래처만 <b>수수료 부가세(10%) 받기</b>에 체크해요. 체크하면 수수료의 10%를 더 빼고 정산해요. 거래처마다 기억해요. '이메일 보내기'는 메일 앱을 열어 내용을 채워 줘요. 보내기는 직접 눌러 주세요.</p>
  <h3>토스 판매</h3>
  <p>토스에서 팔린 건 30분마다 자동으로 빠져요. 앱 상품과 이름이 안 맞는 판매는 오른쪽 위 <b>미분류 판매</b>에 모여요. 눌러서 어느 상품인지 골라 주세요.</p>
  <h3>토스 포스 업로드</h3>
  <p>날짜를 고르면 그 뒤에 새로 추가한 매입 상품을 엑셀로 받아요. 토스 포스 › 상품 한 번에 등록에 올려요.</p>
+ <h3>안 쓰는 상품·분류 숨기기</h3>
+ <p><b>상품</b>: 재고 보기에서 이름을 눌러 <b>비활성화</b>. 다시 쓰려면 <b>다시 활성화</b>.</p>
+ <p><b>분류</b>: 메뉴 › 카테고리 설정에서 대분류 <b>수정</b>을 누른 뒤, 대분류나 소분류 옆 <b>비활성화</b>를 누르고 저장해요. 비활성 분류는 새 상품을 넣을 때 목록에 안 나와요. 이미 있는 상품과 기록은 그대로예요.</p>
  <h3>앱이 예전 화면으로 보일 때</h3>
  <p>최근 앱 목록에서 밀어서 완전히 닫았다가 다시 열어 주세요.</p>
  </div>
