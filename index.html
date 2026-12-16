@@ -256,6 +256,7 @@ dialog.page h2{margin-top:6px}
 .csVv input{width:18px;height:18px;min-height:0!important;margin:0}.csV button,.csAdd button{min-height:38px;padding:6px 10px;font-size:13px}
 @media(max-width:420px){.csV,.csAdd{grid-template-columns:minmax(0,1fr) auto auto!important}.csV .csVn,.csAdd #csNew{grid-column:1/-1}}
 .csV .csE,.csAdd #csNewE{grid-column:1/-1;min-height:38px!important;padding:6px 10px!important}#cs #csMail[readonly]{background:#f3ece4;color:#5a4638}
+.csFromL{display:grid!important;gap:4px;margin:10px 0 4px!important;font-size:14px;font-weight:600;color:#3b2a20}.csFromL input{min-height:40px!important}
 </style>
 </head>
 <body>
@@ -396,7 +397,7 @@ dialog.page h2{margin-top:6px}
  <div class="row"><label>정산월<input id="csMonth" type="month"></label><label>거래처<select id="csVendor"></select></label></div>
  <div class="row"><label>수수료율(%)<input id="csRate" type="number" readonly tabindex="-1"></label><label class="tpa" style="align-self:end"><input id="csVat" type="checkbox" disabled> 수수료 부가세(10%) 받기</label></div>
  <div class="row"><label>이메일<input id="csMail" type="email" readonly tabindex="-1" placeholder="거래처 관리에서 넣어요"></label></div>
- <details id="csMg"><summary>거래처 관리 (추가 · 수수료 · 이메일 · 비활성화)</summary><div id="csVl"></div>
+ <details id="csMg"><summary>거래처 관리 (추가 · 수수료 · 이메일 · 비활성화)</summary><label class="csFromL">우리 가게 이메일 (보내는 사람)<input id="csFrom" type="email" inputmode="email" placeholder="가게 이메일을 한 번 넣으면 기억해요"></label><div id="csVl"></div>
  <div class="csAdd"><input id="csNew" placeholder="새 거래처(작가) 이름" aria-label="새 거래처 이름"><label class="csVr"><input id="csNewR" type="number" inputmode="decimal" min="0" max="100" step="any" value="30" aria-label="수수료율">%</label><label class="csVv"><input id="csNewT" type="checkbox" checked> 부가세 받기</label><button type="button" id="csNewGo">추가</button><input id="csNewE" type="email" inputmode="email" placeholder="이메일 (선택)" aria-label="새 거래처 이메일"></div></details>
  <div id="csOut"></div>
  <div class="acts"><button type="button" id="csClose">닫기</button><button type="button" id="csCopy">글로 복사</button><button type="button" id="csMailGo">이메일 보내기</button><button type="button" class="pri" id="csPrint">인쇄 · PDF 저장</button></div>
@@ -424,7 +425,7 @@ dialog.page h2{margin-top:6px}
  <h3>바코드 출력</h3>
  <p>메뉴 › 바코드 출력에서 상품을 눌러 골라요. 꾹 누른 채 위아래로 끌면 여러 개가 한 번에 골라져요. 다 고르면 '바코드 엑셀 만들기'.</p>
  <h3>위탁 정산</h3>
- <p>정산월과 거래처를 고르면 정산서가 나와요. 가격 칸이 보이면 앱에 가격이 없는 예전 상품이라, 한 번 넣으면 기억해요. 수수료율과 부가세 받기는 <b>거래처 관리</b>에 저장된 값으로 정산돼요. 부가세 받기에 체크된 거래처는 수수료의 10%를 더 빼고 정산해요. '이메일 보내기'는 메일 앱을 열어 내용을 채워 줘요. 보내기는 직접 눌러 주세요.</p>
+ <p>정산월과 거래처를 고르면 정산서가 나와요. 가격 칸이 보이면 앱에 가격이 없는 예전 상품이라, 한 번 넣으면 기억해요. 수수료율과 부가세 받기는 <b>거래처 관리</b>에 저장된 값으로 정산돼요. 부가세 받기에 체크된 거래처는 수수료의 10%를 더 빼고 정산해요. '이메일 보내기'는 메일 앱을 열어 내용을 채워 줘요. 거래처 관리의 <b>우리 가게 이메일</b>이 참조(CC)와 서명에 들어가요. 실제로 보내는 계정은 메일 앱에서 고르니, 그 주소로 로그인된 메일 앱(예: 네이버 메일)에서 보내 주세요. 보내기는 직접 눌러 주세요.</p>
  <h3>위탁 거래처(작가) 추가 · 비활성화</h3>
  <p>메뉴 › 위탁 정산 › <b>거래처 관리</b>를 펼쳐요. 아래 칸에 이름, 수수료율, 부가세 받기, 이메일을 넣고 <b>추가</b>. 이미 있는 거래처의 수수료율, 부가세, 이메일도 여기서 바꾸면 바로 저장돼요. 정산 화면에서는 보기만 하고 바꿀 수 없어요. 더 이상 거래하지 않는 곳은 <b>비활성화</b>를 누르면 거래처 목록에서 빠져요. 기록과 상품은 그대로고, <b>다시 활성화</b>로 되돌릴 수 있어요.</p>
  <h3>토스 판매</h3>
