@@ -245,6 +245,7 @@ dialog.page h2{margin-top:6px}
 #cs .row>label:not(.tpa)>input,#cs .row>label:not(.tpa)>select{margin:0;width:100%;color:#2a1d16;font-weight:500}
 #cs .row>label.tpa{align-self:flex-end!important;color:#3b2a20;font-size:15px;font-weight:600}
 #cs>.dlg>.sub{color:#5a4638}
+.tpP{margin-left:10px;font-weight:700;color:#7a4a2a}.tpD{color:#3b2a20;font-size:14px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -373,7 +374,7 @@ dialog.page h2{margin-top:6px}
  <div class="acts"><button type="button" id="biClose">닫기</button><button type="button" id="biXls">바코드 출력</button><button type="button" id="biSave" class="pri">입고 저장</button></div>
 </form></dialog>
 <dialog id="tp"><form class="dlg" method="dialog">
- <h2>토스 판매 확인 필요</h2>
+ <h2>미분류 판매</h2>
  <div class="sub">토스 “소품” 판매인데 재고 목록에서 어떤 품목인지 찾지 못한 것들이에요. 맞는 품목을 골라 빼 주세요. 목록에 없는 상품이면 먼저 “입고 → 새 품목 하나 추가”로 등록한 뒤 고르면 돼요.</div>
  <datalist id="tpItems"></datalist>
  <div id="tpList"></div>
@@ -411,7 +412,7 @@ dialog.page h2{margin-top:6px}
  <h3>위탁 정산</h3>
  <p>정산월과 거래처를 고르면 정산서가 나와요. 가격 칸이 보이면 앱에 가격이 없는 예전 상품이라, 한 번 넣으면 기억해요. 수수료에 부가세를 받는 거래처만 <b>수수료 부가세(10%) 받기</b>에 체크해요. 체크하면 수수료의 10%를 더 빼고 정산해요. 거래처마다 기억해요. '이메일 보내기'는 메일 앱을 열어 내용을 채워 줘요. 보내기는 직접 눌러 주세요.</p>
  <h3>토스 판매</h3>
- <p>토스에서 팔린 건 30분마다 자동으로 빠져요. 앱 상품과 이름이 안 맞는 판매는 오른쪽 위 <b>미분류 판매</b>에 모여요. 눌러서 어느 상품인지 골라 주세요.</p>
+ <p>토스에서 팔린 건 30분마다 자동으로 빠져요. 앱 상품과 이름이 안 맞는 판매는 오른쪽 위 <b>미분류 판매</b>에 모여요. 눌러서 어느 상품인지 골라 주세요. 판매 날짜, 시간, 가격이 같이 나와서 토스 영수증과 맞춰 보기 쉬워요.</p>
  <h3>토스 포스 업로드</h3>
  <p>날짜를 고르면 그 뒤에 새로 추가한 매입 상품을 엑셀로 받아요. 토스 포스 › 상품 한 번에 등록에 올려요.</p>
  <h3>안 쓰는 상품·분류 숨기기</h3>
