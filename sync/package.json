@@ -1,0 +1,6 @@
+{
+  "name": "goyangi-toss-sync",
+  "private": true,
+  "type": "module",
+  "dependencies": { "firebase": "13.3.0" }
+}
