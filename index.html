@@ -246,6 +246,9 @@ dialog.page h2{margin-top:6px}
 #cs .row>label.tpa{align-self:flex-end!important;color:#3b2a20;font-size:15px;font-weight:600}
 #cs>.dlg>.sub{color:#5a4638}
 .tpP{margin-left:10px;font-weight:700;color:#7a4a2a}.tpD{color:#3b2a20;font-size:14px;margin-top:2px}
+#csMg{border:1px solid #eadfd3;border-radius:12px;padding:10px 12px;margin:2px 0}#csMg summary{font-weight:700;color:#3b2a20;font-size:15px;cursor:pointer}
+.csV{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f1e8de}.csV b{font-size:15px}.csV.off b,.csV.off small{opacity:.55}
+.csAdd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -386,6 +389,8 @@ dialog.page h2{margin-top:6px}
  <div class="row"><label>정산월<input id="csMonth" type="month"></label><label>거래처<select id="csVendor"></select></label></div>
  <div class="row"><label>수수료율(%)<input id="csRate" type="number" inputmode="decimal" min="0" max="100" step="any"></label><label class="tpa" style="align-self:end"><input id="csVat" type="checkbox"> 수수료 부가세(10%) 받기</label></div>
  <div class="row"><label>이메일<input id="csMail" type="email" inputmode="email" placeholder="작가 이메일 (거래처마다 기억해요)"></label></div>
+ <details id="csMg"><summary>거래처 관리 (추가 · 비활성화)</summary><div id="csVl"></div>
+ <div class="csAdd"><input id="csNew" placeholder="새 거래처(작가) 이름" aria-label="새 거래처 이름"><button type="button" id="csNewGo">추가</button></div></details>
  <div id="csOut"></div>
  <div class="acts"><button type="button" id="csClose">닫기</button><button type="button" id="csCopy">글로 복사</button><button type="button" id="csMailGo">이메일 보내기</button><button type="button" class="pri" id="csPrint">인쇄 · PDF 저장</button></div>
 </form></dialog>
@@ -413,6 +418,8 @@ dialog.page h2{margin-top:6px}
  <p>메뉴 › 바코드 출력에서 상품을 눌러 골라요. 꾹 누른 채 위아래로 끌면 여러 개가 한 번에 골라져요. 다 고르면 '바코드 엑셀 만들기'.</p>
  <h3>위탁 정산</h3>
  <p>정산월과 거래처를 고르면 정산서가 나와요. 가격 칸이 보이면 앱에 가격이 없는 예전 상품이라, 한 번 넣으면 기억해요. 수수료율과 부가세 체크는 거래처마다 기억해서 다음에 자동으로 채워져요. 수수료에 부가세를 받는 거래처만 <b>수수료 부가세(10%) 받기</b>에 체크해요. 체크하면 수수료의 10%를 더 빼고 정산해요. 거래처마다 기억해요. '이메일 보내기'는 메일 앱을 열어 내용을 채워 줘요. 보내기는 직접 눌러 주세요.</p>
+ <h3>위탁 거래처(작가) 추가 · 비활성화</h3>
+ <p>메뉴 › 위탁 정산 › <b>거래처 관리</b>를 펼쳐요. 아래 칸에 이름을 넣고 <b>추가</b>. 더 이상 거래하지 않는 곳은 <b>비활성화</b>를 누르면 거래처 목록에서 빠져요. 기록과 상품은 그대로고, <b>다시 활성화</b>로 되돌릴 수 있어요.</p>
  <h3>토스 판매</h3>
  <p>토스에서 팔린 건 30분마다 자동으로 빠져요. 앱 상품과 이름이 안 맞는 판매는 오른쪽 위 <b>미분류 판매</b>에 모여요. 눌러서 어느 상품인지 골라 주세요. 판매 날짜, 시간, 가격이 같이 나와서 토스 영수증과 맞춰 보기 쉬워요.</p>
  <h3>토스 포스 업로드</h3>
