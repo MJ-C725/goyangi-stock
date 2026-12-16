@@ -65,6 +65,7 @@ main{padding:14px 0 120px}
 .log th{font-size:13px;color:var(--mut);font-weight:600}
 .plus{color:var(--ok);font-weight:700}.minus{color:var(--out);font-weight:700}
 /* compact */
+.top{flex-wrap:nowrap}.top>div{min-width:0}.top h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tpBtn{flex:none;padding:0 10px;font-size:13px}.top img{width:40px;height:40px}.top{gap:8px}.top2{display:flex;gap:6px;align-items:center;padding:0 0 8px}.top2 .sp{flex:1}.top2 button{min-height:36px;padding:0 12px;font-size:14px}
 .logbar{display:flex;gap:4px;align-items:center;padding:0 0 8px;flex-wrap:wrap}.lbr{min-height:32px;padding:0 12px;font-size:13px;border-radius:999px;flex:none}.lbr.on{background:var(--acc,var(--ink));color:#fff;font-weight:700}#lbMonth{width:auto;flex:none;min-height:32px;padding:2px 8px;font-size:13px}.lbm{display:flex;gap:4px;flex:none}.lbm button{min-height:32px;padding:0 10px;font-size:13px;border-radius:999px;flex:none}.lbm button.on{background:var(--acc,var(--ink));color:#fff;font-weight:700}.lbd{display:flex;gap:3px;align-items:center;flex:none;font-size:13px;color:var(--mut)}.lbd input{width:7.9em;min-height:32px;padding:2px 2px;font-size:12px}
 .bpr{display:grid;grid-template-columns:auto minmax(0,1fr) 4.5em;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.bpr input[type=checkbox]{width:20px;height:20px;min-height:0}.bpr input[type=number]{min-height:34px;padding:2px 6px;text-align:center}.bpr small{display:block;font-size:11px}
 .setg.lock input[readonly]{border-color:transparent;background:transparent;pointer-events:none}.setg .gEdit{font-weight:700}
@@ -150,9 +151,11 @@ dialog{background:var(--bg)}
   <div><h1>고양이서랍 매장 관리</h1><div class="sub" id="statusLine"><span id="status">불러오는 중…</span></div></div>
   <span class="sp"></span>
   <button id="tpBtn" class="pri" hidden>토스 확인 필요</button>
+ </div>
+ <div class="top2">
   <button id="csBtn" style="background:rgba(255,255,255,.6);border:0">위탁 정산</button>
   <button id="tossBtn" hidden style="background:rgba(255,255,255,.6);border:0">토스 판매 반영</button>
-  <button id="setBtn">설정</button><button class="pri" id="addBtn">+ 품목 추가</button>
+  <button id="setBtn">설정</button><span class="sp"></span><button class="pri" id="addBtn">+ 품목 추가</button>
  </div>
  <div class="stats" id="stats">
   <button class="st" data-f="all"><b id="sAll">–</b><span>전체 품목</span></button>
