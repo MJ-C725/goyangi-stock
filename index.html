@@ -170,7 +170,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
  <h2 id="edTitle">품목 추가</h2>
  <div class="seg" id="edCat"><button type="button" data-c="소품">소품</button><button type="button" data-c="위탁">위탁</button><button type="button" data-c="카페">카페 재료</button></div>
  <label>이름<input id="fName" required></label>
- <div class="row"><label>분류<input id="fGroup" placeholder="예: 문구, 유제품, 포장재"></label><label id="lVendor">거래처<input id="fVendor"></label></div>
+ <div class="row"><label>분류<input id="fGroup" list="grpList" placeholder="예: 문구, 식기, 키링"><datalist id="grpList"></datalist></label><label id="lVendor">거래처<input id="fVendor"></label></div>
  <div class="row"><label>현재 수량<input id="fQty" type="number" inputmode="decimal" step="any" value="0"></label><label>최소 재고 (이하면 부족 표시)<input id="fMin" type="number" inputmode="decimal" step="any" min="0"></label></div>
  <div class="row"><label>단위<input id="fUnit" placeholder="개, 팩, 봉, kg"></label><label>판매가 / 단가 (원)<input id="fPrice" type="number" inputmode="numeric" min="0"></label></div>
  <div class="row"><label>코드 / 바코드<input id="fCode"></label><label>보관 위치<input id="fPlace"></label></div>
