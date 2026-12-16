@@ -145,6 +145,9 @@ dialog{background:var(--bg)}
 .setg,.bir{background:var(--card)}
 .hx{display:flex;gap:10px;align-items:center;padding:10px 0 8px}.hlogo{width:56px;height:56px;flex:none}.hc{flex:1;min-width:0;display:grid;gap:6px}.hc1{display:flex;gap:6px;align-items:center;min-width:0}.hc1 h1{font-size:20px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.hc1 .sp{flex:1}#tpBtn{flex:none;min-height:32px;padding:0 10px;font-size:12.5px}.hc2{display:flex;gap:5px;flex-wrap:wrap}.hc2 button{min-height:32px;padding:0 11px;font-size:13px;white-space:nowrap}
 @media(max-width:600px){.hlogo{width:48px;height:48px}.hc1 h1{font-size:18px}}
+.stats{display:flex!important;gap:6px!important;padding:0 0 8px!important;margin:0!important;grid-template-columns:none!important}.stats .st{display:inline-flex!important;flex-direction:row!important;align-items:baseline;gap:4px;padding:3px 10px!important;min-height:0!important;flex:0 0 auto!important;border-radius:999px}.stats .st b{font-size:13px!important;line-height:1.2}.stats .st span{font-size:12px!important;margin:0!important}
+.hx{padding:10px 0 6px}.hc2{padding:0 0 10px}
+.stats .st[hidden],.stats[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -155,16 +158,10 @@ dialog{background:var(--bg)}
   <img class="hlogo" src="icon-192.png" width="56" height="56" alt="" style="border-radius:22%">
   <div class="hc">
    <div class="hc1"><h1>고양이서랍 매장 관리</h1><span class="sp"></span><button id="tpBtn" class="pri" hidden>토스 확인 필요</button></div>
-   <div class="hc2"><button id="csBtn">위탁 정산</button><button id="setBtn">카테고리 설정</button><button class="pri" id="addBtn">입고</button><button id="tossBtn" hidden>토스 판매 반영</button></div>
    <div class="sub" id="statusLine"><span id="status">불러오는 중…</span></div>
   </div>
  </div>
- <div class="stats" id="stats">
-  <button class="st" data-f="all"><b id="sAll">–</b><span>전체 품목</span></button>
-  <button class="st" data-f="low"><b id="sLow">–</b><span>부족 (최소재고 이하)</span></button>
-  <button class="st" data-f="out"><b id="sOut">–</b><span>품절</span></button>
-  <button class="st" id="orderBtn" data-f="order" hidden><b id="sOrd">복사</b><span>발주 목록 복사</span></button>
- </div>
+  <div class="hc2"><button id="csBtn">위탁 정산</button><button id="setBtn">카테고리 설정</button><button class="pri" id="addBtn">입고</button><button id="tossBtn" hidden>토스 판매 반영</button></div>
 </div></header>
 <nav><div class="wrap">
  <div class="tabs" id="tabs">
@@ -178,6 +175,12 @@ dialog{background:var(--bg)}
   <button id="lowBtn" type="button" class="ho">부족만 보기</button>
   <button id="selBtn" type="button" class="ho">바코드 출력</button>
   <button id="offBtn" type="button" class="ho" hidden>비활성</button>
+ </div>
+ <div class="stats" id="stats">
+  <button class="st" data-f="all"><b id="sAll">–</b><span>전체</span></button>
+  <button class="st" data-f="low"><b id="sLow">–</b><span>부족</span></button>
+  <button class="st" data-f="out"><b id="sOut">–</b><span>품절</span></button>
+  <button class="st" id="orderBtn" data-f="order" hidden><b id="sOrd">복사</b><span>발주 목록 복사</span></button>
  </div>
 </div></nav>
 <main><div class="wrap">
