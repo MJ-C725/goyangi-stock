@@ -184,6 +184,9 @@ header *,nav *{box-sizing:border-box}
 /* nav block outer spacing */
 nav .tabs{padding-top:20px!important}
 nav .stats{padding-bottom:20px!important}
+.stats .st.stc{pointer-events:auto!important;cursor:pointer;gap:5px!important;align-items:center!important}.stc input{width:15px;height:15px;margin:0;accent-color:#8B5E3C;flex:none}.bar #hoBtn[hidden]{display:none!important}
+.stats{align-items:stretch}.stats label.st.stc{display:inline-flex!important;flex-direction:row!important;justify-content:center;color:var(--ink);margin:0;border:1px solid var(--line);background:var(--card);height:auto}
+.bar .ochk{display:inline-flex!important;flex:none;align-items:center;gap:6px;padding:0 12px;min-height:38px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:14px!important;cursor:pointer;margin:0}.bar .ochk input{width:16px!important;height:16px!important;min-height:0!important;margin:0;padding:0;accent-color:#8B5E3C;flex:none}
 </style>
 </head>
 <body>
@@ -207,8 +210,9 @@ nav .stats{padding-bottom:20px!important}
  <div class="bar" id="bar">
   <input id="q" type="search" placeholder="상품명, 분류, 거래처, 코드로 찾기" aria-label="검색">
   <select id="sort" aria-label="정렬"><option value="status">부족 먼저</option><option value="name">이름순</option><option value="qty">수량 적은순</option><option value="recent">최근 바뀐순</option></select>
-  <button id="hoBtn" type="button" class="ho">품절 숨기기</button>
+  <button id="hoBtn" type="button" class="ho" hidden>품절 숨기기</button>
   <button id="lowBtn" type="button" class="ho">부족만 보기</button>
+  <label class="ochk"><input type="checkbox" id="outChk">품절</label>
   <button id="offBtn" type="button" class="ho" hidden>비활성</button>
  </div>
  <div class="stats" id="stats">
