@@ -161,6 +161,9 @@ header{background:#F6F1EB!important;border-bottom:1px solid #E6DBCF!important}he
 .hc2{flex-wrap:nowrap!important;gap:6px!important}.hc2 button,.hc2 button.pri{padding:0 10px!important}
 .hc2 button{flex:none!important}@media(max-width:400px){.hc2 button,.hc2 button.pri{font-size:13px!important;padding:0 8px!important}.hc2{gap:5px!important}}
 .hc2{flex-wrap:wrap!important;row-gap:6px!important}
+.hsep{width:1px;align-self:stretch;background:#D9C8B6;margin:4px 4px;flex:none}.hc2 #selBtn.on{background:#8B5E3C!important;color:#fff!important;border-color:#8B5E3C!important}
+.hc1 #tpBtn{flex:none;min-height:34px;padding:0 12px;border-radius:8px;font-size:13px!important;background:#8B5E3C!important;color:#fff!important;border:1px solid #8B5E3C!important}@media(max-width:400px){.hc2{gap:4px!important}.hc2 button,.hc2 button.pri{padding:0 7px!important}.hsep{margin:4px 2px}}
+@media(max-width:400px){.hc1 h1{font-size:17px!important}header .hlogo{width:46px;height:46px}.hc1 #tpBtn{padding:0 9px}}
 </style>
 </head>
 <body>
@@ -170,11 +173,11 @@ header{background:#F6F1EB!important;border-bottom:1px solid #E6DBCF!important}he
  <div class="hx">
   <img class="hlogo" src="icon-192.png" width="56" height="56" alt="" style="border-radius:22%">
   <div class="hc">
-   <div class="hc1"><h1>고양이서랍 매장 관리</h1></div>
+   <div class="hc1"><h1>고양이서랍 매장 관리</h1><span class="sp"></span><button id="tpBtn" class="pri" hidden>미분류 판매</button></div>
    <div class="sub" id="statusLine"><span id="status">불러오는 중…</span></div>
   </div>
  </div>
-  <div class="hc2"><button id="csBtn">위탁 정산</button><button id="setBtn">카테고리 설정</button><button class="pri" id="addBtn">입고</button><button id="tossBtn" hidden>토스 판매 반영</button><button id="tpBtn" class="pri" hidden>미분류 판매</button></div>
+  <div class="hc2"><button class="pri" id="addBtn">입고</button><button id="setBtn">카테고리 설정</button><i class="hsep"></i><button id="csBtn">위탁 정산</button><button id="selBtn" type="button" class="ho">바코드 출력</button><button id="tossBtn" hidden>토스 판매 반영</button></div>
 </div></header>
 <nav><div class="wrap">
  <div class="tabs" id="tabs">
@@ -186,7 +189,6 @@ header{background:#F6F1EB!important;border-bottom:1px solid #E6DBCF!important}he
   <select id="sort" aria-label="정렬"><option value="status">부족 먼저</option><option value="name">이름순</option><option value="qty">수량 적은순</option><option value="recent">최근 바뀐순</option></select>
   <button id="hoBtn" type="button" class="ho">품절 숨기기</button>
   <button id="lowBtn" type="button" class="ho">부족만 보기</button>
-  <button id="selBtn" type="button" class="ho">바코드 출력</button>
   <button id="offBtn" type="button" class="ho" hidden>비활성</button>
  </div>
  <div class="stats" id="stats">
