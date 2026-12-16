@@ -129,8 +129,8 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
   <div><h1>고양이서랍 재고</h1><div class="sub">소품 · 위탁 · 카페 재료 <span id="status">불러오는 중…</span></div></div>
   <span class="sp"></span>
   <button id="tpBtn" class="pri" hidden>토스 확인 필요</button>
-  <button id="biBtn">한꺼번에 입고</button><button id="csBtn" style="background:rgba(255,255,255,.6);border:0">위탁 정산</button>
-  <button id="tossBtn" style="background:rgba(255,255,255,.6);border:0">토스 판매 반영</button>
+  <button id="csBtn" style="background:rgba(255,255,255,.6);border:0">위탁 정산</button>
+  <button id="tossBtn" hidden style="background:rgba(255,255,255,.6);border:0">토스 판매 반영</button>
   <button class="pri" id="addBtn">+ 품목 추가</button>
  </div>
  <div class="stats" id="stats">
@@ -148,7 +148,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
   <input id="q" type="search" placeholder="상품명, 분류, 거래처, 코드로 찾기" aria-label="검색">
   <select id="sort" aria-label="정렬"><option value="status">부족한 것 먼저</option><option value="name">이름순</option><option value="qty">수량 적은 순</option><option value="recent">최근 바뀐 순</option></select>
   <button id="hoBtn" type="button" class="ho">품절 숨기기</button>
-  <button id="selBtn" type="button" class="ho">바코드 고르기</button>
+  <button id="selBtn" type="button" class="ho">바코드 출력</button>
   <button id="offBtn" type="button" class="ho" hidden>비활성</button>
  </div>
 </div></nav>
@@ -194,8 +194,15 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
  <div id="tsOut"></div>
  <div class="acts"><button type="button" id="tsCancel">닫기</button><button class="pri" id="tsApply" type="submit" disabled>재고에 반영</button></div>
 </form></dialog>
+<dialog id="addPick"><form class="dlg" method="dialog">
+ <h2>품목 추가</h2>
+ <button type="button" id="apOne">하나씩 추가</button>
+ <button type="button" id="apMany" class="pri">여러 개 한 번에 추가·입고</button>
+ <div class="sub">여러 개 한 번에: 새 품목과 기존 품목 입고를 한 화면에서 하고, 바코드 엑셀도 같이 받아요.</div>
+ <div class="acts"><button type="button" id="apClose">닫기</button></div>
+</form></dialog>
 <dialog id="bi"><form class="dlg" method="dialog">
- <h2>한꺼번에 입고 · 바코드 엑셀</h2>
+ <h2>여러 개 한 번에 추가·입고</h2>
  <div class="sub">상품명(또는 바코드)과 수량을 넣으세요. 목록에 없는 이름은 새 품목으로 추가되고 코드가 자동으로 붙어요. 저장하면 재고가 늘고, 바코드 엑셀(큐알·상품명·가격·수량)이 내려받아져요.</div>
  <div class="row"><label>새 품목 구분<select id="biCat"><option>소품</option><option>위탁</option></select></label><label>거래처 (새 품목)<input id="biVendor"></label></div>
  <label>메모 (선택)<input id="biMemo" placeholder="예: 12/16 도매꾹 입고"></label>
