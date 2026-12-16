@@ -65,6 +65,7 @@ main{padding:14px 0 120px}
 .log th{font-size:13px;color:var(--mut);font-weight:600}
 .plus{color:var(--ok);font-weight:700}.minus{color:var(--out);font-weight:700}
 /* compact */
+.t-off{color:var(--mut);background:color-mix(in srgb,var(--mut) 16%,transparent)}.it.offi{opacity:.6}
 .selbar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:20;display:flex;gap:6px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 10px;box-shadow:0 8px 30px rgba(0,0,0,.25);flex-wrap:wrap;max-width:calc(100vw - 16px)}.selbar span{font-weight:700;font-size:14px;padding:0 4px}
 .selm .it{cursor:pointer}.selm .it .qty{pointer-events:none;opacity:.4}.it.sel{outline:3px solid var(--a);outline-offset:-1px;background:color-mix(in srgb,var(--a) 12%,var(--card))}
 .bir{border:1px solid var(--line);border-radius:10px;padding:8px;display:grid;gap:6px}.bir2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.biS{font-size:12px}#biRows{display:grid;gap:6px}
@@ -148,6 +149,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
   <select id="sort" aria-label="정렬"><option value="status">부족한 것 먼저</option><option value="name">이름순</option><option value="qty">수량 적은 순</option><option value="recent">최근 바뀐 순</option></select>
   <button id="hoBtn" type="button" class="ho">품절 숨기기</button>
   <button id="selBtn" type="button" class="ho">바코드 고르기</button>
+  <button id="offBtn" type="button" class="ho" hidden>비활성</button>
  </div>
 </div></nav>
 <main><div class="wrap">
@@ -167,7 +169,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
  <label>수량<div class="step"><button type="button" data-s="-1">−</button><input id="mvAmt" type="number" inputmode="numeric" min="0" step="any" value="1"><button type="button" data-s="1">+</button></div></label>
  <div class="sub" id="mvPrev"></div>
  <label>메모 (선택)<input id="mvMemo" placeholder="예: 거래처 입고, 시음용"></label>
- <div class="acts"><button type="button" id="mvEdit">정보 수정</button><span style="flex:1"></span><button type="button" id="mvCancel">닫기</button><button class="pri" id="mvSave" type="submit">저장</button></div>
+ <div class="acts"><button type="button" id="mvEdit">정보 수정</button><button type="button" id="mvOff">비활성화</button><span style="flex:1"></span><button type="button" id="mvCancel">닫기</button><button class="pri" id="mvSave" type="submit">저장</button></div>
  <div class="hist" id="mvHist"></div>
 </form></dialog>
 
