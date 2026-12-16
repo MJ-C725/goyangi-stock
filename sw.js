@@ -1,5 +1,5 @@
 // 앱 화면 파일을 저장해 두고, 새 버전이 있으면 다음에 열 때 바뀌어요
-const V = 'goyangi-v23';
+const V = 'goyangi-v24';
 const FILES = ['./', 'index.html', 'app.js?v=6', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k))))); self.clients.claim(); });
