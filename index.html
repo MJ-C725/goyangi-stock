@@ -263,7 +263,7 @@ dialog.page h2{margin-top:6px}
 </div></header>
 <nav><div class="wrap">
  <div class="tabs" id="tabs">
-  <button data-t="all" class="on">전체</button><button data-t="소품">매입</button><button data-t="위탁">위탁</button><button data-t="log">입출고 기록</button><button data-t="카페">카페 재료</button>
+  <button data-t="all" class="on">전체</button><button data-t="소품">매입</button><button data-t="위탁">위탁</button><button data-t="log">입출고 기록</button><button data-t="카페">카페</button>
  </div>
  <div class="logbar" id="logBar" hidden><button type="button" id="lbRecent" class="lbr">최근</button><select id="lbMonth" aria-label="월 선택"></select><span class="lbd"><input type="date" id="lbFrom" aria-label="시작 날짜">~<input type="date" id="lbTo" aria-label="끝 날짜"></span></div>
  <div class="bar" id="bar">
@@ -287,7 +287,7 @@ dialog.page h2{margin-top:6px}
    <button type="button" data-go="stock"><i>📦</i><b>재고 보기</b><small>전체 · 매입 · 위탁</small></button>
    <button type="button" data-go="add"><i>➕</i><b>입고</b><small>새 품목 · 여러 개 입고</small></button>
    <button type="button" data-go="log"><i>🗒️</i><b>입출고 기록</b><small>날짜별 기록</small></button>
-   <button type="button" data-go="cafe"><i>☕</i><b>카페 재료</b><small>재료 재고</small></button>
+   <button type="button" data-go="cafe"><i>☕</i><b>카페</b><small>재료 재고</small></button>
   </div>
   <div class="hg"><span class="hgL">출력 · 정산</span>
    <button type="button" data-go="barcode"><i>🏷️</i><b>바코드 출력</b><small>골라서 엑셀로</small></button>
@@ -320,7 +320,7 @@ dialog.page h2{margin-top:6px}
 
 <dialog id="ed"><form class="dlg" id="edForm" method="dialog">
  <h2 id="edTitle">품목 추가</h2>
- <div class="seg" id="edCat"><button type="button" data-c="소품">매입</button><button type="button" data-c="위탁">위탁</button><button type="button" data-c="카페">카페 재료</button></div>
+ <div class="seg" id="edCat"><button type="button" data-c="소품">매입</button><button type="button" data-c="위탁">위탁</button><button type="button" data-c="카페">카페</button></div>
  <label>이름<input id="fName" required></label>
  <div class="row"><label id="lRule">분류<select id="fRule"></select></label><label id="lGroup">분류<input id="fGroup" list="grpList" placeholder="예: 유제품, 포장재"><datalist id="grpList"></datalist></label><label id="lVendor">거래처<input id="fVendor"></label></div>
  <div class="row"><label>현재 수량<input id="fQty" type="number" inputmode="decimal" step="any" value="0"></label><label>최소 재고 (이하면 부족 표시)<input id="fMin" type="number" inputmode="decimal" step="any" min="0"></label></div>
