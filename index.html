@@ -229,6 +229,14 @@ body.vw-log nav .tabs,body.vw-cafe nav .tabs{display:none!important}
 body.vw-log nav #logBar{margin-top:16px}
 body.vw-cafe nav .bar{margin-top:16px}
 nav .tabs button[data-t="log"],nav .tabs button[data-t="카페"]{display:none!important}
+/* full-page dialogs */
+dialog.page{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;box-shadow:none;inset:0}
+dialog.page::backdrop{background:var(--bg)}
+dialog.page .dlg{max-width:720px;margin:0 auto;padding:0 16px 24px}
+.pgBar{position:sticky;top:0;z-index:2;background:#F6F1EB;margin:0 -16px;padding:12px 16px;border-bottom:1px solid #E6DBCF}
+.pgBack{min-height:36px;padding:0 12px;border-radius:8px;background:#fff!important;border:1px solid #D9C8B6!important;color:#6B4528!important;font-size:14px!important}
+dialog.page h2{margin-top:6px}
+.pgBack:focus{outline:none!important;box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -321,7 +329,7 @@ nav .tabs button[data-t="log"],nav .tabs button[data-t="카페"]{display:none!im
  <div id="tsOut"></div>
  <div class="acts"><button type="button" id="tsCancel">닫기</button><button class="pri" id="tsApply" type="submit" disabled>재고에 반영</button></div>
 </form></dialog>
-<dialog id="set"><form class="dlg" method="dialog">
+<dialog id="set" class="page"><form class="dlg" method="dialog"><div class="pgBar"><button type="button" class="pgBack" autofocus>‹ 메뉴</button></div>
  <h2>설정 · 분류와 바코드 규칙</h2>
  <div class="sub">코드는 <b>대분류코드-소분류코드-번호</b>로 만들어져요 (예: ACC-PAP-001). 번호는 그 분류에서 쓰인 번호 다음으로 붙고, 기존 코드와 절대 겹치지 않아요. 코드를 모르면 “자동”을 누르세요. 이미 있는 분류는 <b>수정</b>을 눌러야 고칠 수 있어요. 이름을 바꾸면 그 분류 품목들도 같이 바뀌어요.</div>
  <div id="setList"></div>
@@ -361,7 +369,7 @@ nav .tabs button[data-t="log"],nav .tabs button[data-t="카페"]{display:none!im
  <div id="tpList"></div>
  <div class="acts"><button type="button" id="tpClose">닫기</button></div>
 </form></dialog>
-<dialog id="cs"><form class="dlg" method="dialog">
+<dialog id="cs" class="page"><form class="dlg" method="dialog"><div class="pgBar"><button type="button" class="pgBack" autofocus>‹ 메뉴</button></div>
  <h2>위탁 판매 정산</h2>
  <div class="sub">정산월, 거래처, 수수료율만 고르면 그 달 판매 내역으로 정산서를 만들어요. 수수료율은 거래처마다 기억해요.</div>
  <div class="row"><label>정산월<input id="csMonth" type="month"></label><label>거래처<select id="csVendor"></select></label></div>
@@ -370,7 +378,7 @@ nav .tabs button[data-t="log"],nav .tabs button[data-t="카페"]{display:none!im
  <div id="csOut"></div>
  <div class="acts"><button type="button" id="csClose">닫기</button><button type="button" id="csCopy">글로 복사</button><button type="button" id="csMailGo">이메일 보내기</button><button type="button" class="pri" id="csPrint">인쇄 · PDF 저장</button></div>
 </form></dialog>
-<dialog id="tsDlg"><form class="dlg" method="dialog">
+<dialog id="tsDlg" class="page"><form class="dlg" method="dialog"><div class="pgBar"><button type="button" class="pgBack" autofocus>‹ 메뉴</button></div>
  <h2>토스 포스 업로드</h2>
  <div class="tsx"><div class="sub">이 날짜 이후 새로 추가한 매입 상품을 토스에 올릴 엑셀로 받아요.</div>
  <div class="tsxr"><input type="date" id="tsFrom" aria-label="기준 날짜"><span id="tsN" class="sub"></span><button type="button" id="tsGo">엑셀 받기</button></div></div>
