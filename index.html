@@ -269,6 +269,7 @@ dialog.page h2{margin-top:6px}
 .ccR input,.ccRow input{min-height:38px!important;padding:6px 8px!important;font-size:14px!important}.ccR .r,.ccRow .r{text-align:right;font-size:13px;white-space:nowrap}.ccR button,.ccRow button{min-height:36px;padding:0;font-size:14px}
 .cch{display:grid;grid-template-columns:minmax(0,1fr) 4.6em 5.4em 3.6em 2.4em;gap:6px;font-size:11px;color:#5a4638;margin-top:8px}.ccAdd,.rAdd,.uAdd,.mAdd{margin-top:6px;min-height:38px;font-size:13px}.ccMa{display:flex;justify-content:space-between;margin-top:12px}.ccw{color:#c0392b;font-weight:700;font-size:12px}
 .mvMin{display:grid;grid-template-columns:auto 5.5em auto minmax(0,1fr);gap:8px;align-items:center;margin:2px 0;font-size:14px;font-weight:600;color:#3b2a20}.mvMin input{min-height:40px!important;padding:6px 10px!important;text-align:right}.mvMin .sub{font-weight:400}
+#list .it{cursor:pointer}
 </style>
 </head>
 <body>
@@ -434,7 +435,7 @@ dialog.page h2{margin-top:6px}
  <h2>사용법</h2>
  <div class="hp">
  <h3>실제 재고와 숫자가 다를 때</h3>
- <ol><li>서랍 재고에서 상품 <b>이름</b>을 눌러요.</li><li>종류에서 <b>수량 맞추기</b>를 골라요.</li><li>실제로 센 개수를 넣고, 메모에 '실사' 같은 이유를 적고 저장해요.</li></ol>
+ <ol><li>서랍 재고에서 상품 줄을 눌러요.</li><li>종류에서 <b>수량 맞추기</b>를 골라요.</li><li>실제로 센 개수를 넣고, 메모에 '실사' 같은 이유를 적고 저장해요.</li></ol>
  <p>기록에 얼마나 달랐는지 남고, 판매로 잡히지 않아 위탁 정산에도 들어가지 않아요.</p>
  <p class="warn">− / + 버튼은 판매·입고로 기록돼요. 실제 재고를 맞출 때는 쓰지 마세요.</p>
  <h3>판매가 바꾸기</h3>
@@ -442,7 +443,7 @@ dialog.page h2{margin-top:6px}
  <h3>서랍 재고와 카페 재고</h3>
  <p><b>서랍 재고</b>에는 매입·위탁 상품만, <b>카페 재고</b>에는 우유, 시럽, 컵 같은 카페 재료만 나와요.</p>
  <h3>부족 기준(최소 재고) 정하기</h3>
- <p>재고 목록에서 상품 이름을 누르면 나오는 창에 <b>최소 재고</b> 칸이 있어요. 숫자를 넣으면 바로 저장되고, 수량이 그 숫자 이하가 되면 '부족'으로 표시돼요. 비우면 부족 표시를 하지 않아요.</p>
+ <p>재고 목록에서 상품 줄(− + 버튼 왼쪽 아무 곳)을 누르면 나오는 창에 <b>최소 재고</b> 칸이 있어요. 숫자를 넣으면 바로 저장되고, 수량이 그 숫자 이하가 되면 '부족'으로 표시돼요. 비우면 부족 표시를 하지 않아요.</p>
  <h3>목록 순서</h3>
  <p>서랍 재고, 카페 재고, 바코드 출력 목록은 처음에 <b>최근 바뀐순</b>으로 나와요. 위 정렬 칸에서 부족 먼저, 이름순, 수량 적은순으로 바꿀 수 있어요.</p>
  <h3>입고</h3>
@@ -463,7 +464,7 @@ dialog.page h2{margin-top:6px}
  <h3>토스 포스 업로드</h3>
  <p>날짜를 고르면 그 뒤에 새로 추가한 매입 상품을 <b>토스플레이스 상품 등록 양식</b> 그대로 엑셀로 받아요. 상품이름, 상품코드, 카테고리(소품), 고정 가격, 기본가격, 과세, 바코드, 제조사(거래처), 재고가 채워져요. 가격이 없는 상품은 빠지니 먼저 가격을 넣어 주세요. 토스 포스 › 상품 한 번에 등록에 올려요.</p>
  <h3>안 쓰는 상품 숨기기</h3>
- <p><b>상품</b>: 서랍 재고에서 이름을 눌러 <b>비활성화</b>. 다시 쓰려면 <b>다시 활성화</b>.</p>
+ <p><b>상품</b>: 서랍 재고에서 상품 줄을 눌러 <b>비활성화</b>. 다시 쓰려면 <b>다시 활성화</b>.</p>
  
  <h3>카페 원가</h3>
  <p>메뉴 › <b>카페 원가</b>. <b>재료 단가</b>·<b>부자재 단가</b> 탭에서 이름, 용량(수량), 금액을 넣으면 g당(개당) 원가가 나와요. <b>메뉴 원가</b> 탭에서 메뉴를 누르면 판매가, 재료와 g, 부자재와 개수를 고칠 수 있고 원가율이 바로 바뀌어요. 원가율 35%가 넘으면 빨갛게 보여요. 고치면 저절로 저장돼요.</p>
