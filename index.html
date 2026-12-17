@@ -290,6 +290,12 @@ dialog.page h2{margin-top:6px}
 .hg button{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"i b" "i s";align-items:center;column-gap:9px;row-gap:2px;min-height:0;padding:12px}.hg button i{grid-area:i;align-self:center;font-size:22px}.hg button b{grid-area:b;margin-top:0;align-self:end;white-space:nowrap}.hg button small{grid-area:s;justify-self:start;align-self:start;word-break:keep-all}
 .hg button small{display:none}.hg button{grid-template-areas:"i b"!important;min-height:56px}.hg button b{align-self:center!important}
 .usAddR{display:flex;gap:8px;margin:8px 0}.usAddR input{flex:1}.usR{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:6px 0;background:#fff;font-size:15px}.usR span{overflow-wrap:anywhere}.usSet{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}.usSet summary{font-weight:700;cursor:pointer;padding:6px 0}.usSet textarea{width:100%}
+.hg{gap:12px}.hg button{border:1px solid #EFE6DC!important;box-shadow:0 2px 8px rgba(91,58,36,.06)!important;border-radius:16px!important;padding:12px!important;min-height:62px!important;column-gap:10px!important}
+.hg button i{width:36px;height:36px;border-radius:11px;background:#F6EEE5;display:grid;place-items:center}
+.hg button i svg{width:22px;height:22px;fill:none;stroke:#8B5E3C;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hg button b{font-size:15.5px;color:#2B211A;white-space:normal!important;word-break:keep-all}.hg button:active{background:#FBF7F2;transform:scale(.98)}
+.hgL{color:#8B5E3C!important;font-size:13px!important;letter-spacing:.02em;margin-top:6px}
+.home{padding-top:4px}
 </style>
 </head>
 <body>
@@ -329,26 +335,26 @@ dialog.page h2{margin-top:6px}
 <main><div class="wrap">
  <div class="home" id="home">
   <div class="hg"><span class="hgL">재고 관리</span>
-   <button type="button" data-go="stock"><i>📦</i><b>서랍 재고</b><small>전체 · 매입 · 위탁</small></button>
-   <button type="button" data-go="cafe"><i>☕</i><b>카페 재고</b><small>재료 재고</small></button>
-   <button type="button" data-go="add"><i>➕</i><b>입고</b><small>입고 · 주문 · 파일</small></button>
-   <button type="button" data-go="log"><i>🗒️</i><b>입출고 기록</b><small>날짜별 기록</small></button>
+   <button type="button" data-go="stock"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 12h18"/><path d="M10 8h4M10 16h4"/></svg></i><b>서랍 재고</b><small>전체 · 매입 · 위탁</small></button>
+   <button type="button" data-go="cafe"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1 1 1.5 1 2.5M12 3.5c0 1 1 1.5 1 2.5"/></svg></i><b>카페 재고</b><small>재료 재고</small></button>
+   <button type="button" data-go="add"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/><path d="M17 3.8v4M15 5.8h4"/></svg></i><b>입고</b><small>입고 · 주문 · 파일</small></button>
+   <button type="button" data-go="log"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></i><b>입출고 기록</b><small>날짜별 기록</small></button>
   </div>
   <div class="hg"><span class="hgL">상품 출력</span>
-   <button type="button" data-go="barcode"><i>🏷️</i><b>바코드 출력</b><small>골라서 엑셀로</small></button>
-   <button type="button" data-go="toss"><i>⬆️</i><b>토스 포스 업로드</b><small>새 상품 엑셀</small></button>
+   <button type="button" data-go="barcode"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14M7 5v14M10.5 5v14M13 5v14M17 5v14M20 5v14"/></svg></i><b>바코드 출력</b><small>골라서 엑셀로</small></button>
+   <button type="button" data-go="toss"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></i><b>토스 포스 업로드</b><small>새 상품 엑셀</small></button>
   </div>
   <div class="hg"><span class="hgL">정산 · 원가</span>
-   <button type="button" data-go="cs"><i>🧾</i><b>위탁 정산</b><small>정산서 · 거래처 · 메일</small></button>
-   <button type="button" data-go="cost"><i>🧮</i><b>카페 원가</b><small>재료 단가 · 원가율</small></button>
+   <button type="button" data-go="cs"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></i><b>위탁 정산</b><small>정산서 · 거래처 · 메일</small></button>
+   <button type="button" data-go="cost"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><rect x="8" y="6" width="8" height="4" rx="1"/><path d="M8.5 14h.01M12 14h.01M15.5 14h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01"/></svg></i><b>카페 원가</b><small>재료 단가 · 원가율</small></button>
   </div>
   <div class="hg"><span class="hgL">도움 · 백업</span>
-   <button type="button" data-go="help"><i>📖</i><b>사용법</b><small>자주 하는 일 정리</small></button>
-   <button type="button" data-go="bk"><i>💾</i><b>백업</b><small>내려받기 · 불러오기</small></button>
+   <button type="button" data-go="help"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg></i><b>사용법</b><small>자주 하는 일 정리</small></button>
+   <button type="button" data-go="bk"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5"/><path d="M12 11v8M9 16l3 3 3-3"/></svg></i><b>백업</b><small>내려받기 · 불러오기</small></button>
   </div>
   <div class="hg"><span class="hgL">계정 · 공유</span>
-   <button type="button" data-go="users"><i>👥</i><b>사용자 관리</b><small>직원 계정 추가</small></button>
-   <button type="button" data-go="share"><i>🔗</i><b>앱 공유</b><small>링크 보내기</small></button>
+   <button type="button" data-go="users"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M15.5 4.8a3.2 3.2 0 0 1 0 6.4M17.5 14.7c2 .6 3.5 2.6 3.5 5.3"/></svg></i><b>사용자 관리</b><small>직원 계정 추가</small></button>
+   <button type="button" data-go="share"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4M8.2 13.2l7.6 4"/></svg></i><b>앱 공유</b><small>링크 보내기</small></button>
   </div>
  </div>
  <p class="note" id="note"></p>
@@ -559,6 +565,6 @@ dialog.page h2{margin-top:6px}
 <div id="toast" role="status"></div>
 <div id="prt"></div>
 
-<script src="app.js?v=105"></script>
+<script src="app.js?v=106"></script>
 </body>
 </html>
