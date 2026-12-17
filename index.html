@@ -268,6 +268,7 @@ dialog.page h2{margin-top:6px}
 .ccSec{margin:12px 0 4px;font-size:13px;font-weight:700;color:#3b2a20}.ccR,.ccRow{display:grid;grid-template-columns:minmax(0,1fr) 5em 5.5em 2.4em;gap:6px;align-items:center;margin:4px 0}.ccRow{grid-template-columns:minmax(0,1fr) 4.6em 5.4em 3.6em 2.4em}
 .ccR input,.ccRow input{min-height:38px!important;padding:6px 8px!important;font-size:14px!important}.ccR .r,.ccRow .r{text-align:right;font-size:13px;white-space:nowrap}.ccR button,.ccRow button{min-height:36px;padding:0;font-size:14px}
 .cch{display:grid;grid-template-columns:minmax(0,1fr) 4.6em 5.4em 3.6em 2.4em;gap:6px;font-size:11px;color:#5a4638;margin-top:8px}.ccAdd,.rAdd,.uAdd,.mAdd{margin-top:6px;min-height:38px;font-size:13px}.ccMa{display:flex;justify-content:space-between;margin-top:12px}.ccw{color:#c0392b;font-weight:700;font-size:12px}
+.mvMin{display:grid;grid-template-columns:auto 5.5em auto minmax(0,1fr);gap:8px;align-items:center;margin:2px 0;font-size:14px;font-weight:600;color:#3b2a20}.mvMin input{min-height:40px!important;padding:6px 10px!important;text-align:right}.mvMin .sub{font-weight:400}
 </style>
 </head>
 <body>
@@ -336,6 +337,7 @@ dialog.page h2{margin-top:6px}
  <label>수량<div class="step"><button type="button" data-s="-1">−</button><input id="mvAmt" type="number" inputmode="numeric" min="0" step="any" value="1"><button type="button" data-s="1">+</button></div></label>
  <div class="sub" id="mvPrev"></div>
  <div class="mvHint" id="mvHint" hidden>실제로 센 개수를 넣어 주세요. 메모에 '실사' 같은 이유를 적으면 기록에 남아요. 판매로 잡히지 않아서 위탁 정산에는 들어가지 않아요.</div>
+ <div class="mvMin"><span>최소 재고</span><input id="mvMin" type="number" inputmode="decimal" min="0" step="any" placeholder="없음" aria-label="최소 재고"><span id="mvMinU" class="sub"></span><span class="sub">이하면 부족으로 표시</span></div>
  <label>메모 (선택)<input id="mvMemo" placeholder="예: 거래처 입고, 시음용"></label>
  <div class="acts"><button type="button" id="mvEdit">정보 수정</button><button type="button" id="mvOff">비활성화</button><span style="flex:1"></span><button type="button" id="mvCancel">닫기</button><button class="pri" id="mvSave" type="submit">저장</button></div>
  <div class="hist" id="mvHist"></div>
@@ -439,6 +441,8 @@ dialog.page h2{margin-top:6px}
  <p>판매가는 <b>상품 정보 수정</b>에서만 바꿀 수 있어요. 바꾼 날짜를 기억해서, 그 전에 팔린 건 예전 가격으로 정산돼요.</p>
  <h3>서랍 재고와 카페 재고</h3>
  <p><b>서랍 재고</b>에는 매입·위탁 상품만, <b>카페 재고</b>에는 우유, 시럽, 컵 같은 카페 재료만 나와요.</p>
+ <h3>부족 기준(최소 재고) 정하기</h3>
+ <p>재고 목록에서 상품 이름을 누르면 나오는 창에 <b>최소 재고</b> 칸이 있어요. 숫자를 넣으면 바로 저장되고, 수량이 그 숫자 이하가 되면 '부족'으로 표시돼요. 비우면 부족 표시를 하지 않아요.</p>
  <h3>목록 순서</h3>
  <p>서랍 재고, 카페 재고, 바코드 출력 목록은 처음에 <b>최근 바뀐순</b>으로 나와요. 위 정렬 칸에서 부족 먼저, 이름순, 수량 적은순으로 바꿀 수 있어요.</p>
  <h3>입고</h3>
