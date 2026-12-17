@@ -325,6 +325,7 @@ dialog.page h2{margin-top:6px}
 .mlH{display:flex;align-items:center;justify-content:space-between;margin-top:18px}.mlH .cvH{margin:0}.mlH button{min-height:36px;padding:0 14px}#cvMail:not(.ed) textarea,#cvMail:not(.ed) input{background:#faf6f1!important;border-color:transparent!important;color:#3b2a20}.mlAc{display:flex;justify-content:flex-end;gap:8px;margin:8px 0}.mlAc button{min-height:42px;padding:0 18px}
 #logBar{flex-wrap:wrap!important}.lbCat{display:flex;gap:6px;width:100%;margin-bottom:8px}.lbCat button{flex:1;min-height:38px;border-radius:999px;border:1px solid #e6d9cb;background:#fff;font-size:14px}.lbCat button.on{background:#8B5E3C;color:#fff;border-color:#8B5E3C;font-weight:700}
 .hp .hpG{margin:16px 2px 6px;font-size:13px;font-weight:700;color:#8B5E3C}.hp ol{margin:4px 0 8px;padding-left:20px}.hp ol li{margin:3px 0}.hp p.sub{font-size:13px;margin:2px 0 8px}
+.biDt{justify-self:start;min-height:30px!important;padding:2px 10px!important;font-size:12px!important;border-radius:999px}.biD{display:grid;gap:6px;padding-top:2px}.biD[hidden]{display:none}.biD label{font-size:12px}
 </style>
 </head>
 <body>
@@ -451,7 +452,7 @@ dialog.page h2{margin-top:6px}
  <h2>입고</h2>
  <button type="button" id="apMany" class="pri apBig"><span>입고 · 주문 등록</span><small>새 상품도, 있는 상품도 한 화면에서 · 파일로 채우기</small></button>
  <button type="button" id="apOrd" class="apBig"><span>주문한 것 입고하기<span id="apOrdN"></span></span><small>주문해 둔 물건이 왔을 때</small></button>
- <div class="acts" style="justify-content:space-between"><button type="button" id="apOne" class="apLink">상품 하나 자세히 등록</button><button type="button" id="apClose">닫기</button></div>
+ <div class="acts" style="justify-content:space-between"><span></span><button type="button" id="apClose">닫기</button></div>
 </form></dialog>
 <dialog id="ord"><form class="dlg" method="dialog">
  <h2>주문한 것 입고하기</h2>
@@ -462,7 +463,7 @@ dialog.page h2{margin-top:6px}
 <dialog id="bi"><form class="dlg" method="dialog">
  <h2>입고 · 주문 등록</h2>
  <div id="biOrdInfo" class="ordInfo" hidden></div>
- <div class="sub">상품명(또는 바코드)과 수량을 넣으세요. 없는 상품은 새로 등록되고 코드가 자동으로 붙어요.</div>
+ <div class="sub">상품명(또는 바코드)과 수량을 넣으세요. 없는 상품은 새로 등록되고 코드가 자동으로 붙어요. 최소 재고·보관 위치 등은 줄마다 <b>자세히</b>를 눌러 넣어요.</div>
  <div class="row"><label>새 품목 구분<select id="biCat"><option value="소품">매입</option><option>위탁</option></select></label><label>거래처 (새 품목)<input id="biVendor"></label></div>
  <label>메모 (선택)<input id="biMemo" placeholder="예: 12/16 도매꾹 입고"></label>
  <div class="biImp"><label class="btn" for="biFile">입고 리스트 불러오기</label><input id="biFile" class="fIn" type="file"><span class="sub">거래처가 보낸 엑셀·워드 표로 아래 칸을 채워요.</span></div>
@@ -626,6 +627,8 @@ dialog.page h2{margin-top:6px}
  <h3>바로 입고</h3>
  <ol><li>메뉴 › <b>입고</b> › <b>입고 · 주문 등록</b>.</li><li>상품명(또는 바코드)과 수량을 넣어요.</li><li><b>입고 저장</b>.</li></ol>
  <p class="sub">거래처 엑셀·워드 표가 있으면 위쪽 <b>입고 리스트 불러오기</b>로 칸을 채워요.</p>
+ <h3>세부 정보도 같이 넣기</h3>
+ <ol><li>줄 아래 <b>자세히</b>를 눌러요.</li><li>거래처, 최소 재고, 단위, 보관 위치, 메모를 넣어요.</li><li><b>입고 저장</b>하면 같이 저장돼요.</li></ol>
  <h3>주문 먼저, 입고는 나중에</h3>
  <ol><li>같은 화면에서 넣고 <b>주문만 등록</b>.</li><li>물건이 오면 <b>주문한 것 입고하기</b>.</li><li>그 주문의 <b>입고하기</b> › 도착한 수량으로 고치고 <b>입고 저장</b>.</li></ol>
  <p class="sub">덜 온 수량은 주문 목록에 남아요.</p>
@@ -697,6 +700,6 @@ dialog.page h2{margin-top:6px}
 <div id="undoBar" class="undoBar" hidden role="status"><span id="undoMsg"></span><button type="button" id="undoGo">되돌리기</button></div>
 <div id="prt"></div>
 
-<script src="app.js?v=143"></script>
+<script src="app.js?v=144"></script>
 </body>
 </html>
