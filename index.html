@@ -300,6 +300,7 @@ dialog.page h2{margin-top:6px}
 .fxR{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.fxR input{width:20px;height:20px;min-height:0;flex:none}.fxR b{display:block;font-size:14px}.fxR small{font-size:12px}#fxList{max-height:50vh;overflow:auto}
 #logBar{flex-wrap:wrap!important;row-gap:6px!important}#fxBtn{flex:1 1 100%;order:9}
 .ccTS{width:100%;margin:6px 0 2px;min-height:40px}
+.vw-cafe .ochk{display:none!important}
 </style>
 </head>
 <body>
@@ -519,7 +520,7 @@ dialog.page h2{margin-top:6px}
  <p class="sub">메뉴 화면 순서대로 정리했어요. 제목을 누르면 펴지고 접혀요.</p>
  <details class="hpD"><summary>재고 관리</summary>
  <h3>서랍 재고와 카페 재고</h3>
- <p><b>서랍 재고</b>에는 매입·위탁 상품만, <b>카페 재고</b>에는 우유, 시럽, 컵 같은 카페 재료만 나와요.</p>
+ <p><b>서랍 재고</b>에는 매입·위탁 상품만, <b>카페 재고</b>에는 우유, 시럽, 컵 같은 카페 재료만 나와요. 서랍 재고는 품절(0개) 상품을 기본으로 숨기고(위 <b>품절</b> 체크로 보기), 카페 재고는 0개인 재료도 항상 보여요.</p>
 <h3>실제 재고와 숫자가 다를 때</h3>
  <ol><li>서랍 재고에서 상품 줄을 눌러요.</li><li>종류에서 <b>수량 맞추기</b>를 골라요.</li><li>실제로 센 개수를 넣고, 메모에 '실사' 같은 이유를 적고 저장해요.</li></ol>
  <p>기록에 얼마나 달랐는지 남고, 판매로 잡히지 않아 위탁 정산에도 들어가지 않아요.</p>
@@ -582,6 +583,6 @@ dialog.page h2{margin-top:6px}
 <div id="undoBar" class="undoBar" hidden role="status"><span id="undoMsg"></span><button type="button" id="undoGo">되돌리기</button></div>
 <div id="prt"></div>
 
-<script src="app.js?v=114"></script>
+<script src="app.js?v=115"></script>
 </body>
 </html>
