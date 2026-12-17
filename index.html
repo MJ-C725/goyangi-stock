@@ -279,6 +279,7 @@ dialog.page h2{margin-top:6px}
 .ccRow,.cch{grid-template-columns:minmax(0,1fr) 64px 80px 58px 36px!important;gap:5px!important}.ccR{grid-template-columns:minmax(0,1fr) 64px 80px 36px!important;gap:5px!important}
 .cch span{text-align:center!important;padding:0!important}.cch span:first-child{text-align:left!important;padding-left:10px!important}
 .biImp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;margin:4px 0}.biImp .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:#f6f1eb;font-weight:700;color:#2B211A;cursor:pointer;white-space:nowrap}.biImp .sub{font-size:12px}
+.fIn{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}.apF{display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:12px;border:1px solid transparent;background:#f6f1eb;color:#2B211A;cursor:pointer;font-size:14px}
 </style>
 </head>
 <body>
@@ -392,7 +393,7 @@ dialog.page h2{margin-top:6px}
  <h2>입고</h2>
  <button type="button" id="apOne">새 품목 하나 추가</button>
  <button type="button" id="apMany" class="pri">여러 개 한 번에 추가·입고</button>
- <button type="button" id="apFile">📄 입고 리스트 파일로 입고</button>
+ <label class="btn apF" for="apFileIn">📄 입고 리스트 파일로 입고</label><input id="apFileIn" class="fIn" type="file">
  <div class="sub">여러 개 한 번에: 새 품목과 기존 품목 입고를 한 화면에서 하고, 바코드 엑셀도 같이 받아요.<br>파일로 입고: 거래처가 보낸 엑셀·워드 입고 리스트를 올리면 칸이 채워져요. 확인하고 저장하면 끝.</div>
  <div class="acts"><button type="button" id="apClose">닫기</button></div>
 </form></dialog>
@@ -401,7 +402,7 @@ dialog.page h2{margin-top:6px}
  <div class="sub">상품명(또는 바코드)과 수량을 넣으세요. 목록에 없는 이름은 새 품목으로 추가되고 코드가 자동으로 붙어요. <b>입고 저장</b>은 재고만 늘려요. <b>바코드 출력</b>은 출력할 품목을 골라 엑셀(큐알·상품명·가격·수량)로 받고 재고는 그대로예요. 둘 다 필요하면 하나씩 누르세요.</div>
  <div class="row"><label>새 품목 구분<select id="biCat"><option value="소품">매입</option><option>위탁</option></select></label><label>거래처 (새 품목)<input id="biVendor"></label></div>
  <label>메모 (선택)<input id="biMemo" placeholder="예: 12/16 도매꾹 입고"></label>
- <div class="biImp"><label class="btn" for="biFile">📄 입고 리스트 불러오기</label><input id="biFile" type="file" hidden><span class="sub">거래처가 보낸 엑셀·워드(.xlsx .xls .csv .docx)나 앱용 입고 파일(.json) 표를 읽어 아래 칸을 채워요. 확인 후 저장을 누르세요.</span></div>
+ <div class="biImp"><label class="btn" for="biFile">📄 입고 리스트 불러오기</label><input id="biFile" class="fIn" type="file"><span class="sub">거래처가 보낸 엑셀·워드(.xlsx .xls .csv .docx)나 앱용 입고 파일(.json) 표를 읽어 아래 칸을 채워요. 확인 후 저장을 누르세요.</span></div>
  <datalist id="biItems"></datalist>
  <div id="biRows"></div>
  <div class="acts" style="justify-content:space-between"><button type="button" id="biMore">줄 5개 더</button><button type="button" id="biClear">비우기</button></div>
