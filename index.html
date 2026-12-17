@@ -6,6 +6,7 @@
 <title>고양이서랍 매장 관리</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="only light">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -257,6 +258,10 @@ dialog.page h2{margin-top:6px}
 @media(max-width:420px){.csV,.csAdd{grid-template-columns:minmax(0,1fr) auto auto!important}.csV .csVn,.csAdd #csNew{grid-column:1/-1}}
 .csV .csE,.csAdd #csNewE{grid-column:1/-1;min-height:38px!important;padding:6px 10px!important}#cs #csMail[readonly]{background:#f3ece4;color:#5a4638}
 .csFromL{display:grid!important;gap:4px;margin:10px 0 4px!important;font-size:14px;font-weight:600;color:#3b2a20}.csFromL input{min-height:40px!important}
+:root,html,body{color-scheme:only light!important}:root{--mut:#6B5D52!important;--ink:#2B211A!important}
+.ccbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.ccbar .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--soft,#f6f1eb);font-weight:700;color:#2B211A;cursor:pointer}
+.cct{width:100%;border-collapse:collapse;font-size:14px;color:#2B211A}.cct th{text-align:left;font-size:12px;color:#5a4638;border-bottom:1px solid #eadfd3;padding:6px 4px}.cct td{padding:8px 4px;border-bottom:1px solid #f1e8de;vertical-align:top}.cct .r,.cct th:not(:first-child){text-align:right;white-space:nowrap}
+.ccr{cursor:pointer}.ccr.op td{background:#faf6f1}.ccd td{background:#faf6f1;font-size:13px}.ccl{display:flex;justify-content:space-between;gap:8px;padding:2px 0 2px 10px}.ccw{color:#c0392b;font-weight:700}.cch{color:#c0392b;font-weight:700}.cch3{margin:18px 0 4px;font-size:16px}
 </style>
 </head>
 <body>
@@ -305,7 +310,7 @@ dialog.page h2{margin-top:6px}
    <button type="button" data-go="barcode"><i>🏷️</i><b>바코드 출력</b><small>골라서 엑셀로</small></button>
    <button type="button" data-go="cs"><i>🧾</i><b>위탁 정산</b><small>정산서 · 이메일</small></button>
    <button type="button" data-go="toss"><i>⬆️</i><b>토스 포스 업로드</b><small>새 상품 엑셀</small></button>
-   <button type="button" data-go="set"><i>⚙️</i><b>카테고리 설정</b><small>분류 · 코드 규칙</small></button>
+   <button type="button" data-go="cost"><i>🧮</i><b>카페 원가</b><small>재료 단가 · 원가율</small></button>
   </div>
   <div class="hg"><button type="button" data-go="help" class="hgW"><i>📖</i><b>사용법</b><small>자주 하는 일 정리</small></button></div>
  </div>
@@ -409,6 +414,13 @@ dialog.page h2{margin-top:6px}
  <div class="sub">받은 엑셀을 토스 포스의 상품 한 번에 등록에 올려 주세요.</div>
  <div class="acts"><button type="button" id="tsClose">닫기</button></div>
 </form></dialog>
+<dialog id="cc" class="page"><form class="dlg" method="dialog"><div class="pgBar"><button type="button" class="pgBack" autofocus>‹ 메뉴</button></div>
+ <h2>카페 원가</h2>
+ <div class="sub">식자재 원가율 엑셀을 불러오면 메뉴별 재료비, 부자재비, 원가율을 계산해요. 단가가 바뀌면 엑셀을 고쳐서 다시 불러오면 돼요.</div>
+ <div class="ccbar"><input id="ccQ" type="search" placeholder="메뉴나 재료 찾기" aria-label="찾기"><label class="btn" for="ccIn">엑셀 불러오기</label><input id="ccIn" type="file" hidden></div>
+ <div id="ccInfo" class="sub"></div><div id="ccOut"></div>
+ <div class="acts"><button type="button" id="ccClose">닫기</button></div>
+</form></dialog>
 <dialog id="help" class="page"><form class="dlg" method="dialog"><div class="pgBar"><button type="button" class="pgBack" autofocus>‹ 메뉴</button></div>
  <h2>사용법</h2>
  <div class="hp">
@@ -422,8 +434,10 @@ dialog.page h2{margin-top:6px}
  <p>서랍 재고, 카페 재고, 바코드 출력 목록은 처음에 <b>최근 바뀐순</b>으로 나와요. 위 정렬 칸에서 부족 먼저, 이름순, 수량 적은순으로 바꿀 수 있어요.</p>
  <h3>입고</h3>
  <p>메뉴 › 입고 › 새 품목 하나 추가, 또는 여러 개 한 번에 추가·입고. 여러 개 입고 화면에서 바코드 엑셀도 같이 받을 수 있어요.</p>
+ <p>새 매입 상품은 분류를 고르지 않아요. 모두 [소품]으로 들어가고, 코드는 <b>ACC-PAP-10112</b>부터 차례로 겹치지 않게 붙어요. 예전에 붙은 코드는 바뀌지 않아요.</p>
  <h3>바코드 출력</h3>
  <p>메뉴 › 바코드 출력에서 상품을 눌러 골라요. 꾹 누른 채 위아래로 끌면 여러 개가 한 번에 골라져요. 다 고르면 '바코드 엑셀 만들기'.</p>
+ <p>바코드 엑셀은 한 줄에 2장씩(바코드 · 상품명 · 가격 × 2) 나와요. 수량만큼 이어서 채워지니 그대로 출력하면 돼요.</p>
  <h3>위탁 정산</h3>
  <p>정산월과 거래처를 고르면 정산서가 나와요. 가격 칸이 보이면 앱에 가격이 없는 예전 상품이라, 한 번 넣으면 기억해요. 수수료율과 부가세 받기는 <b>거래처 관리</b>에 저장된 값으로 정산돼요. 부가세 받기에 체크된 거래처는 수수료의 10%를 더 빼고 정산해요. <b>바로 보내기</b>를 누르면 정산서(PDF 첨부)가 거래처 이메일로 바로 가요. 답장은 우리 가게 이메일로 오고, 참조로 한 부 더 받아요. PC, 어느 휴대폰에서든 돼요. '메일 앱으로 보내기'는 휴대폰 메일 앱을 열어 내용을 채워 줘요. PC나 메일 앱이 없는 휴대폰에서는 '웹메일로 보내기'를 눌러요. 내용을 복사하고 네이버 메일을 열어 주니, 새 메일에 붙여 넣으면 돼요. 거래처 관리의 <b>우리 가게 이메일</b>이 참조(CC)와 서명에 들어가요. 실제로 보내는 계정은 메일 앱에서 고르니, 그 주소로 로그인된 메일 앱(예: 네이버 메일)에서 보내 주세요. 보내기는 직접 눌러 주세요.</p>
  <h3>정산서 바로 보내기 준비 (처음 한 번, PC에서)</h3>
@@ -435,9 +449,11 @@ dialog.page h2{margin-top:6px}
  <p>토스에서 팔린 건 30분마다 자동으로 빠져요. 앱 상품과 이름이 안 맞는 판매는 오른쪽 위 <b>미분류 판매</b>에 모여요. 눌러서 어느 상품인지 골라 주세요. 판매 날짜, 시간, 가격이 같이 나와서 토스 영수증과 맞춰 보기 쉬워요.</p>
  <h3>토스 포스 업로드</h3>
  <p>날짜를 고르면 그 뒤에 새로 추가한 매입 상품을 엑셀로 받아요. 토스 포스 › 상품 한 번에 등록에 올려요.</p>
- <h3>안 쓰는 상품·분류 숨기기</h3>
+ <h3>안 쓰는 상품 숨기기</h3>
  <p><b>상품</b>: 서랍 재고에서 이름을 눌러 <b>비활성화</b>. 다시 쓰려면 <b>다시 활성화</b>.</p>
- <p><b>분류</b>: 메뉴 › 카테고리 설정에서 대분류 <b>수정</b>을 누른 뒤, 대분류나 소분류 옆 <b>비활성화</b>를 누르고 저장해요. 비활성 분류는 새 상품을 넣을 때 목록에 안 나와요. 이미 있는 상품과 기록은 그대로예요.</p>
+ 
+ <h3>카페 원가</h3>
+ <p>메뉴 › <b>카페 원가</b> › 엑셀 불러오기에서 '식자재 원가율' 엑셀을 골라요. 메뉴를 누르면 재료별 원가가 펼쳐져요. 원가율 35%가 넘으면 빨갛게 보여요. 단가가 바뀌면 엑셀을 고쳐 다시 불러오면 돼요.</p>
  <h3>앱이 예전 화면으로 보일 때</h3>
  <p>최근 앱 목록에서 밀어서 완전히 닫았다가 다시 열어 주세요.</p>
  </div>
