@@ -121,7 +121,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 #tpList{max-height:60vh;overflow:auto}.tpr{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;display:grid;gap:8px}.tpr .acts{margin:0}.tpa{font-size:14px;display:flex;gap:6px;align-items:center}.tpa input{width:auto}
 .hist{font-size:13px;color:var(--mut);max-height:160px;overflow:auto;border-top:1px solid var(--line);padding-top:8px}
 .gate{min-height:100dvh;display:grid;place-items:center;background:var(--y);color:var(--yi);text-align:center;padding:24px}.gate h1{margin:12px 0 4px}.gate p{margin:0 0 20px}
-.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}.foot span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}.foot{justify-content:flex-end}.foot span{flex:0 1 auto;min-width:0;overflow-wrap:anywhere;text-align:right}.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 32px);z-index:20}
 #toast.show{opacity:1}
 #status{font-size:13px}
@@ -289,6 +289,7 @@ dialog.page h2{margin-top:6px}
 .ccMh{grid-template-columns:minmax(0,1fr) auto auto auto!important;align-items:baseline}.ccMh .ccNm{grid-column:auto;min-width:0}.ccMh .ccNm b{font-size:15px}.ccMh .ccNm small{margin:0;white-space:nowrap}
 .hg button{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"i b" "i s";align-items:center;column-gap:9px;row-gap:2px;min-height:0;padding:12px}.hg button i{grid-area:i;align-self:center;font-size:22px}.hg button b{grid-area:b;margin-top:0;align-self:end;white-space:nowrap}.hg button small{grid-area:s;justify-self:start;align-self:start;word-break:keep-all}
 .hg button small{display:none}.hg button{grid-template-areas:"i b"!important;min-height:56px}.hg button b{align-self:center!important}
+.usAddR{display:flex;gap:8px;margin:8px 0}.usAddR input{flex:1}.usR{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:6px 0;background:#fff;font-size:15px}.usR span{overflow-wrap:anywhere}.usSet{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}.usSet summary{font-weight:700;cursor:pointer;padding:6px 0}.usSet textarea{width:100%}
 </style>
 </head>
 <body>
@@ -344,6 +345,10 @@ dialog.page h2{margin-top:6px}
   <div class="hg"><span class="hgL">도움 · 백업</span>
    <button type="button" data-go="help"><i>📖</i><b>사용법</b><small>자주 하는 일 정리</small></button>
    <button type="button" data-go="bk"><i>💾</i><b>백업</b><small>내려받기 · 불러오기</small></button>
+  </div>
+  <div class="hg"><span class="hgL">계정 · 공유</span>
+   <button type="button" data-go="users"><i>👥</i><b>사용자 관리</b><small>직원 계정 추가</small></button>
+   <button type="button" data-go="share"><i>🔗</i><b>앱 공유</b><small>링크 보내기</small></button>
   </div>
  </div>
  <p class="note" id="note"></p>
@@ -473,6 +478,22 @@ dialog.page h2{margin-top:6px}
  </div>
  <div class="acts"><button type="button" class="bkClose">닫기</button></div>
 </form></dialog>
+<dialog id="us" class="page"><form class="dlg" method="dialog"><div class="pgBar"><button type="button" class="pgBack" autofocus>‹ 메뉴</button></div>
+ <h2>사용자 관리</h2>
+ <div class="hp">
+ <p>여기 넣은 구글 계정은 로그인해서 같은 재고를 보고 고칠 수 있어요. 빼면 바로 못 써요.</p>
+ <div class="usAddR"><input id="usNew" type="email" inputmode="email" autocomplete="off" placeholder="직원 구글 이메일"><button type="button" id="usAdd" class="pri">추가</button></div>
+ <div id="usList"></div>
+ <details class="usSet"><summary>처음 한 번: 보안 규칙 바꾸기 (PC 권장)</summary>
+ <p>사용자 목록이 실제로 적용되려면 Firebase 보안 규칙을 한 번 바꿔야 해요.</p>
+ <ol><li>Firebase 콘솔 › Firestore Database › <b>규칙</b>을 열어요.</li><li>지금 규칙에 적힌 이메일(대괄호 [ ] 안)을 아래 <b>고정 계정</b> 칸에 모두 넣어요. 토스 자동 연결용 계정도 꼭 넣어 주세요. 빠지면 토스 판매가 안 빠져요.</li><li><b>규칙 복사</b>를 누르고, 콘솔 규칙을 전부 지운 뒤 붙여 넣고 <b>게시</b>.</li></ol>
+ <label>고정 계정 (쉼표로 구분)<textarea id="usFix" rows="2"></textarea></label>
+ <button type="button" id="usRule">규칙 복사</button>
+ <p class="sub">고정 계정만 사용자를 추가하거나 뺄 수 있어요. 추가한 직원은 재고는 고칠 수 있지만 사용자 목록은 못 바꿔요.</p>
+ </details>
+ </div>
+ <div class="acts"><button type="button" id="usClose">닫기</button></div>
+</form></dialog>
 <dialog id="help" class="page"><form class="dlg" method="dialog"><div class="pgBar"><button type="button" class="pgBack" autofocus>‹ 메뉴</button></div>
  <h2>사용법</h2>
  <div class="hp">
@@ -521,10 +542,14 @@ dialog.page h2{margin-top:6px}
  <p>메뉴 › <b>카페 원가</b>. <b>재료 단가</b>·<b>부자재 단가</b> 탭에서 이름, 용량(수량), 금액을 넣으면 g당(개당) 원가가 나와요. <b>메뉴 원가</b> 탭에서 메뉴를 누르면 판매가, 재료와 g, 부자재와 개수를 고칠 수 있고 원가율이 바로 바뀌어요. 원가율 35%가 넘으면 빨갛게 보여요. 고치면 저절로 저장돼요.</p>
  <p>처음 한 번은 '엑셀로 넣기'로 식자재 원가율 엑셀을 넣으면 전부 채워져요. 그 뒤로는 앱에서만 고치면 돼요.</p>
  </details>
- <details class="hpD"><summary>도움 · 백업</summary>
+ <details class="hpD"><summary>도움 · 백업 · 계정</summary>
  <h3>백업</h3>
  <p>메뉴 › <b>백업</b>에서 상품과 재고 전체를 파일로 받거나(백업 내려받기), 받아 둔 파일을 다시 넣어요(백업 불러오기). 위탁 수수료·가격 파일 같은 앱용 파일도 백업 불러오기로 넣어요. 입고 파일(.json)은 입고 › 입고 리스트 불러오기에서도 넣을 수 있어요.</p>
-<h3>앱이 예전 화면으로 보일 때</h3>
+<h3>사용자 관리 (직원 추가)</h3>
+ <p>메뉴 › <b>사용자 관리</b>에서 직원의 구글 이메일을 넣고 <b>추가</b>. 그 계정으로 로그인하면 같은 재고를 쓸 수 있어요. 그만두면 <b>빼기</b>. 처음 한 번은 같은 화면의 <b>보안 규칙 바꾸기</b>를 따라 Firebase 규칙을 바꿔야 적용돼요(PC 권장). 사용자 추가·빼기는 고정 계정(주인)만 할 수 있어요.</p>
+ <h3>앱 공유</h3>
+ <p>메뉴 › <b>앱 공유</b>를 누르면 카톡 등으로 앱 주소를 보낼 수 있어요. 받은 사람은 주소를 열고 구글로 로그인한 뒤, 크롬 메뉴(⋮) › <b>홈 화면에 추가</b>를 누르면 앱처럼 쓸 수 있어요. 사용자 관리에 추가된 계정만 들어올 수 있어요.</p>
+ <h3>앱이 예전 화면으로 보일 때</h3>
  <p>최근 앱 목록에서 밀어서 완전히 닫았다가 다시 열어 주세요.</p>
  </details>
  </div>
@@ -534,6 +559,6 @@ dialog.page h2{margin-top:6px}
 <div id="toast" role="status"></div>
 <div id="prt"></div>
 
-<script src="app.js?v=104"></script>
+<script src="app.js?v=105"></script>
 </body>
 </html>
