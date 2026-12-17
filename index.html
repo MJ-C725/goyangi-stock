@@ -259,7 +259,7 @@ dialog.page h2{margin-top:6px}
 .csV .csE,.csAdd #csNewE{grid-column:1/-1;min-height:38px!important;padding:6px 10px!important}#cs #csMail[readonly]{background:#f3ece4;color:#5a4638}
 .csFromL{display:grid!important;gap:4px;margin:10px 0 4px!important;font-size:14px;font-weight:600;color:#3b2a20}.csFromL input{min-height:40px!important}
 :root,html,body{color-scheme:only light!important}:root{--mut:#6B5D52!important;--ink:#2B211A!important}
-.ccbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.ccbar .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--soft,#f6f1eb);font-weight:700;color:#2B211A;cursor:pointer}
+.ccbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}.ccbar .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--soft,#f6f1eb);font-weight:700;color:#2B211A;cursor:pointer}
 .cct{width:100%;border-collapse:collapse;font-size:14px;color:#2B211A}.cct th{text-align:left;font-size:12px;color:#5a4638;border-bottom:1px solid #eadfd3;padding:6px 4px}.cct td{padding:8px 4px;border-bottom:1px solid #f1e8de;vertical-align:top}.cct .r,.cct th:not(:first-child){text-align:right;white-space:nowrap}
 .ccr{cursor:pointer}.ccr.op td{background:#faf6f1}.ccd td{background:#faf6f1;font-size:13px}.ccl{display:flex;justify-content:space-between;gap:8px;padding:2px 0 2px 10px}.ccw{color:#c0392b;font-weight:700}.cch{color:#c0392b;font-weight:700}.cch3{margin:18px 0 4px;font-size:16px}
 #ccTabs{margin:4px 0}.ccM{border:1px solid #eadfd3;border-radius:12px;margin:8px 0;background:#fff}.ccM.op{border-color:#8B5E3C}
@@ -304,6 +304,8 @@ dialog.page h2{margin-top:6px}
 #logoutBtn{background:transparent!important;border:0!important;color:#5B3A24!important;font-weight:700!important;font-size:13px!important;text-decoration:underline;text-underline-offset:3px;padding:0 4px!important;min-height:36px!important}
 .lgR{cursor:pointer}.lgR:active{background:#F6EEE5}
 .cafeAdd{display:none}.vw-cafe .cafeAdd{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+#ccTopAdd[hidden]{display:none}#ccTopAdd{min-height:44px;padding:0 14px;border-radius:12px;white-space:nowrap}
+.ccHint{margin:12px 4px;font-size:13px;color:#8B5E3C;text-align:center}
 </style>
 </head>
 <body>
@@ -480,7 +482,7 @@ dialog.page h2{margin-top:6px}
  <h2>카페 원가</h2>
  <div class="sub">재료·부자재 단가와 메뉴 레시피를 넣으면 원가와 원가율이 바로 계산돼요. 고치면 저절로 저장돼요.</div>
  <div class="seg" id="ccTabs"><button type="button" data-t="menu" class="on">메뉴 원가</button><button type="button" data-t="ing">재료 단가</button><button type="button" data-t="sub">부자재 단가</button></div>
- <div class="ccbar"><input id="ccQ" type="search" placeholder="메뉴나 재료 찾기" aria-label="찾기"><label class="btn" for="ccIn">엑셀로 넣기</label><input id="ccIn" type="file" hidden></div>
+ <div class="ccbar"><input id="ccQ" type="search" placeholder="메뉴나 재료 찾기" aria-label="찾기"><label class="btn" for="ccIn">엑셀로 넣기</label><input id="ccIn" type="file" hidden><button type="button" id="ccTopAdd" class="pri">+ 메뉴 추가</button></div>
  <div id="ccInfo" class="sub"></div><div id="ccOut"></div><datalist id="ccIngL"></datalist><datalist id="ccSubL"></datalist>
  <div class="acts"><button type="button" id="ccClose">닫기</button></div>
 </form></dialog>
@@ -571,6 +573,8 @@ dialog.page h2{margin-top:6px}
 <h3>카페 원가</h3>
  <p>메뉴 › <b>카페 원가</b>. <b>재료 단가</b>·<b>부자재 단가</b> 탭에서 이름, 용량(수량), 금액을 넣으면 g당(개당) 원가가 나와요. <b>메뉴 원가</b> 탭에서 메뉴를 누르면 판매가, 재료와 g, 부자재와 개수를 고칠 수 있고 원가율이 바로 바뀌어요. 원가율 35%가 넘으면 빨갛게 보여요. 고치면 저절로 저장돼요.</p>
  <p><b>카페 재고와 연결돼 있어요.</b> 단가표에서 재료·부자재를 추가하거나 금액·용량·이름을 고치면 카페 재고에도 바로 반영돼요(새 재료는 수량 0으로 들어가요). 반대로 카페 재고에서 재료를 추가하거나 <b>정보 수정</b>에서 단가·1개 용량·이름을 고치면 단가표에도 반영돼요. 카페 재고의 분류가 <b>부자재</b>(또는 포장)면 부자재 단가로, 그 밖에는 재료 단가로 들어가요. 단가표에서 줄을 지워도 카페 재고의 재료는 지워지지 않아요(필요하면 재고에서 비활성화나 삭제).</p>
+ <p><b>새 메뉴 만들기</b>: 메뉴 원가 탭 위쪽 <b>+ 메뉴 추가</b>를 누르면 새 메뉴 카드가 열려요. 이름·가격을 쓰고 재료를 넣으면 저절로 저장돼요.</p>
+ <p><b>새 재료·부자재</b>는 <b>카페 재고 → + 추가</b>에서 넣어요(단가·1개 용량까지 적으면 단가표에도 자동으로 들어가요). 단가표는 숫자를 고치는 곳이에요.</p>
  <p>처음 한 번은 '엑셀로 넣기'로 식자재 원가율 엑셀을 넣으면 전부 채워져요. 그 뒤로는 앱에서만 고치면 돼요.</p>
  </details>
  <details class="hpD"><summary>도움 · 백업 · 계정</summary>
@@ -591,6 +595,6 @@ dialog.page h2{margin-top:6px}
 <div id="undoBar" class="undoBar" hidden role="status"><span id="undoMsg"></span><button type="button" id="undoGo">되돌리기</button></div>
 <div id="prt"></div>
 
-<script src="app.js?v=124"></script>
+<script src="app.js?v=125"></script>
 </body>
 </html>
