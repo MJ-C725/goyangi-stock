@@ -298,10 +298,11 @@ dialog.page h2{margin-top:6px}
 .home{padding-top:4px}
 .undoBar{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;background:#2B211A;color:#fff;border-radius:14px;padding:10px 10px 10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.2);font-size:14px;max-width:560px;margin:0 auto}.undoBar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.undoBar button{background:#F6EEE5;color:#5B3A24;border:0;font-weight:800;min-height:38px;padding:0 14px;border-radius:10px}
 .fxR{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.fxR input{width:20px;height:20px;min-height:0;flex:none}.fxR b{display:block;font-size:14px}.fxR small{font-size:12px}#fxList{max-height:50vh;overflow:auto}
-#logBar{flex-wrap:wrap!important;row-gap:6px!important}#fxBtn{flex:1 1 100%;order:9}
+#logBar{flex-wrap:wrap!important;row-gap:6px!important}
 .ccTS{width:100%;margin:6px 0 2px;min-height:40px}
 .vw-cafe .ochk{display:none!important}
 #logoutBtn{background:transparent!important;border:0!important;color:#5B3A24!important;font-weight:700!important;font-size:13px!important;text-decoration:underline;text-underline-offset:3px;padding:0 4px!important;min-height:36px!important}
+.lgR{cursor:pointer}.lgR:active{background:#F6EEE5}
 </style>
 </head>
 <body>
@@ -322,7 +323,7 @@ dialog.page h2{margin-top:6px}
  <div class="tabs" id="tabs">
   <button data-t="all" class="on">전체</button><button data-t="소품">매입</button><button data-t="위탁">위탁</button><button data-t="log">입출고 기록</button><button data-t="카페">카페</button>
  </div>
- <div class="logbar" id="logBar" hidden><button type="button" id="lbRecent" class="lbr">최근</button><select id="lbMonth" aria-label="월 선택"></select><span class="lbd"><input type="date" id="lbFrom" aria-label="시작 날짜">~<input type="date" id="lbTo" aria-label="끝 날짜"></span><button type="button" id="fxBtn" class="lbr">기록 종류 바꾸기</button></div>
+ <div class="logbar" id="logBar" hidden><button type="button" id="lbRecent" class="lbr">최근</button><select id="lbMonth" aria-label="월 선택"></select><span class="lbd"><input type="date" id="lbFrom" aria-label="시작 날짜">~<input type="date" id="lbTo" aria-label="끝 날짜"></span></div>
  <div class="bar" id="bar">
   <input id="q" type="search" placeholder="상품명, 분류, 거래처, 코드로 찾기" aria-label="검색">
   <select id="sort" aria-label="정렬"><option value="recent" selected>최근 바뀐순</option><option value="status">부족 먼저</option><option value="name">이름순</option><option value="qty">수량 적은순</option></select>
@@ -507,13 +508,14 @@ dialog.page h2{margin-top:6px}
  </div>
  <div class="acts"><button type="button" id="usClose">닫기</button></div>
 </form></dialog>
-<dialog id="fx"><form class="dlg" method="dialog">
- <h2>기록 종류 바꾸기</h2>
- <div class="sub">메모 없이 저장된 판매·입고 기록이에요(토스 자동 판매는 빠져요). 예전 − / + 버튼으로 고친 것만 골라 <b>수량 맞추기</b>로 바꾸면 판매·정산에서 빠져요. 상품 창에서 직접 저장한 판매·입고는 체크를 풀어 주세요. 재고 수량은 바뀌지 않아요.</div>
- <label>날짜<input type="date" id="fxDay"></label>
- <div class="acts" style="justify-content:flex-start"><button type="button" id="fxAll">모두 선택</button><button type="button" id="fxNone">모두 해제</button></div>
- <div id="fxList"></div>
- <div class="acts"><button type="button" id="fxClose">닫기</button><button type="button" id="fxGo" class="pri">수량 맞추기로 바꾸기</button></div>
+<dialog id="le"><form class="dlg" method="dialog">
+ <h2>기록 고치기</h2>
+ <div id="leInfo" class="sub"></div>
+ <p id="leLock" class="warn" hidden>토스에서 자동으로 들어온 판매 기록이라 바꿀 수 없어요.</p>
+ <label>구분<select id="leType"></select></label>
+ <label>메모<input id="leMemo"></label>
+ <div class="sub">구분과 메모만 바뀌고 재고 수량은 그대로예요. 판매를 수량 맞추기로 바꾸면 판매·위탁 정산에서 빠져요.</div>
+ <div class="acts"><button type="button" id="leClose">닫기</button><button type="button" id="leSave" class="pri">저장</button></div>
 </form></dialog>
 <dialog id="help" class="page"><form class="dlg" method="dialog"><div class="pgBar"><button type="button" class="pgBack" autofocus>‹ 메뉴</button></div>
  <h2>사용법</h2>
@@ -528,7 +530,7 @@ dialog.page h2{margin-top:6px}
  <ol><li>서랍 재고에서 상품 줄을 눌러요.</li><li>종류에서 <b>수량 맞추기</b>를 골라요.</li><li>실제로 센 개수를 넣고, 메모에 '실사' 같은 이유를 적고 저장해요.</li></ol>
  <p>기록에 얼마나 달랐는지 남고, 판매로 잡히지 않아 위탁 정산에도 들어가지 않아요.</p>
  <p>목록의 <b>− / +</b> 버튼도 <b>수량 맞추기</b>로 기록돼요(판매·입고로 잡히지 않아 위탁 정산에 들어가지 않아요). 한 개씩 고칠 때 편해요. 누르고 나면 아래에 <b>되돌리기</b>가 6초 동안 떠서, 잘못 눌렀으면 바로 되돌릴 수 있어요.</p>
- <p>예전(12/17 오후까지)에는 − / + 가 판매·입고로 기록됐어요. 입출고 기록 › <b>기록 종류 바꾸기</b>에서 날짜를 고르고 버튼으로 고친 기록만 체크해서 수량 맞추기로 바꿀 수 있어요. 재고 수량은 그대로예요.</p>
+ <p><b>기록 고치기</b>: 입출고 기록에서 줄을 누르면 구분(판매·입고·수량 맞추기 등)과 메모를 바꿀 수 있어요. 재고 수량은 그대로예요. 예전 − / + 로 판매·입고가 된 기록도 여기서 수량 맞추기로 바꾸면 돼요. 토스 자동 판매 기록은 정산이 꼬이지 않게 바꿀 수 없어요.</p>
  <p class="warn">실제로 팔았거나 들어온 건 상품 줄을 눌러 <b>판매</b>·<b>입고</b>로 저장해 주세요. (토스에서 팔린 건 자동으로 빠져요.)</p>
 <h3>판매가 바꾸기</h3>
  <p>판매가는 <b>상품 정보 수정</b>에서만 바꿀 수 있어요. 바꾼 날짜를 기억해서, 그 전에 팔린 건 예전 가격으로 정산돼요.</p>
@@ -586,6 +588,6 @@ dialog.page h2{margin-top:6px}
 <div id="undoBar" class="undoBar" hidden role="status"><span id="undoMsg"></span><button type="button" id="undoGo">되돌리기</button></div>
 <div id="prt"></div>
 
-<script src="app.js?v=121"></script>
+<script src="app.js?v=122"></script>
 </body>
 </html>
