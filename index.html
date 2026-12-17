@@ -354,6 +354,15 @@ dialog.page[open]>.dlg{max-width:1100px!important;padding:28px 32px 40px!importa
 #csHub .dlg>div:has(>[data-cs]){display:grid;grid-template-columns:1fr 1fr;gap:12px}
 body.vw .vbar{padding-top:4px}
 dialog.page[open],dialog.pcPg[open]{position:fixed!important;inset:0 0 0 240px!important;width:auto!important;max-width:none!important;height:100vh!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;z-index:30;overflow:auto;background:var(--bg)!important;padding:0}
+:is(dialog.page,dialog.pcPg)[open] :is(button.pri,.acts button,.csBot button,button.cmCopy){width:auto!important;min-width:0!important;flex:none!important;grid-column:auto!important;min-height:36px!important;height:auto!important;padding:8px 18px!important;font-size:14px!important;border-radius:8px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+:is(dialog.page,dialog.pcPg)[open] :is(button.pri,.acts button,.csBot button)[hidden]{display:none!important}
+:is(dialog.page,dialog.pcPg)[open] .acts,.csBot{display:flex!important;flex-wrap:wrap;justify-content:flex-start!important;gap:8px!important}
+:is(dialog.page,dialog.pcPg)[open] .acts button:is([id$=Close],.pgBack2,.bkClose)[type]{display:none!important}
+:is(dialog.page,dialog.pcPg)[open] :is(.row,.csVf,label>input,label>select){max-width:720px}
+#bi .biActs{display:flex!important;flex-wrap:wrap;gap:8px!important;justify-content:flex-start}
+#bi .biActs button{width:auto!important;flex:none!important;grid-column:auto!important;min-height:36px!important;height:auto!important;padding:8px 18px!important;font-size:14px!important;border-radius:8px!important;display:inline-flex!important;align-items:center;gap:6px}
+#bi .biActs button small{display:none!important}
+:is(dialog.page,dialog.pcPg)[open] button.pri small,:is(dialog.page,dialog.pcPg)[open] .acts button small{display:none}
 #bi .dlg{max-width:1100px;margin:0 auto;padding:20px 24px 40px}
 #bi .bir{grid-template-columns:minmax(0,1fr) 260px auto;align-items:center;column-gap:8px;row-gap:4px}
 #bi .bir2{grid-template-columns:1fr 1fr!important}
@@ -722,7 +731,7 @@ dialog.page[open],dialog.pcPg[open]{position:fixed!important;inset:0 0 0 240px!i
  </details>
  <details class="hpD"><summary>이럴 땐</summary>
  <p><b>새로고침</b>해도 보던 화면이 그대로 열려요. 휴대폰 <b>뒤로</b>는 한 단계 앞 화면으로 가요.</p>
- <p><b>PC</b>에서는 메뉴가 왼쪽에 늘 보여요. <b>위탁 정산</b>을 누르면 아래로 세부 메뉴가 펼쳐져요.</p>
+ <p><b>PC</b>에서는 메뉴가 왼쪽에 늘 보여요. <b>위탁 정산</b>을 누르면 아래로 세부 메뉴가 펼쳐져요. PC에는 닫기 버튼이 없어요. 왼쪽 메뉴로 옮겨 가면 돼요.</p>
  <p><b>예전 화면이 보이면</b> 최근 앱 목록에서 앱을 밀어서 닫고 다시 열어 주세요.</p>
  </details>
 </div>
@@ -738,6 +747,6 @@ dialog.page[open],dialog.pcPg[open]{position:fixed!important;inset:0 0 0 240px!i
 <div id="undoBar" class="undoBar" hidden role="status"><span id="undoMsg"></span><button type="button" id="undoGo">되돌리기</button></div>
 <div id="prt"></div>
 
-<script src="app.js?v=148"></script>
+<script src="app.js?v=149"></script>
 </body>
 </html>
