@@ -336,6 +336,12 @@ body{padding-left:240px}
 #home .hg button:hover{background:#efe5da!important}
 #home .hg button i{width:28px!important;height:28px!important;border-radius:8px!important;background:#fff!important}
 #home .hg button b{font-size:14px!important;font-weight:600}
+#home .hg button i{display:none!important}
+#home .hg button[data-go]{display:flex!important;align-items:center;justify-content:space-between;text-align:left!important;padding:8px 12px!important}#home .hg button b{text-align:left!important;flex:1}#home .hg button[data-go="cs"]::after{grid-row:auto!important}
+#home .hg button small{display:none!important}
+#home .hgL{font-size:15px!important;font-weight:800!important;color:#3b2a1e!important;padding:14px 8px 6px!important;letter-spacing:0}
+#home .hg+.hg{border-top:1px solid #E6DBCF;padding-top:4px}
+#home .hg button b{font-weight:500!important;color:#3b2a1e;font-size:15px!important}
 #home .hg button.on{background:#fff!important;box-shadow:0 1px 4px rgba(91,58,36,.1)!important}
 #home .hg button.on b{color:#8B5E3C}
 #home .sideSub:not([hidden]){display:block!important;margin:2px 0 6px 22px;padding-left:10px;border-left:2px solid #E6DBCF}
@@ -732,6 +738,6 @@ dialog.page[open],dialog.pcPg[open]{position:fixed!important;inset:0 0 0 240px!i
 <div id="undoBar" class="undoBar" hidden role="status"><span id="undoMsg"></span><button type="button" id="undoGo">되돌리기</button></div>
 <div id="prt"></div>
 
-<script src="app.js?v=147"></script>
+<script src="app.js?v=148"></script>
 </body>
 </html>
