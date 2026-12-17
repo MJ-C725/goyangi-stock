@@ -391,6 +391,7 @@ dialog.page h2{margin-top:6px}
  <div class="row"><label id="lRule">분류<select id="fRule"></select></label><label id="lGroup">분류<input id="fGroup" list="grpList" placeholder="예: 유제품, 포장재"><datalist id="grpList"></datalist></label><label id="lVendor">거래처<input id="fVendor"></label></div>
  <div class="row"><label>현재 수량<input id="fQty" type="number" inputmode="decimal" step="any" value="0"></label><label>최소 재고 (이하면 부족 표시)<input id="fMin" type="number" inputmode="decimal" step="any" min="0"></label></div>
  <div class="row"><label>단위<input id="fUnit" placeholder="개, 팩, 봉, kg"></label><label>판매가 / 단가 (원)<input id="fPrice" type="number" inputmode="numeric" min="0"></label></div>
+ <label id="lPack" hidden>1개 용량 (재료는 g, 부자재는 묶음 개수) · 카페 원가 계산용<input id="fPack" type="text" inputmode="decimal" placeholder="예: 1000"></label>
  <div class="row"><label>코드 / 바코드<span class="cw"><input id="fCode"><button type="button" id="fAuto">자동 생성</button></span></label><label>보관 위치<input id="fPlace"></label></div>
  <label>메모<input id="fMemo"></label>
  <div class="acts"><button type="button" class="danger" id="edDel" hidden>삭제</button><span style="flex:1"></span><button type="button" id="edXls">바코드 출력</button><button type="button" id="edCancel">취소</button><button class="pri" type="submit">저장</button></div>
@@ -521,6 +522,7 @@ dialog.page h2{margin-top:6px}
  <details class="hpD"><summary>재고 관리</summary>
  <h3>서랍 재고와 카페 재고</h3>
  <p><b>서랍 재고</b>에는 매입·위탁 상품만, <b>카페 재고</b>에는 우유, 시럽, 컵 같은 카페 재료만 나와요. 서랍 재고는 품절(0개) 상품을 기본으로 숨기고(위 <b>품절</b> 체크로 보기), 카페 재고는 0개인 재료도 항상 보여요.</p>
+ <p>카페 재고의 재료는 카페 원가 단가표와 연결돼 있어요. 정보 수정에서 단가·1개 용량을 고치면 원가 계산에도 반영돼요.</p>
  <p><b>카페 재고</b>는 판매·입고·폐기 구분 없이 수량만 맞춰요. 목록의 − / + 로 하나씩 고치거나, 재료 줄을 눌러 지금 수량을 바로 써 넣고 저장하면 돼요(수량 맞추기로 기록).</p>
 <h3>실제 재고와 숫자가 다를 때</h3>
  <ol><li>서랍 재고에서 상품 줄을 눌러요.</li><li>종류에서 <b>수량 맞추기</b>를 골라요.</li><li>실제로 센 개수를 넣고, 메모에 '실사' 같은 이유를 적고 저장해요.</li></ol>
@@ -563,7 +565,7 @@ dialog.page h2{margin-top:6px}
  <p>메일은 가게 구글 계정에서 '고양이서랍' 이름으로 나가요. 답장과 참조는 <b>우리 가게 이메일</b>로 가요.</p>
 <h3>카페 원가</h3>
  <p>메뉴 › <b>카페 원가</b>. <b>재료 단가</b>·<b>부자재 단가</b> 탭에서 이름, 용량(수량), 금액을 넣으면 g당(개당) 원가가 나와요. <b>메뉴 원가</b> 탭에서 메뉴를 누르면 판매가, 재료와 g, 부자재와 개수를 고칠 수 있고 원가율이 바로 바뀌어요. 원가율 35%가 넘으면 빨갛게 보여요. 고치면 저절로 저장돼요.</p>
- <p>재료 단가·부자재 단가 목록은 카페 재고에도 들어가 있어요(분류: 재료/부자재).</p>
+ <p><b>카페 재고와 연결돼 있어요.</b> 단가표에서 재료·부자재를 추가하거나 금액·용량·이름을 고치면 카페 재고에도 바로 반영돼요(새 재료는 수량 0으로 들어가요). 반대로 카페 재고에서 재료를 추가하거나 <b>정보 수정</b>에서 단가·1개 용량·이름을 고치면 단가표에도 반영돼요. 카페 재고의 분류가 <b>부자재</b>(또는 포장)면 부자재 단가로, 그 밖에는 재료 단가로 들어가요. 단가표에서 줄을 지워도 카페 재고의 재료는 지워지지 않아요(필요하면 재고에서 비활성화나 삭제).</p>
  <p>처음 한 번은 '엑셀로 넣기'로 식자재 원가율 엑셀을 넣으면 전부 채워져요. 그 뒤로는 앱에서만 고치면 돼요.</p>
  </details>
  <details class="hpD"><summary>도움 · 백업 · 계정</summary>
@@ -584,6 +586,6 @@ dialog.page h2{margin-top:6px}
 <div id="undoBar" class="undoBar" hidden role="status"><span id="undoMsg"></span><button type="button" id="undoGo">되돌리기</button></div>
 <div id="prt"></div>
 
-<script src="app.js?v=120"></script>
+<script src="app.js?v=121"></script>
 </body>
 </html>
