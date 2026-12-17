@@ -278,6 +278,7 @@ dialog.page h2{margin-top:6px}
 .cch span{text-align:center!important;padding:0!important}
 .ccRow,.cch{grid-template-columns:minmax(0,1fr) 64px 80px 58px 36px!important;gap:5px!important}.ccR{grid-template-columns:minmax(0,1fr) 64px 80px 36px!important;gap:5px!important}
 .cch span{text-align:center!important;padding:0!important}.cch span:first-child{text-align:left!important;padding-left:10px!important}
+.biImp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;margin:4px 0}.biImp .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:#f6f1eb;font-weight:700;color:#2B211A;cursor:pointer;white-space:nowrap}.biImp .sub{font-size:12px}
 </style>
 </head>
 <body>
@@ -391,7 +392,8 @@ dialog.page h2{margin-top:6px}
  <h2>입고</h2>
  <button type="button" id="apOne">새 품목 하나 추가</button>
  <button type="button" id="apMany" class="pri">여러 개 한 번에 추가·입고</button>
- <div class="sub">여러 개 한 번에: 새 품목과 기존 품목 입고를 한 화면에서 하고, 바코드 엑셀도 같이 받아요.</div>
+ <button type="button" id="apFile">📄 입고 리스트 파일로 입고</button>
+ <div class="sub">여러 개 한 번에: 새 품목과 기존 품목 입고를 한 화면에서 하고, 바코드 엑셀도 같이 받아요.<br>파일로 입고: 거래처가 보낸 엑셀·워드 입고 리스트를 올리면 칸이 채워져요. 확인하고 저장하면 끝.</div>
  <div class="acts"><button type="button" id="apClose">닫기</button></div>
 </form></dialog>
 <dialog id="bi"><form class="dlg" method="dialog">
@@ -399,6 +401,7 @@ dialog.page h2{margin-top:6px}
  <div class="sub">상품명(또는 바코드)과 수량을 넣으세요. 목록에 없는 이름은 새 품목으로 추가되고 코드가 자동으로 붙어요. <b>입고 저장</b>은 재고만 늘려요. <b>바코드 출력</b>은 출력할 품목을 골라 엑셀(큐알·상품명·가격·수량)로 받고 재고는 그대로예요. 둘 다 필요하면 하나씩 누르세요.</div>
  <div class="row"><label>새 품목 구분<select id="biCat"><option value="소품">매입</option><option>위탁</option></select></label><label>거래처 (새 품목)<input id="biVendor"></label></div>
  <label>메모 (선택)<input id="biMemo" placeholder="예: 12/16 도매꾹 입고"></label>
+ <div class="biImp"><label class="btn" for="biFile">📄 입고 리스트 불러오기</label><input id="biFile" type="file" hidden><span class="sub">거래처가 보낸 엑셀·워드(.xlsx .xls .csv .docx)나 앱용 입고 파일(.json) 표를 읽어 아래 칸을 채워요. 확인 후 저장을 누르세요.</span></div>
  <datalist id="biItems"></datalist>
  <div id="biRows"></div>
  <div class="acts" style="justify-content:space-between"><button type="button" id="biMore">줄 5개 더</button><button type="button" id="biClear">비우기</button></div>
@@ -454,7 +457,8 @@ dialog.page h2{margin-top:6px}
  <h3>목록 순서</h3>
  <p>서랍 재고, 카페 재고, 바코드 출력 목록은 처음에 <b>최근 바뀐순</b>으로 나와요. 위 정렬 칸에서 부족 먼저, 이름순, 수량 적은순으로 바꿀 수 있어요.</p>
  <h3>입고</h3>
- <p>메뉴 › 입고 › 새 품목 하나 추가, 또는 여러 개 한 번에 추가·입고. 여러 개 입고 화면에서 바코드 엑셀도 같이 받을 수 있어요.</p>
+ <p><b>거래처 입고 리스트</b>: 메뉴 › 입고 › <b>📄 입고 리스트 파일로 입고</b>(또는 여러 개 입고 화면의 <b>📄 입고 리스트 불러오기</b>)에서 거래처가 보낸 엑셀이나 워드 파일을 고르면, 상품명·수량·판매가·바코드를 읽어 칸을 채워요. 새 품목 구분(위탁/매입)과 거래처를 고르고, 내용을 확인한 뒤 저장해요. 사진과 PDF는 아직 읽지 못해요.</p>
+ <p>메뉴 › 입고 › 새 품목 하나 추가, 여러 개 한 번에 추가·입고, 또는 입고 리스트 파일로 입고. 여러 개 입고 화면에서 바코드 엑셀도 같이 받을 수 있어요.</p>
  <p>새 매입 상품은 분류를 고르지 않아요. 모두 [소품]으로 들어가고, 코드는 <b>CAT-000-001</b>부터 차례로 겹치지 않게 붙어요. 예전에 붙은 코드는 바뀌지 않아요. 카페 재료와 위탁 상품은 제품에 붙어 있는 바코드를 그대로 넣어요(자동 번호를 붙이지 않아요).</p>
  <h3>바코드 출력</h3>
  <p>메뉴 › 바코드 출력에서 상품을 눌러 골라요. 꾹 누른 채 위아래로 끌면 여러 개가 한 번에 골라져요. 다 고르면 '바코드 엑셀 만들기'.</p>
