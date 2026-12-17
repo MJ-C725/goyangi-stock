@@ -449,8 +449,8 @@ dialog.page h2{margin-top:6px}
 </form></dialog>
 <dialog id="addPick"><form class="dlg" method="dialog">
  <h2>입고</h2>
- <button type="button" id="apMany" class="pri apBig"><span>➕ 입고 · 주문 등록</span><small>새 상품도, 있는 상품도 한 화면에서 · 파일로 채우기</small></button>
- <button type="button" id="apOrd" class="apBig"><span>📦 주문한 것 입고하기<span id="apOrdN"></span></span><small>주문해 둔 물건이 왔을 때</small></button>
+ <button type="button" id="apMany" class="pri apBig"><span>입고 · 주문 등록</span><small>새 상품도, 있는 상품도 한 화면에서 · 파일로 채우기</small></button>
+ <button type="button" id="apOrd" class="apBig"><span>주문한 것 입고하기<span id="apOrdN"></span></span><small>주문해 둔 물건이 왔을 때</small></button>
  <div class="acts" style="justify-content:space-between"><button type="button" id="apOne" class="apLink">상품 하나 자세히 등록</button><button type="button" id="apClose">닫기</button></div>
 </form></dialog>
 <dialog id="ord"><form class="dlg" method="dialog">
@@ -465,7 +465,7 @@ dialog.page h2{margin-top:6px}
  <div class="sub">상품명(또는 바코드)과 수량을 넣으세요. 없는 상품은 새로 등록되고 코드가 자동으로 붙어요.</div>
  <div class="row"><label>새 품목 구분<select id="biCat"><option value="소품">매입</option><option>위탁</option></select></label><label>거래처 (새 품목)<input id="biVendor"></label></div>
  <label>메모 (선택)<input id="biMemo" placeholder="예: 12/16 도매꾹 입고"></label>
- <div class="biImp"><label class="btn" for="biFile">📄 입고 리스트 불러오기</label><input id="biFile" class="fIn" type="file"><span class="sub">거래처가 보낸 엑셀·워드 표로 아래 칸을 채워요.</span></div>
+ <div class="biImp"><label class="btn" for="biFile">입고 리스트 불러오기</label><input id="biFile" class="fIn" type="file"><span class="sub">거래처가 보낸 엑셀·워드 표로 아래 칸을 채워요.</span></div>
  <datalist id="biItems"></datalist>
  <div id="biRows"></div>
  <div class="acts" style="justify-content:space-between"><button type="button" id="biMore">줄 5개 더</button><button type="button" id="biClear">비우기</button></div>
@@ -558,9 +558,9 @@ dialog.page h2{margin-top:6px}
  <h2>백업</h2>
  <div class="hp">
  <p><b>백업 내려받기</b>: 지금 상품과 재고 전체를 파일 하나로 받아요. 가끔 받아 두면 안심이에요.</p>
- <button type="button" id="bkOut" class="pri bkB">💾 백업 내려받기</button>
+ <button type="button" id="bkOut" class="pri bkB">백업 내려받기</button>
  <p><b>백업 불러오기</b>: 받아 둔 백업 파일이나 앱용 파일(위탁 수수료·가격 파일, 입고 파일)을 넣는 곳이에요. 백업 파일을 넣으면 같은 상품은 파일 내용으로 바뀌니 조심해 주세요.</p>
- <label class="btn bkB" for="bkIn">📂 백업 불러오기</label><input id="bkIn" class="fIn" type="file">
+ <label class="btn bkB" for="bkIn">백업 불러오기</label><input id="bkIn" class="fIn" type="file">
  </div>
  <div class="acts"><button type="button" class="bkClose">닫기</button></div>
 </form></dialog>
@@ -624,10 +624,10 @@ dialog.page h2{margin-top:6px}
 
  <details class="hpD"><summary>입고</summary>
  <h3>바로 입고</h3>
- <ol><li>메뉴 › <b>입고</b> › <b>➕ 입고 · 주문 등록</b>.</li><li>상품명(또는 바코드)과 수량을 넣어요.</li><li><b>입고 저장</b>.</li></ol>
- <p class="sub">거래처 엑셀·워드 표가 있으면 위쪽 <b>📄 입고 리스트 불러오기</b>로 칸을 채워요.</p>
+ <ol><li>메뉴 › <b>입고</b> › <b>입고 · 주문 등록</b>.</li><li>상품명(또는 바코드)과 수량을 넣어요.</li><li><b>입고 저장</b>.</li></ol>
+ <p class="sub">거래처 엑셀·워드 표가 있으면 위쪽 <b>입고 리스트 불러오기</b>로 칸을 채워요.</p>
  <h3>주문 먼저, 입고는 나중에</h3>
- <ol><li>같은 화면에서 넣고 <b>주문만 등록</b>.</li><li>물건이 오면 <b>📦 주문한 것 입고하기</b>.</li><li>그 주문의 <b>입고하기</b> › 도착한 수량으로 고치고 <b>입고 저장</b>.</li></ol>
+ <ol><li>같은 화면에서 넣고 <b>주문만 등록</b>.</li><li>물건이 오면 <b>주문한 것 입고하기</b>.</li><li>그 주문의 <b>입고하기</b> › 도착한 수량으로 고치고 <b>입고 저장</b>.</li></ol>
  <p class="sub">덜 온 수량은 주문 목록에 남아요.</p>
  <h3>새 상품 코드</h3>
  <p>새 매입 상품은 <b>CAT-000-001</b>부터 코드가 저절로 붙어요. 카페 재료·위탁 상품은 제품 바코드를 그대로 넣어요.</p>
@@ -697,6 +697,6 @@ dialog.page h2{margin-top:6px}
 <div id="undoBar" class="undoBar" hidden role="status"><span id="undoMsg"></span><button type="button" id="undoGo">되돌리기</button></div>
 <div id="prt"></div>
 
-<script src="app.js?v=142"></script>
+<script src="app.js?v=143"></script>
 </body>
 </html>
