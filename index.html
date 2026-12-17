@@ -326,6 +326,35 @@ dialog.page h2{margin-top:6px}
 #logBar{flex-wrap:wrap!important}.lbCat{display:flex;gap:6px;width:100%;margin-bottom:8px}.lbCat button{flex:1;min-height:38px;border-radius:999px;border:1px solid #e6d9cb;background:#fff;font-size:14px}.lbCat button.on{background:#8B5E3C;color:#fff;border-color:#8B5E3C;font-weight:700}
 .hp .hpG{margin:16px 2px 6px;font-size:13px;font-weight:700;color:#8B5E3C}.hp ol{margin:4px 0 8px;padding-left:20px}.hp ol li{margin:3px 0}.hp p.sub{font-size:13px;margin:2px 0 8px}
 .biDt{justify-self:start;min-height:30px!important;padding:2px 10px!important;font-size:12px!important;border-radius:999px}.biD{display:grid;gap:6px;padding-top:2px}.biD[hidden]{display:none}.biD label{font-size:12px}
+.sideSub{display:none!important}
+@media(min-width:1024px){
+body{padding-left:240px}
+#home{position:fixed!important;left:0;top:0;bottom:0;width:240px;display:block!important;overflow:auto;padding:18px 10px 24px!important;background:#F6F1EB;border-right:1px solid #E6DBCF;z-index:40;box-sizing:border-box}
+#home .hg{display:block!important;margin-bottom:8px}
+#home .hgL{display:block;padding:10px 8px 4px;margin:0!important}
+#home .hg button{display:grid!important;width:100%;min-height:40px!important;padding:6px 8px!important;border:0!important;box-shadow:none!important;background:transparent!important;border-radius:10px!important;margin:1px 0}
+#home .hg button:hover{background:#efe5da!important}
+#home .hg button i{width:28px!important;height:28px!important;border-radius:8px!important;background:#fff!important}
+#home .hg button b{font-size:14px!important;font-weight:600}
+#home .hg button.on{background:#fff!important;box-shadow:0 1px 4px rgba(91,58,36,.1)!important}
+#home .hg button.on b{color:#8B5E3C}
+#home .sideSub:not([hidden]){display:block!important;margin:2px 0 6px 22px;padding-left:10px;border-left:2px solid #E6DBCF}
+#home .sideSub button{display:block!important;min-height:34px!important;padding:6px 10px!important;font-size:13.5px;text-align:left;color:#5b4636}
+#home .sideSub button.on{color:#8B5E3C;font-weight:700}
+#home .hg button[data-go="cs"]::after{content:"⌄";grid-row:1/3;align-self:center;justify-self:end;font-size:16px;color:#a08b7a}
+#backBtn,dialog.page .pgBar{display:none!important}
+dialog.page[open]>.dlg{padding-top:28px!important}
+body.vw .vbar{padding-top:4px}
+dialog.page[open],dialog.pcPg[open]{position:fixed!important;inset:0 0 0 240px!important;width:auto!important;max-width:none!important;height:100vh!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;z-index:30;overflow:auto;background:var(--bg)!important;padding:0}
+#bi .dlg{max-width:1100px;margin:0 auto;padding:20px 24px 40px}
+#bi .bir{grid-template-columns:minmax(0,1fr) 260px auto;align-items:center;column-gap:8px;row-gap:4px}
+#bi .bir2{grid-template-columns:1fr 1fr!important}
+#bi .bir2 label{font-size:0}#bi .bir2 input{font-size:14px}
+#bi .biS{grid-column:1/-1;grid-row:2}
+#bi .biDt{grid-column:3;grid-row:1;justify-self:end}
+#bi .biD{grid-column:1/-1}
+}
+.csBot{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:6px!important}.csBot button{width:100%!important;min-width:0!important;min-height:46px;padding:8px 4px!important;font-size:14px;white-space:nowrap;margin:0!important}.csBot button[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -377,6 +406,7 @@ dialog.page h2{margin-top:6px}
   </div>
   <div class="hg"><span class="hgL">정산 · 원가</span>
    <button type="button" data-go="cs"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></i><b>위탁 정산</b><small>정산서 · 월별 내역 · 거래처</small></button>
+   <div class="sideSub" id="sideCs" hidden><button type="button" data-sub="cs">거래처별 정산</button><button type="button" data-sub="cm">월별 정산 내역</button><button type="button" data-sub="cp">기간별 정산 내역</button><button type="button" data-sub="ch">거래처별 정산 내역</button><button type="button" data-sub="cv">거래처 관리</button></div>
    <button type="button" data-go="cost"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><rect x="8" y="6" width="8" height="4" rx="1"/><path d="M8.5 14h.01M12 14h.01M15.5 14h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01"/></svg></i><b>카페 원가</b><small>재료 단가 · 원가율</small></button>
   </div>
   <div class="hg"><span class="hgL">도움 · 백업</span>
@@ -489,10 +519,9 @@ dialog.page h2{margin-top:6px}
  <div id="csSum" class="csSum"></div>
  
  
- <div class="csTop"><button type="button" class="pri" id="csPrint">PDF 저장 · 인쇄</button><button type="button" id="csFix">정산 확정</button><button type="button" id="csBodyCopy">메일 본문 복사</button></div>
  <div id="csFxBadge" class="csFxB" hidden></div>
  <div id="csOut"></div>
- <div class="acts"><button type="button" id="csClose">닫기</button><button type="button" class="pri" id="csSend" hidden>바로 보내기</button><button type="button" id="csMailGo" hidden>메일 앱으로 보내기</button><button type="button" id="csWeb" hidden>웹메일로 보내기 (PC)</button></div>
+ <div class="acts csBot"><button type="button" class="pri" id="csPrint">PDF 저장</button><button type="button" id="csFix">정산 확정</button><button type="button" id="csBodyCopy">본문 복사</button><button type="button" id="csClose">닫기</button><button type="button" class="pri" id="csSend" hidden>바로 보내기</button><button type="button" id="csMailGo" hidden>메일 앱으로 보내기</button><button type="button" id="csWeb" hidden>웹메일로 보내기 (PC)</button></div>
 </form></dialog>
 <dialog id="cm" class="page"><form class="dlg" method="dialog"><div class="pgBar"><button type="button" class="pgBack">‹ 위탁 정산</button></div>
  <h2>월별 정산 내역</h2>
@@ -655,8 +684,8 @@ dialog.page h2{margin-top:6px}
  <p class="hpG">정산 · 원가</p>
  <details class="hpD"><summary>위탁 정산</summary>
  <h3>거래처별 정산 (정산서)</h3>
- <ol><li>달과 거래처를 골라요.</li><li><b>PDF 저장 · 인쇄</b> › 프린터를 <b>PDF로 저장</b>.</li><li>맞으면 <b>정산 확정</b>. 이후 기록을 고쳐도 정산서가 바뀌지 않아요.</li></ol>
- <p class="sub">고쳐야 하면 <b>확정 취소</b>. 가격 칸이 보이면 한 번 넣으면 기억해요. <b>메일 본문 복사</b>로 메일 글을 복사해요.</p>
+ <ol><li>달과 거래처를 골라요.</li><li>정산서 아래 <b>PDF 저장</b> › 프린터를 <b>PDF로 저장</b>.</li><li>맞으면 <b>정산 확정</b>. 이후 기록을 고쳐도 정산서가 바뀌지 않아요.</li></ol>
+ <p class="sub">고쳐야 하면 <b>확정 취소</b>. 가격 칸이 보이면 한 번 넣으면 기억해요. <b>본문 복사</b>로 메일 글을 복사해요.</p>
  <h3>월별 정산 내역 (입금용)</h3>
  <ol><li>달을 골라요.</li><li><b>이 달 전체 글로 복사</b> › 업무 글에 붙여 넣어요.</li></ol>
  <p class="sub">거래처 / 금액, 계좌, 이메일 순서로 복사돼요.</p>
@@ -685,6 +714,7 @@ dialog.page h2{margin-top:6px}
  </details>
  <details class="hpD"><summary>이럴 땐</summary>
  <p><b>새로고침</b>해도 보던 화면이 그대로 열려요. 휴대폰 <b>뒤로</b>는 한 단계 앞 화면으로 가요.</p>
+ <p><b>PC</b>에서는 메뉴가 왼쪽에 늘 보여요. <b>위탁 정산</b>을 누르면 아래로 세부 메뉴가 펼쳐져요.</p>
  <p><b>예전 화면이 보이면</b> 최근 앱 목록에서 앱을 밀어서 닫고 다시 열어 주세요.</p>
  </details>
 </div>
@@ -700,6 +730,6 @@ dialog.page h2{margin-top:6px}
 <div id="undoBar" class="undoBar" hidden role="status"><span id="undoMsg"></span><button type="button" id="undoGo">되돌리기</button></div>
 <div id="prt"></div>
 
-<script src="app.js?v=144"></script>
+<script src="app.js?v=146"></script>
 </body>
 </html>
