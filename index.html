@@ -438,7 +438,9 @@ html body .csAdd input{height:36px;min-height:36px!important}
 html body #help .hpD{max-width:860px}
 }
 html.nvr #app{visibility:hidden}
+html.wasin #gate{display:none!important}
 </style>
+<script>try{var h=document.documentElement;if(localStorage.getItem('gcd-in')==='1')h.classList.add('wasin');if(sessionStorage.getItem('gcd-nav'))h.classList.add('nvr');setTimeout(function(){h.classList.remove('wasin','nvr')},6000)}catch(e){}</script>
 </head>
 <body>
 <section id="gate" class="gate"><div><img src="icon-192.png" width="96" height="96" alt="" style="border-radius:22%"><h1>고양이서랍 매장 관리</h1><p>등록된 구글 계정으로 로그인해 주세요.</p><button class="pri" id="loginBtn">구글로 로그인</button></div></section>
@@ -814,6 +816,6 @@ html.nvr #app{visibility:hidden}
 <div id="undoBar" class="undoBar" hidden role="status"><span id="undoMsg"></span><button type="button" id="undoGo">되돌리기</button></div>
 <div id="prt"></div>
 
-<script src="app.js?v=155"></script>
+<script src="app.js?v=156"></script>
 </body>
 </html>
