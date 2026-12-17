@@ -362,6 +362,19 @@ dialog.page[open],dialog.pcPg[open]{position:fixed!important;inset:0 0 0 240px!i
 html :is(#cs,#cm,#cp,#ch,#cv,#cc,#set,#us,#bk,#tsDlg)[open] .row{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:10px 20px!important;align-items:center;max-width:none}
 html :is(#cs,#cm,#cp,#ch,#cv,#cc,#set,#us,#bk,#tsDlg)[open] .row>label:not(.tpa){display:flex!important;align-items:center;gap:8px;font-size:14px;width:auto!important;margin:0!important}
 html :is(#cs,#cm,#cp,#ch,#cv,#cc,#set,#us,#bk,#tsDlg)[open] .row>label:not(.tpa)>:is(input,select){width:auto!important;min-width:170px;max-width:260px;min-height:36px!important;height:36px;padding:4px 10px!important;margin:0!important;font-size:14px!important}
+.biHd{display:none}
+#bi .dlg{max-width:none!important}
+#bi .biHd,#bi .bir{display:grid!important;grid-template-columns:minmax(180px,1fr) 70px 100px 150px 80px 64px 110px minmax(120px,.8fr)!important;column-gap:6px!important;row-gap:2px!important;align-items:center}
+#bi .biHd{padding:0 9px 4px;font-size:12px;color:#8a7565;font-weight:600}
+#bi .bir{padding:6px 8px!important}
+#bi .bir2,#bi .biD,#bi .biD .bir2{display:contents!important}
+#bi .biD label,#bi .bir2 label{font-size:0!important;margin:0!important}
+#bi .bir input{min-height:34px!important;height:34px;padding:4px 8px!important;font-size:14px!important;width:100%;margin:0!important}
+#bi .biN{grid-column:1}#bi .bir>.biN,#bi .bir label{grid-row:1}
+#bi .biS{grid-row:2!important}
+#bi .biDt{display:none!important}
+#bi .biS{grid-column:1/-1!important;grid-row:auto!important}
+#bi .biS:empty{display:none}
 #bi .biActs{display:flex!important;flex-wrap:wrap;gap:8px!important;justify-content:flex-start}
 #bi .biActs button{width:auto!important;flex:none!important;grid-column:auto!important;min-height:36px!important;height:auto!important;padding:8px 18px!important;font-size:14px!important;border-radius:8px!important;display:inline-flex!important;align-items:center;gap:6px}
 #bi .biActs button small{display:none!important}
@@ -518,6 +531,7 @@ html :is(#cs,#cm,#cp,#ch,#cv,#cc,#set,#us,#bk,#tsDlg)[open] .row>label:not(.tpa)
  <label>메모 (선택)<input id="biMemo" placeholder="예: 12/16 도매꾹 입고"></label>
  <div class="biImp"><label class="btn" for="biFile">입고 리스트 불러오기</label><input id="biFile" class="fIn" type="file"><span class="sub">거래처가 보낸 엑셀·워드 표로 아래 칸을 채워요.</span></div>
  <datalist id="biItems"></datalist>
+ <div class="biHd"><span>상품명 또는 바코드</span><span>수량</span><span>가격</span><span>거래처</span><span>최소 재고</span><span>단위</span><span>보관 위치</span><span>메모</span></div>
  <div id="biRows"></div>
  <div class="acts" style="justify-content:space-between"><button type="button" id="biMore">줄 5개 더</button><button type="button" id="biClear">비우기</button></div>
  <div id="biSum" class="sub"></div>
@@ -734,7 +748,7 @@ html :is(#cs,#cm,#cp,#ch,#cv,#cc,#set,#us,#bk,#tsDlg)[open] .row>label:not(.tpa)
  </details>
  <details class="hpD"><summary>이럴 땐</summary>
  <p><b>새로고침</b>해도 보던 화면이 그대로 열려요. 휴대폰 <b>뒤로</b>는 한 단계 앞 화면으로 가요.</p>
- <p><b>PC</b>에서는 메뉴가 왼쪽에 늘 보여요. <b>위탁 정산</b>을 누르면 아래로 세부 메뉴가 펼쳐져요. PC에는 닫기 버튼이 없어요. 왼쪽 메뉴로 옮겨 가면 돼요.</p>
+ <p><b>PC</b>에서는 메뉴가 왼쪽에 늘 보여요. <b>위탁 정산</b>을 누르면 아래로 세부 메뉴가 펼쳐져요. PC에는 닫기 버튼이 없어요. 왼쪽 메뉴로 옮겨 가면 돼요. PC 입고 화면은 자세히를 누르지 않아도 거래처·최소 재고·단위·보관 위치·메모 칸이 한 줄에 다 보여요.</p>
  <p><b>예전 화면이 보이면</b> 최근 앱 목록에서 앱을 밀어서 닫고 다시 열어 주세요.</p>
  </details>
 </div>
@@ -750,6 +764,6 @@ html :is(#cs,#cm,#cp,#ch,#cv,#cc,#set,#us,#bk,#tsDlg)[open] .row>label:not(.tpa)
 <div id="undoBar" class="undoBar" hidden role="status"><span id="undoMsg"></span><button type="button" id="undoGo">되돌리기</button></div>
 <div id="prt"></div>
 
-<script src="app.js?v=150"></script>
+<script src="app.js?v=151"></script>
 </body>
 </html>
