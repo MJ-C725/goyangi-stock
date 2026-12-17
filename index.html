@@ -359,6 +359,9 @@ dialog.page[open],dialog.pcPg[open]{position:fixed!important;inset:0 0 0 240px!i
 :is(dialog.page,dialog.pcPg)[open] .acts,.csBot{display:flex!important;flex-wrap:wrap;justify-content:flex-start!important;gap:8px!important}
 :is(dialog.page,dialog.pcPg)[open] .acts button:is([id$=Close],.pgBack2,.bkClose)[type]{display:none!important}
 :is(dialog.page,dialog.pcPg)[open] :is(.row,.csVf,label>input,label>select){max-width:720px}
+html :is(#cs,#cm,#cp,#ch,#cv,#cc,#set,#us,#bk,#tsDlg)[open] .row{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:10px 20px!important;align-items:center;max-width:none}
+html :is(#cs,#cm,#cp,#ch,#cv,#cc,#set,#us,#bk,#tsDlg)[open] .row>label:not(.tpa){display:flex!important;align-items:center;gap:8px;font-size:14px;width:auto!important;margin:0!important}
+html :is(#cs,#cm,#cp,#ch,#cv,#cc,#set,#us,#bk,#tsDlg)[open] .row>label:not(.tpa)>:is(input,select){width:auto!important;min-width:170px;max-width:260px;min-height:36px!important;height:36px;padding:4px 10px!important;margin:0!important;font-size:14px!important}
 #bi .biActs{display:flex!important;flex-wrap:wrap;gap:8px!important;justify-content:flex-start}
 #bi .biActs button{width:auto!important;flex:none!important;grid-column:auto!important;min-height:36px!important;height:auto!important;padding:8px 18px!important;font-size:14px!important;border-radius:8px!important;display:inline-flex!important;align-items:center;gap:6px}
 #bi .biActs button small{display:none!important}
@@ -747,6 +750,6 @@ dialog.page[open],dialog.pcPg[open]{position:fixed!important;inset:0 0 0 240px!i
 <div id="undoBar" class="undoBar" hidden role="status"><span id="undoMsg"></span><button type="button" id="undoGo">되돌리기</button></div>
 <div id="prt"></div>
 
-<script src="app.js?v=149"></script>
+<script src="app.js?v=150"></script>
 </body>
 </html>
