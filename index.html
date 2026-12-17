@@ -287,7 +287,7 @@ dialog.page h2{margin-top:6px}
 .bpS{display:flex;align-items:center;gap:4px}.bpS .bpQ{width:3.6em}.bpM{min-height:36px!important;width:36px;padding:0!important;font-size:18px!important;font-weight:700;border-radius:10px}
 .hpD{border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:0 14px;background:#fff}.hpD>summary{list-style:none;cursor:pointer;font-size:17px;font-weight:800;color:#6B4528;padding:14px 0;display:flex;justify-content:space-between;align-items:center}.hpD>summary::-webkit-details-marker{display:none}.hpD>summary::after{content:"펴기 ▾";font-size:13px;font-weight:400;color:var(--mut)}.hpD[open]>summary::after{content:"접기 ▴"}.hpD[open]{padding-bottom:12px}.hpD h3:first-of-type{margin-top:4px}
 .ccMh{grid-template-columns:minmax(0,1fr) auto auto auto!important;align-items:baseline}.ccMh .ccNm{grid-column:auto;min-width:0}.ccMh .ccNm b{font-size:15px}.ccMh .ccNm small{margin:0;white-space:nowrap}
-.hg button{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"i s" "b b";align-items:center;column-gap:10px;min-height:0}.hg button i{grid-area:i}.hg button small{grid-area:s;justify-self:start}.hg button b{grid-area:b}
+.hg button{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"i b" "i s";align-items:center;column-gap:9px;row-gap:2px;min-height:0;padding:12px}.hg button i{grid-area:i;align-self:center;font-size:22px}.hg button b{grid-area:b;margin-top:0;align-self:end;white-space:nowrap}.hg button small{grid-area:s;justify-self:start;align-self:start;word-break:keep-all}
 </style>
 </head>
 <body>
@@ -533,6 +533,6 @@ dialog.page h2{margin-top:6px}
 <div id="toast" role="status"></div>
 <div id="prt"></div>
 
-<script src="app.js?v=100"></script>
+<script src="app.js?v=101"></script>
 </body>
 </html>
