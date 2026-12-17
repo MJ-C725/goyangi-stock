@@ -281,6 +281,7 @@ dialog.page h2{margin-top:6px}
 .biImp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;margin:4px 0}.biImp .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:#f6f1eb;font-weight:700;color:#2B211A;cursor:pointer;white-space:nowrap}.biImp .sub{font-size:12px}
 .fIn{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}.apF{display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:12px;border:1px solid transparent;background:#f6f1eb;color:#2B211A;cursor:pointer;font-size:14px}
 .ordInfo{background:#fff4e0;border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 8px;color:#2B211A}.ordC{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px;border:1px solid var(--line);border-radius:14px;margin:8px 0;background:#fff}.ordB{display:flex;gap:6px;flex:none}
+.hp .hpG{font-size:17px;margin:26px 0 4px;padding-top:12px;border-top:2px solid var(--line);color:#6B4528}.hp ul{padding-left:20px;margin:4px 0}.bkB{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:6px 0 14px;font-size:15px;border-radius:12px}label.bkB{background:#f6f1eb;color:#2B211A;cursor:pointer;font-weight:700}
 </style>
 </head>
 <body>
@@ -322,23 +323,28 @@ dialog.page h2{margin-top:6px}
   <div class="hg"><span class="hgL">재고</span>
    <button type="button" data-go="stock"><i>📦</i><b>서랍 재고</b><small>전체 · 매입 · 위탁</small></button>
    <button type="button" data-go="cafe"><i>☕</i><b>카페 재고</b><small>재료 재고</small></button>
+   <button type="button" data-go="add"><i>➕</i><b>입고</b><small>새 품목 · 파일 · 주문</small></button>
    <button type="button" data-go="log"><i>🗒️</i><b>입출고 기록</b><small>날짜별 기록</small></button>
-   <button type="button" data-go="add"><i>➕</i><b>입고</b><small>새 품목 · 여러 개 입고</small></button>
   </div>
-  <div class="hg"><span class="hgL">출력 · 정산</span>
+  <div class="hg"><span class="hgL">상품 출력</span>
    <button type="button" data-go="barcode"><i>🏷️</i><b>바코드 출력</b><small>골라서 엑셀로</small></button>
-   <button type="button" data-go="cs"><i>🧾</i><b>위탁 정산</b><small>정산서 · 이메일</small></button>
    <button type="button" data-go="toss"><i>⬆️</i><b>토스 포스 업로드</b><small>새 상품 엑셀</small></button>
+  </div>
+  <div class="hg"><span class="hgL">정산 · 원가</span>
+   <button type="button" data-go="cs"><i>🧾</i><b>위탁 정산</b><small>정산서 · 거래처 · 이메일</small></button>
    <button type="button" data-go="cost"><i>🧮</i><b>카페 원가</b><small>재료 단가 · 원가율</small></button>
   </div>
-  <div class="hg"><button type="button" data-go="help" class="hgW"><i>📖</i><b>사용법</b><small>자주 하는 일 정리</small></button></div>
+  <div class="hg"><span class="hgL">도움 · 백업</span>
+   <button type="button" data-go="help"><i>📖</i><b>사용법</b><small>자주 하는 일 정리</small></button>
+   <button type="button" data-go="bk"><i>💾</i><b>백업</b><small>내려받기 · 불러오기</small></button>
+  </div>
  </div>
  <p class="note" id="note"></p>
  <div class="grid" id="list"></div>
  <button class="more" id="more" hidden>더 보기</button>
  <div id="selBar" class="selbar" hidden><span id="selN"></span><span class="selhint">상품을 꾹 누른 채 위아래로 끌면 여러 개가 한 번에 골라져요.</span><button type="button" id="selAll">보이는 것 모두</button><button type="button" id="selCancel">취소</button><button type="button" id="selGo" class="pri">바코드 엑셀 만들기</button></div>
  <div class="log" id="log" hidden></div>
- <div class="foot"><span id="who"></span><button id="bkOut">백업 내려받기</button><label class="btn">백업 불러오기<input id="bkIn" type="file" hidden></label><button id="logoutBtn">로그아웃</button></div>
+ <div class="foot"><span id="who"></span><button id="logoutBtn">로그아웃</button></div>
 </div></main>
 </div>
 
@@ -451,47 +457,63 @@ dialog.page h2{margin-top:6px}
  <div id="ccInfo" class="sub"></div><div id="ccOut"></div><datalist id="ccIngL"></datalist><datalist id="ccSubL"></datalist>
  <div class="acts"><button type="button" id="ccClose">닫기</button></div>
 </form></dialog>
+<dialog id="bk" class="page"><form class="dlg" method="dialog"><div class="pgBar"><button type="button" class="pgBack" autofocus>‹ 메뉴</button></div>
+ <h2>백업</h2>
+ <div class="hp">
+ <p><b>백업 내려받기</b>: 지금 상품과 재고 전체를 파일 하나로 받아요. 가끔 받아 두면 안심이에요.</p>
+ <button type="button" id="bkOut" class="pri bkB">💾 백업 내려받기</button>
+ <p><b>백업 불러오기</b>: 받아 둔 백업 파일이나 앱용 파일(위탁 수수료·가격 파일, 입고 파일)을 넣는 곳이에요. 백업 파일을 넣으면 같은 상품은 파일 내용으로 바뀌니 조심해 주세요.</p>
+ <label class="btn bkB" for="bkIn">📂 백업 불러오기</label><input id="bkIn" class="fIn" type="file">
+ </div>
+ <div class="acts"><button type="button" class="bkClose">닫기</button></div>
+</form></dialog>
 <dialog id="help" class="page"><form class="dlg" method="dialog"><div class="pgBar"><button type="button" class="pgBack" autofocus>‹ 메뉴</button></div>
  <h2>사용법</h2>
  <div class="hp">
- <h3>실제 재고와 숫자가 다를 때</h3>
+ <p class="sub">메뉴 화면 순서대로 정리했어요.</p>
+ <h3 class="hpG">재고</h3>
+<h3>서랍 재고와 카페 재고</h3>
+ <p><b>서랍 재고</b>에는 매입·위탁 상품만, <b>카페 재고</b>에는 우유, 시럽, 컵 같은 카페 재료만 나와요.</p>
+<h3>실제 재고와 숫자가 다를 때</h3>
  <ol><li>서랍 재고에서 상품 줄을 눌러요.</li><li>종류에서 <b>수량 맞추기</b>를 골라요.</li><li>실제로 센 개수를 넣고, 메모에 '실사' 같은 이유를 적고 저장해요.</li></ol>
  <p>기록에 얼마나 달랐는지 남고, 판매로 잡히지 않아 위탁 정산에도 들어가지 않아요.</p>
  <p class="warn">− / + 버튼은 판매·입고로 기록돼요. 실제 재고를 맞출 때는 쓰지 마세요.</p>
- <h3>판매가 바꾸기</h3>
+<h3>판매가 바꾸기</h3>
  <p>판매가는 <b>상품 정보 수정</b>에서만 바꿀 수 있어요. 바꾼 날짜를 기억해서, 그 전에 팔린 건 예전 가격으로 정산돼요.</p>
- <h3>서랍 재고와 카페 재고</h3>
- <p><b>서랍 재고</b>에는 매입·위탁 상품만, <b>카페 재고</b>에는 우유, 시럽, 컵 같은 카페 재료만 나와요.</p>
- <h3>부족 기준(최소 재고) 정하기</h3>
- <p>재고 목록에서 상품 줄(− + 버튼 왼쪽 아무 곳)을 누르고 <b>정보 수정</b>을 누르면 <b>최소 재고</b> 칸이 있어요. 숫자를 넣고 저장하면, 수량이 그 숫자 이하가 되면 '부족'으로 표시돼요. 비우면 부족 표시를 하지 않아요.</p>
- <h3>목록 순서</h3>
+<h3>부족 기준(최소 재고) 정하기</h3>
+ <p>재고 목록에서 상품 줄(− + 버튼 왼쪽 아무 곳)을 누르고 <b>정보 수정</b>을 누르면 <b>최소 재고</b> 칸이 있어요. 숫자를 넣고 저장하면, 수량이 그 숫자 이하가 되면 '부족'으로 표시돼요. 비우면 부족 표시를 하지 않아요. 위쪽 <b>발주 목록 복사</b>를 누르면 부족한 상품 목록이 복사돼요.</p>
+<h3>목록 순서</h3>
  <p>서랍 재고, 카페 재고, 바코드 출력 목록은 처음에 <b>최근 바뀐순</b>으로 나와요. 위 정렬 칸에서 부족 먼저, 이름순, 수량 적은순으로 바꿀 수 있어요.</p>
+<h3>안 쓰는 상품 숨기기</h3>
+ <p><b>상품</b>: 서랍 재고에서 상품 줄을 눌러 <b>비활성화</b>. 다시 쓰려면 <b>다시 활성화</b>.</p>
  <h3>입고</h3>
- <p><b>주문 먼저, 입고는 나중에</b>: 입고 › 여러 개 한 번에(또는 파일로 입고)에서 품목과 주문 수량을 넣고 <b>주문만 등록</b>을 누르면 재고는 그대로이고 주문 목록에만 들어가요. 물건이 오면 입고 › <b>📦 주문한 것 입고하기</b> › 해당 주문의 <b>입고하기</b>를 눌러, 실제 도착한 수량으로 고친 뒤 <b>입고 저장</b>. 덜 온 수량은 주문 목록에 남아서 다음에 이어서 입고할 수 있어요. 한 번에 하려면 예전처럼 바로 <b>입고 저장</b>을 누르면 돼요.</p>
- <p><b>거래처 입고 리스트</b>: 메뉴 › 입고 › <b>📄 입고 리스트 파일로 입고</b>(또는 여러 개 입고 화면의 <b>📄 입고 리스트 불러오기</b>)에서 거래처가 보낸 엑셀이나 워드 파일을 고르면, 상품명·수량·판매가·바코드를 읽어 칸을 채워요. 새 품목 구분(위탁/매입)과 거래처를 고르고, 내용을 확인한 뒤 저장해요. 사진과 PDF는 아직 읽지 못해요.</p>
- <p>메뉴 › 입고 › 새 품목 하나 추가, 여러 개 한 번에 추가·입고, 또는 입고 리스트 파일로 입고. 여러 개 입고 화면에서 바코드 엑셀도 같이 받을 수 있어요.</p>
+ <p>메뉴 › <b>입고</b>를 누르면 네 가지가 있어요.</p>
+ <ul><li><b>새 품목 하나 추가</b>: 상품 하나를 등록해요.</li><li><b>여러 개 한 번에 추가·입고</b>: 새 품목과 이미 있는 품목을 한 화면에서 입고해요. 바코드 엑셀도 여기서 받을 수 있어요.</li><li><b>📄 입고 리스트 파일로 입고</b>: 거래처가 보낸 엑셀이나 워드 파일을 고르면 상품명·수량·판매가·바코드를 읽어 칸을 채워요. 새 품목 구분(위탁/매입)과 거래처를 확인하고 저장해요. 사진과 PDF는 아직 읽지 못해요.</li><li><b>📦 주문한 것 입고하기</b>: 미리 주문만 등록해 둔 것을 입고해요(아래 참고).</li></ul>
+ <p><b>주문 먼저, 입고는 나중에</b>: 여러 개 입고 화면(파일로 채운 것도 돼요)에서 품목과 주문 수량을 넣고 <b>주문만 등록</b>을 누르면, 재고는 그대로이고 주문 목록에만 들어가요. 물건이 오면 입고 › <b>📦 주문한 것 입고하기</b> › 그 주문의 <b>입고하기</b>를 눌러, 실제 도착한 수량으로 고친 뒤 <b>입고 저장</b>. 덜 온 수량은 주문 목록에 남아서 다음에 이어서 입고할 수 있어요. 한 번에 하려면 바로 <b>입고 저장</b>을 누르면 돼요.</p>
  <p>새 매입 상품은 분류를 고르지 않아요. 모두 [소품]으로 들어가고, 코드는 <b>CAT-000-001</b>부터 차례로 겹치지 않게 붙어요. 예전에 붙은 코드는 바뀌지 않아요. 카페 재료와 위탁 상품은 제품에 붙어 있는 바코드를 그대로 넣어요(자동 번호를 붙이지 않아요).</p>
- <h3>바코드 출력</h3>
+<h3>토스 판매</h3>
+ <p>토스에서 팔린 건 30분마다 자동으로 빠져요. 앱 상품과 이름이 안 맞는 판매는 오른쪽 위 <b>미분류 판매</b>에 모여요. 눌러서 어느 상품인지 골라 주세요. 판매 날짜, 시간, 가격이 같이 나와서 토스 영수증과 맞춰 보기 쉬워요.</p>
+ <h3 class="hpG">상품 출력</h3>
+<h3>바코드 출력</h3>
  <p>메뉴 › 바코드 출력에서 상품을 눌러 골라요. 꾹 누른 채 위아래로 끌면 여러 개가 한 번에 골라져요. 다 고르면 '바코드 엑셀 만들기'.</p>
  <p>바코드 엑셀은 한 줄에 2장씩(바코드 · 상품명 · 가격 × 2) 나와요. 수량만큼 이어서 채워지니 그대로 출력하면 돼요.</p>
- <h3>위탁 정산</h3>
+<h3>토스 포스 업로드</h3>
+ <p>날짜를 고르면 그 뒤에 새로 추가한 매입 상품을 <b>토스플레이스 상품 등록 양식</b> 그대로 엑셀로 받아요. 상품이름, 상품코드, 카테고리(소품), 고정 가격, 기본가격, 과세, 바코드, 제조사(거래처), 재고가 채워져요. 가격이 없는 상품은 빠지니 먼저 가격을 넣어 주세요. 토스 포스 › 상품 한 번에 등록에 올려요.</p>
+ <h3 class="hpG">정산 · 원가</h3>
+<h3>위탁 정산</h3>
  <p>정산월과 거래처를 고르면 정산서가 나와요. 가격 칸이 보이면 앱에 가격이 없는 예전 상품이라, 한 번 넣으면 기억해요. 수수료율과 부가세 받기는 <b>거래처 관리</b>에 저장된 값으로 정산돼요. 부가세 받기에 체크된 거래처는 수수료의 10%를 더 빼고 정산해요. <b>바로 보내기</b>를 누르면 정산서(PDF 첨부)가 거래처 이메일로 바로 가요. 답장은 우리 가게 이메일로 오고, 참조로 한 부 더 받아요. PC, 어느 휴대폰에서든 돼요. '메일 앱으로 보내기'는 휴대폰 메일 앱을 열어 내용을 채워 줘요. PC나 메일 앱이 없는 휴대폰에서는 '웹메일로 보내기'를 눌러요. 내용을 복사하고 네이버 메일을 열어 주니, 새 메일에 붙여 넣으면 돼요. 거래처 관리의 <b>우리 가게 이메일</b>이 참조(CC)와 서명에 들어가요. 실제로 보내는 계정은 메일 앱에서 고르니, 그 주소로 로그인된 메일 앱(예: 네이버 메일)에서 보내 주세요. 보내기는 직접 눌러 주세요.</p>
- <h3>정산서 바로 보내기 준비 (처음 한 번, PC에서)</h3>
+<h3>위탁 거래처(작가) 추가 · 비활성화</h3>
+ <p>메뉴 › 위탁 정산 › <b>거래처 관리</b>를 펼쳐요. 아래 칸에 이름, 수수료율, 부가세 받기, 이메일을 넣고 <b>추가</b>. 이미 있는 거래처의 수수료율, 부가세, 이메일도 여기서 바꾸면 바로 저장돼요. 정산 화면에서는 보기만 하고 바꿀 수 없어요. 더 이상 거래하지 않는 곳은 <b>비활성화</b>를 누르면 거래처 목록에서 빠져요. 기록과 상품은 그대로고, <b>다시 활성화</b>로 되돌릴 수 있어요.</p>
+<h3>정산서 바로 보내기 준비 (처음 한 번, PC에서)</h3>
  <ol><li>가게 구글 계정으로 로그인한 PC에서 mj-c725.github.io/goyangi-stock/mail.html 을 열어요.</li><li>앱에 로그인하는 구글 계정을 넣고 <b>코드 복사하기</b>.</li><li>script.google.com › 새 프로젝트에 붙여 넣고 저장해요.</li><li>함수 목록에서 <b>mailSetup</b>을 실행하고 권한을 허용해요.</li><li><b>배포 › 새 배포 › 웹 앱</b> (실행: 나, 액세스: 모든 사용자)으로 배포해요.</li><li>나온 …/exec 주소를 위탁 정산 › 거래처 관리 › <b>메일 보내기 주소</b>에 붙여 넣어요.</li></ol>
  <p>메일은 가게 구글 계정에서 '고양이서랍' 이름으로 나가요. 답장과 참조는 <b>우리 가게 이메일</b>로 가요.</p>
- <h3>위탁 거래처(작가) 추가 · 비활성화</h3>
- <p>메뉴 › 위탁 정산 › <b>거래처 관리</b>를 펼쳐요. 아래 칸에 이름, 수수료율, 부가세 받기, 이메일을 넣고 <b>추가</b>. 이미 있는 거래처의 수수료율, 부가세, 이메일도 여기서 바꾸면 바로 저장돼요. 정산 화면에서는 보기만 하고 바꿀 수 없어요. 더 이상 거래하지 않는 곳은 <b>비활성화</b>를 누르면 거래처 목록에서 빠져요. 기록과 상품은 그대로고, <b>다시 활성화</b>로 되돌릴 수 있어요.</p>
- <h3>토스 판매</h3>
- <p>토스에서 팔린 건 30분마다 자동으로 빠져요. 앱 상품과 이름이 안 맞는 판매는 오른쪽 위 <b>미분류 판매</b>에 모여요. 눌러서 어느 상품인지 골라 주세요. 판매 날짜, 시간, 가격이 같이 나와서 토스 영수증과 맞춰 보기 쉬워요.</p>
- <h3>토스 포스 업로드</h3>
- <p>날짜를 고르면 그 뒤에 새로 추가한 매입 상품을 <b>토스플레이스 상품 등록 양식</b> 그대로 엑셀로 받아요. 상품이름, 상품코드, 카테고리(소품), 고정 가격, 기본가격, 과세, 바코드, 제조사(거래처), 재고가 채워져요. 가격이 없는 상품은 빠지니 먼저 가격을 넣어 주세요. 토스 포스 › 상품 한 번에 등록에 올려요.</p>
- <h3>안 쓰는 상품 숨기기</h3>
- <p><b>상품</b>: 서랍 재고에서 상품 줄을 눌러 <b>비활성화</b>. 다시 쓰려면 <b>다시 활성화</b>.</p>
- 
- <h3>카페 원가</h3>
+<h3>카페 원가</h3>
  <p>메뉴 › <b>카페 원가</b>. <b>재료 단가</b>·<b>부자재 단가</b> 탭에서 이름, 용량(수량), 금액을 넣으면 g당(개당) 원가가 나와요. <b>메뉴 원가</b> 탭에서 메뉴를 누르면 판매가, 재료와 g, 부자재와 개수를 고칠 수 있고 원가율이 바로 바뀌어요. 원가율 35%가 넘으면 빨갛게 보여요. 고치면 저절로 저장돼요.</p>
  <p>처음 한 번은 '엑셀로 넣기'로 식자재 원가율 엑셀을 넣으면 전부 채워져요. 그 뒤로는 앱에서만 고치면 돼요.</p>
- <h3>앱이 예전 화면으로 보일 때</h3>
+ <h3 class="hpG">도움 · 백업</h3>
+ <h3>백업</h3>
+ <p>메뉴 › <b>백업</b>에서 상품과 재고 전체를 파일로 받거나(백업 내려받기), 받아 둔 파일을 다시 넣어요(백업 불러오기). 위탁 수수료·가격 파일 같은 앱용 파일도 백업 불러오기로 넣어요. 입고 파일(.json)은 입고 › 파일로 입고에서도 넣을 수 있어요.</p>
+<h3>앱이 예전 화면으로 보일 때</h3>
  <p>최근 앱 목록에서 밀어서 완전히 닫았다가 다시 열어 주세요.</p>
  </div>
  <div class="acts"><button type="button" class="pgBack2">닫기</button></div>
