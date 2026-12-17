@@ -262,6 +262,12 @@ dialog.page h2{margin-top:6px}
 .ccbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.ccbar .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--soft,#f6f1eb);font-weight:700;color:#2B211A;cursor:pointer}
 .cct{width:100%;border-collapse:collapse;font-size:14px;color:#2B211A}.cct th{text-align:left;font-size:12px;color:#5a4638;border-bottom:1px solid #eadfd3;padding:6px 4px}.cct td{padding:8px 4px;border-bottom:1px solid #f1e8de;vertical-align:top}.cct .r,.cct th:not(:first-child){text-align:right;white-space:nowrap}
 .ccr{cursor:pointer}.ccr.op td{background:#faf6f1}.ccd td{background:#faf6f1;font-size:13px}.ccl{display:flex;justify-content:space-between;gap:8px;padding:2px 0 2px 10px}.ccw{color:#c0392b;font-weight:700}.cch{color:#c0392b;font-weight:700}.cch3{margin:18px 0 4px;font-size:16px}
+#ccTabs{margin:4px 0}.ccM{border:1px solid #eadfd3;border-radius:12px;margin:8px 0;background:#fff}.ccM.op{border-color:#8B5E3C}
+.ccMh{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 10px;align-items:baseline;padding:10px 12px;cursor:pointer;color:#2B211A}.ccMh b{font-size:15px;grid-column:1/-1}.ccMh small{grid-column:1/-1;margin-top:-2px}.ccMh .r{font-size:13px;white-space:nowrap}.ccRt{font-weight:800;font-size:15px!important}.ccRt.hi{color:#c0392b}
+.ccMe{padding:0 12px 12px;border-top:1px solid #f1e8de}.ccMf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.ccMf label{font-size:12px;color:#5a4638;display:grid;gap:3px}.ccMf label:first-child{grid-column:1/-1}
+.ccSec{margin:12px 0 4px;font-size:13px;font-weight:700;color:#3b2a20}.ccR,.ccRow{display:grid;grid-template-columns:minmax(0,1fr) 5em 5.5em 2.4em;gap:6px;align-items:center;margin:4px 0}.ccRow{grid-template-columns:minmax(0,1fr) 4.6em 5.4em 3.6em 2.4em}
+.ccR input,.ccRow input{min-height:38px!important;padding:6px 8px!important;font-size:14px!important}.ccR .r,.ccRow .r{text-align:right;font-size:13px;white-space:nowrap}.ccR button,.ccRow button{min-height:36px;padding:0;font-size:14px}
+.cch{display:grid;grid-template-columns:minmax(0,1fr) 4.6em 5.4em 3.6em 2.4em;gap:6px;font-size:11px;color:#5a4638;margin-top:8px}.ccAdd,.rAdd,.uAdd,.mAdd{margin-top:6px;min-height:38px;font-size:13px}.ccMa{display:flex;justify-content:space-between;margin-top:12px}.ccw{color:#c0392b;font-weight:700;font-size:12px}
 </style>
 </head>
 <body>
@@ -416,9 +422,10 @@ dialog.page h2{margin-top:6px}
 </form></dialog>
 <dialog id="cc" class="page"><form class="dlg" method="dialog"><div class="pgBar"><button type="button" class="pgBack" autofocus>‹ 메뉴</button></div>
  <h2>카페 원가</h2>
- <div class="sub">식자재 원가율 엑셀을 불러오면 메뉴별 재료비, 부자재비, 원가율을 계산해요. 단가가 바뀌면 엑셀을 고쳐서 다시 불러오면 돼요.</div>
- <div class="ccbar"><input id="ccQ" type="search" placeholder="메뉴나 재료 찾기" aria-label="찾기"><label class="btn" for="ccIn">엑셀 불러오기</label><input id="ccIn" type="file" hidden></div>
- <div id="ccInfo" class="sub"></div><div id="ccOut"></div>
+ <div class="sub">재료·부자재 단가와 메뉴 레시피를 넣으면 원가와 원가율이 바로 계산돼요. 고치면 저절로 저장돼요.</div>
+ <div class="seg" id="ccTabs"><button type="button" data-t="menu" class="on">메뉴 원가</button><button type="button" data-t="ing">재료 단가</button><button type="button" data-t="sub">부자재 단가</button></div>
+ <div class="ccbar"><input id="ccQ" type="search" placeholder="메뉴나 재료 찾기" aria-label="찾기"><label class="btn" for="ccIn">엑셀로 넣기</label><input id="ccIn" type="file" hidden></div>
+ <div id="ccInfo" class="sub"></div><div id="ccOut"></div><datalist id="ccIngL"></datalist><datalist id="ccSubL"></datalist>
  <div class="acts"><button type="button" id="ccClose">닫기</button></div>
 </form></dialog>
 <dialog id="help" class="page"><form class="dlg" method="dialog"><div class="pgBar"><button type="button" class="pgBack" autofocus>‹ 메뉴</button></div>
@@ -453,7 +460,8 @@ dialog.page h2{margin-top:6px}
  <p><b>상품</b>: 서랍 재고에서 이름을 눌러 <b>비활성화</b>. 다시 쓰려면 <b>다시 활성화</b>.</p>
  
  <h3>카페 원가</h3>
- <p>메뉴 › <b>카페 원가</b> › 엑셀 불러오기에서 '식자재 원가율' 엑셀을 골라요. 메뉴를 누르면 재료별 원가가 펼쳐져요. 원가율 35%가 넘으면 빨갛게 보여요. 단가가 바뀌면 엑셀을 고쳐 다시 불러오면 돼요.</p>
+ <p>메뉴 › <b>카페 원가</b>. <b>재료 단가</b>·<b>부자재 단가</b> 탭에서 이름, 용량(수량), 금액을 넣으면 g당(개당) 원가가 나와요. <b>메뉴 원가</b> 탭에서 메뉴를 누르면 판매가, 재료와 g, 부자재와 개수를 고칠 수 있고 원가율이 바로 바뀌어요. 원가율 35%가 넘으면 빨갛게 보여요. 고치면 저절로 저장돼요.</p>
+ <p>처음 한 번은 '엑셀로 넣기'로 식자재 원가율 엑셀을 넣으면 전부 채워져요. 그 뒤로는 앱에서만 고치면 돼요.</p>
  <h3>앱이 예전 화면으로 보일 때</h3>
  <p>최근 앱 목록에서 밀어서 완전히 닫았다가 다시 열어 주세요.</p>
  </div>
