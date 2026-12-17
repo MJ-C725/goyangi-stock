@@ -306,6 +306,7 @@ dialog.page h2{margin-top:6px}
 .cafeAdd{display:none}.vw-cafe .cafeAdd{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
 #ccTopAdd[hidden]{display:none}#ccTopAdd{min-height:44px;padding:0 14px;border-radius:12px;white-space:nowrap}
 .ccHint{margin:12px 4px;font-size:13px;color:#8B5E3C;text-align:center}
+.cafeGrp{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0 8px;font-size:13px}.cafeGrp[hidden]{display:none}.cafeGrp span{color:#5a4638;margin-right:2px}.cafeGrp button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #d9c7b4;background:#fff}.cafeGrp button.on{background:#8B5E3C;color:#fff;border-color:#8B5E3C}
 </style>
 </head>
 <body>
@@ -393,6 +394,7 @@ dialog.page h2{margin-top:6px}
  <h2 id="edTitle">품목 추가</h2>
  <div class="seg" id="edCat"><button type="button" data-c="소품">매입</button><button type="button" data-c="위탁">위탁</button><button type="button" data-c="카페">카페</button></div>
  <label>이름<input id="fName" required></label>
+ <div id="cafeGrp" class="cafeGrp" hidden><span>카페 분류</span><button type="button" data-g="재료">재료</button><button type="button" data-g="부자재">부자재</button><button type="button" data-g="소모품">소모품</button></div>
  <div class="row"><label id="lRule">분류<select id="fRule"></select></label><label id="lGroup">분류<input id="fGroup" list="grpList" placeholder="예: 유제품, 포장재"><datalist id="grpList"></datalist></label><label id="lVendor">거래처<input id="fVendor"></label></div>
  <div class="row"><label>현재 수량<input id="fQty" type="number" inputmode="decimal" step="any" value="0"></label><label>최소 재고 (이하면 부족 표시)<input id="fMin" type="number" inputmode="decimal" step="any" min="0"></label></div>
  <div class="row"><label>단위<input id="fUnit" placeholder="개, 팩, 봉, kg"></label><label>판매가 / 단가 (원)<input id="fPrice" type="number" inputmode="numeric" min="0"></label></div>
@@ -529,7 +531,7 @@ dialog.page h2{margin-top:6px}
  <h3>서랍 재고와 카페 재고</h3>
  <p><b>서랍 재고</b>에는 매입·위탁 상품만, <b>카페 재고</b>에는 우유, 시럽, 컵 같은 카페 재료만 나와요. 서랍 재고는 품절(0개) 상품을 기본으로 숨기고(위 <b>품절</b> 체크로 보기), 카페 재고는 0개인 재료도 항상 보여요.</p>
  <p>카페 재고의 재료는 카페 원가 단가표와 연결돼 있어요. 정보 수정에서 단가·1개 용량을 고치면 원가 계산에도 반영돼요.</p>
- <p>카페 재고 위쪽 비활성 오른쪽의 <b>+ 추가</b>로 새 재료나 부자재를 넣어요(분류에 '재료' 또는 '부자재', 단가와 1개 용량도 넣으면 원가 단가표에 같이 들어가요).</p>
+ <p>카페 재고 위쪽 비활성 오른쪽의 <b>+ 추가</b>로 새 재료나 부자재를 넣어요(분류 버튼에서 재료·부자재·소모품 중 골라요. 재료·부자재는 단가와 1개 용량도 넣으면 원가 단가표에 같이 들어가요).</p>
  <p><b>카페 재고</b>는 판매·입고·폐기 구분 없이 수량만 맞춰요. 목록의 − / + 로 하나씩 고치거나, 재료 줄을 눌러 지금 수량을 바로 써 넣고 저장하면 돼요(수량 맞추기로 기록).</p>
 <h3>실제 재고와 숫자가 다를 때</h3>
  <ol><li>서랍 재고에서 상품 줄을 눌러요.</li><li>종류에서 <b>수량 맞추기</b>를 골라요.</li><li>실제로 센 개수를 넣고, 메모에 '실사' 같은 이유를 적고 저장해요.</li></ol>
@@ -575,6 +577,7 @@ dialog.page h2{margin-top:6px}
  <p><b>카페 재고와 연결돼 있어요.</b> 단가표에서 재료·부자재를 추가하거나 금액·용량·이름을 고치면 카페 재고에도 바로 반영돼요(새 재료는 수량 0으로 들어가요). 반대로 카페 재고에서 재료를 추가하거나 <b>정보 수정</b>에서 단가·1개 용량·이름을 고치면 단가표에도 반영돼요. 카페 재고의 분류가 <b>부자재</b>(또는 포장)면 부자재 단가로, 그 밖에는 재료 단가로 들어가요. 단가표에서 줄을 지워도 카페 재고의 재료는 지워지지 않아요(필요하면 재고에서 비활성화나 삭제).</p>
  <p><b>새 메뉴 만들기</b>: 메뉴 원가 탭 위쪽 <b>+ 메뉴 추가</b>를 누르면 새 메뉴 카드가 열려요. 이름·가격을 쓰고 재료를 넣으면 저절로 저장돼요.</p>
  <p><b>새 재료·부자재</b>는 <b>카페 재고 → + 추가</b>에서 넣어요(단가·1개 용량까지 적으면 단가표에도 자동으로 들어가요). 단가표는 숫자를 고치는 곳이에요.</p>
+ <p><b>소모품</b>(락스, 세제, 행주처럼 음료에 안 들어가는 것)은 카페 재고 + 추가에서 분류를 <b>소모품</b>으로 골라요. 카페 재고에서 수량만 관리하고 단가표에는 안 들어가요.</p>
  <p>처음 한 번은 '엑셀로 넣기'로 식자재 원가율 엑셀을 넣으면 전부 채워져요. 그 뒤로는 앱에서만 고치면 돼요.</p>
  </details>
  <details class="hpD"><summary>도움 · 백업 · 계정</summary>
@@ -595,6 +598,6 @@ dialog.page h2{margin-top:6px}
 <div id="undoBar" class="undoBar" hidden role="status"><span id="undoMsg"></span><button type="button" id="undoGo">되돌리기</button></div>
 <div id="prt"></div>
 
-<script src="app.js?v=125"></script>
+<script src="app.js?v=126"></script>
 </body>
 </html>
