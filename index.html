@@ -492,7 +492,7 @@ dialog.page h2{margin-top:6px}
  <div class="acts"><button type="button" id="csClose">닫기</button><button type="button" class="pri" id="csSend" hidden>바로 보내기</button><button type="button" id="csMailGo" hidden>메일 앱으로 보내기</button><button type="button" id="csWeb" hidden>웹메일로 보내기 (PC)</button></div>
 </form></dialog>
 <dialog id="cm" class="page"><form class="dlg" method="dialog"><div class="pgBar"><button type="button" class="pgBack">‹ 위탁 정산</button></div>
- <h2>월별 정산</h2>
+ <h2>월별 정산 내역</h2>
  <div class="sub">달을 고르면 거래처별 <b>최종 정산금액</b>(수수료·부가세를 뺀 금액)이 나와요. 버튼을 누르면 거래처 / 금액, 계좌, 이메일이 한 번에 복사돼요.</div>
  <div class="row"><label>정산월<input id="cmMonth" type="month"></label></div>
  <div id="cmMo"></div>
@@ -501,7 +501,7 @@ dialog.page h2{margin-top:6px}
  <div class="acts"><button type="button" id="cmClose">닫기</button></div>
 </form></dialog>
 <dialog id="cp" class="page"><form class="dlg" method="dialog"><div class="pgBar"><button type="button" class="pgBack">‹ 위탁 정산</button></div>
- <h2>기간별 정산</h2>
+ <h2>기간별 정산 내역</h2>
  <div class="sub">기간을 고르면 거래처별로 달마다 최종 정산금액과 합계가 나와요.</div>
  <div class="cmQ" data-p="cm"><button type="button" data-n="3">3개월</button><button type="button" data-n="6">6개월</button><button type="button" data-n="12">1년</button></div>
  <div class="row"><label>부터<input id="cmFrom" type="month"></label><label>까지<input id="cmTo" type="month"></label></div>
@@ -513,14 +513,14 @@ dialog.page h2{margin-top:6px}
  <h2>위탁 정산</h2>
  <div class="hubL">
   <button type="button" data-cs="cs"><b>거래처별 정산</b><small>한 거래처의 한 달 정산서 · PDF · 메일</small></button>
-  <button type="button" data-cs="cm"><b>월별 정산</b><small>한 달 거래처별 금액 · 입금용 글 복사</small></button>
-  <button type="button" data-cs="cp"><b>기간별 정산</b><small>3개월 · 6개월 · 1년 표 · 엑셀</small></button>
-  <button type="button" data-cs="ch"><b>거래처별 정산 이력</b><small>한 거래처가 달마다 받은 금액</small></button>
+  <button type="button" data-cs="cm"><b>월별 정산 내역</b><small>한 달 거래처별 금액 · 입금용 글 복사</small></button>
+  <button type="button" data-cs="cp"><b>기간별 정산 내역</b><small>3개월 · 6개월 · 1년 표 · 엑셀</small></button>
+  <button type="button" data-cs="ch"><b>거래처별 정산 내역</b><small>한 거래처가 달마다 받은 금액</small></button>
   <button type="button" data-cs="cv"><b>거래처 관리</b><small>추가 · 수수료 · 이메일 · 계좌 · 메일 본문</small></button>
  </div>
 </form></dialog>
 <dialog id="ch" class="page"><form class="dlg" method="dialog"><div class="pgBar"><button type="button" class="pgBack">‹ 위탁 정산</button></div>
- <h2>거래처별 정산 이력</h2>
+ <h2>거래처별 정산 내역</h2>
  <div class="sub">거래처와 기간을 고르면 달마다 판매금액과 <b>최종 정산금액</b>, 합계가 나와요.</div>
  <div class="row"><label>거래처<select id="chV"></select></label></div>
  <div class="cmQ" data-p="ch"><button type="button" data-n="3">3개월</button><button type="button" data-n="6">6개월</button><button type="button" data-n="12">1년</button></div>
@@ -631,14 +631,14 @@ dialog.page h2{margin-top:6px}
  </details>
  <details class="hpD"><summary>정산 · 원가</summary>
  <h3>위탁 정산</h3>
-  <p>메뉴 › <b>위탁 정산</b>을 누르면 네 가지 중에 골라요: <b>거래처별 정산</b>(한 거래처 한 달 정산서) · <b>월별 정산</b>(한 달 전체 금액과 입금용 글 복사) · <b>기간별 정산</b>(여러 달 표 · 엑셀) · <b>거래처별 정산 이력</b>(한 거래처가 달마다 받은 금액) · <b>거래처 관리</b>.</p>
+  <p>메뉴 › <b>위탁 정산</b>을 누르면 네 가지 중에 골라요: <b>거래처별 정산</b>(한 거래처 한 달 정산서) · <b>월별 정산 내역</b>(한 달 전체 금액과 입금용 글 복사) · <b>기간별 정산 내역</b>(여러 달 표 · 엑셀) · <b>거래처별 정산 내역</b>(한 거래처가 달마다 받은 금액) · <b>거래처 관리</b>.</p>
  <p>정산월과 거래처를 고르면 정산서가 나와요. 가격 칸이 보이면 앱에 가격이 없는 예전 상품이라, 한 번 넣으면 기억해요. 수수료율과 부가세 받기는 <b>거래처 관리</b>에 저장된 값으로 정산돼요. 부가세 받기에 체크된 거래처는 수수료의 10%를 더 빼고 정산해요. <b>바로 보내기</b>를 누르면 정산서(PDF 첨부)가 거래처 이메일로 바로 가요. 답장은 우리 가게 이메일로 오고, 참조로 한 부 더 받아요. PC, 어느 휴대폰에서든 돼요. '메일 앱으로 보내기'는 휴대폰 메일 앱을 열어 내용을 채워 줘요. PC나 메일 앱이 없는 휴대폰에서는 '웹메일로 보내기'를 눌러요. 내용을 복사하고 네이버 메일을 열어 주니, 새 메일에 붙여 넣으면 돼요. 거래처 관리의 <b>우리 가게 이메일</b>이 참조(CC)와 서명에 들어가요. 실제로 보내는 계정은 메일 앱에서 고르니, 그 주소로 로그인된 메일 앱(예: 네이버 메일)에서 보내 주세요. 보내기는 직접 눌러 주세요.</p>
  <p>메일 보내기 버튼은 이메일 연결을 마칠 때까지 숨겨 뒀어요.</p>
   <p><b>거래처별 정산</b>은 한 거래처의 한 달 정산서를 보는 곳이에요. <b>PDF 저장 · 인쇄</b>는 정산서 바로 위 큰 버튼이에요. 누르면 인쇄 창이 뜨고, 프린터를 <b>PDF로 저장</b>으로 고르면 PDF 파일로 받아져요.</p>
- <p><b>정산 확정</b>: 달이 끝나고 정산이 맞으면 거래처별 정산에서 <b>정산 확정</b>을 눌러요. 그 정산서(금액·상품 줄)가 그대로 저장돼서, 나중에 기록을 고쳐도 바뀌지 않아요. 초록색 '확정됨' 표시가 나오고, 고쳐야 하면 <b>확정 취소</b>를 누르면 다시 기록대로 계산돼요. 월별·기간별 정산과 정산 이력에도 확정된 금액이 쓰이고 '확정'이 표시돼요.</p>
-  <p><b>월별 정산</b>: 달을 고르면 그 달 거래처별 최종 정산금액이 나와요. <b>이 달 전체 글로 복사</b>를 누르면 아래처럼 복사돼서 업무 글에 그대로 붙여 넣으면 돼요.<br>거래처 / 최종금액원<br>은행 계좌번호 예금주(상호)<br>이메일<br></p>
- <p><b>기간별 정산</b>: 위탁 정산 › 기간별 정산에서 <b>3개월 · 6개월 · 1년</b>을 누르거나 '부터 ~ 까지' 달을 고르면, 거래처별로 달마다 최종 정산금액과 합계가 표로 나와요(옆으로 밀어서 봐요). 거래처 이름을 누르면 그 거래처의 정산 이력으로 넘어가요. <b>거래처</b>에서 한 곳을 고르면(표의 거래처 이름을 눌러도 돼요) 그 거래처가 달마다 얼마를 정산받았는지 판매금액·정산금액과 합계로 보여 줘요. <b>엑셀 다운로드</b>로 파일을 받거나 <b>금액 복사</b>로 복사해서 엑셀·구글 시트에 붙여 넣을 수 있어요. 여기에는 계좌·이메일 없이 금액만 들어가요.</p>
- <p><b>거래처별 정산 이력</b>: 거래처를 고르고 <b>3개월 · 6개월 · 1년</b> 또는 '부터 ~ 까지'를 고르면, 달마다 판매금액과 최종 정산금액, 합계가 나와요. 여기도 <b>엑셀 다운로드</b>와 <b>금액 복사</b>가 있어요.</p>
+ <p><b>정산 확정</b>: 달이 끝나고 정산이 맞으면 거래처별 정산에서 <b>정산 확정</b>을 눌러요. 그 정산서(금액·상품 줄)가 그대로 저장돼서, 나중에 기록을 고쳐도 바뀌지 않아요. 초록색 '확정됨' 표시가 나오고, 고쳐야 하면 <b>확정 취소</b>를 누르면 다시 기록대로 계산돼요. 월별·기간별 정산 내역과 거래처별 정산 내역에도 확정된 금액이 쓰이고 '확정'이 표시돼요.</p>
+  <p><b>월별 정산 내역</b>: 달을 고르면 그 달 거래처별 최종 정산금액이 나와요. <b>이 달 전체 글로 복사</b>를 누르면 아래처럼 복사돼서 업무 글에 그대로 붙여 넣으면 돼요.<br>거래처 / 최종금액원<br>은행 계좌번호 예금주(상호)<br>이메일<br></p>
+ <p><b>기간별 정산 내역</b>: 위탁 정산 › 기간별 정산 내역에서 <b>3개월 · 6개월 · 1년</b>을 누르거나 '부터 ~ 까지' 달을 고르면, 거래처별로 달마다 최종 정산금액과 합계가 표로 나와요(옆으로 밀어서 봐요). 거래처 이름을 누르면 그 거래처의 거래처별 정산 내역으로 넘어가요. <b>거래처</b>에서 한 곳을 고르면(표의 거래처 이름을 눌러도 돼요) 그 거래처가 달마다 얼마를 정산받았는지 판매금액·정산금액과 합계로 보여 줘요. <b>엑셀 다운로드</b>로 파일을 받거나 <b>금액 복사</b>로 복사해서 엑셀·구글 시트에 붙여 넣을 수 있어요. 여기에는 계좌·이메일 없이 금액만 들어가요.</p>
+ <p><b>거래처별 정산 내역</b>: 거래처를 고르고 <b>3개월 · 6개월 · 1년</b> 또는 '부터 ~ 까지'를 고르면, 달마다 판매금액과 최종 정산금액, 합계가 나와요. 여기도 <b>엑셀 다운로드</b>와 <b>금액 복사</b>가 있어요.</p>
   <p><b>메일 본문</b>: 위탁 정산 › 거래처 관리 › 메일 설정의 <b>수정</b>을 누르면 메일 본문, 가게 이메일, 메일 보내기 주소를 고칠 수 있어요. 고친 뒤 <b>저장</b>을 눌러야 반영되고, <b>취소</b>하면 그대로예요. {월}, {거래처}, {금액} 은 저절로 그 달, 거래처 이름, 최종 정산금액으로 바뀌어요. 정산서 화면의 <b>메일 본문 복사</b>를 누르면 지금 거래처 기준으로 채워진 글이 복사되고, 메일로 보낼 때도 이 글이 들어가요. '기본 문구로'를 누르면 처음 문구로 돌아가요.</p>
  <p>입금 계좌는 <b>거래처 관리</b>에서 그 거래처의 <b>수정</b>을 눌러 '입금 계좌'에 한 번 적고 <b>확인</b>을 누르면 기억해요. 예: 국민 000000-00-000000 홍길동(상호)</p>
  <h3>위탁 거래처(작가) 추가 · 계좌 · 비활성화</h3>
@@ -677,6 +677,6 @@ dialog.page h2{margin-top:6px}
 <div id="undoBar" class="undoBar" hidden role="status"><span id="undoMsg"></span><button type="button" id="undoGo">되돌리기</button></div>
 <div id="prt"></div>
 
-<script src="app.js?v=139"></script>
+<script src="app.js?v=140"></script>
 </body>
 </html>
