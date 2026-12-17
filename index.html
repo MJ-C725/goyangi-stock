@@ -282,6 +282,7 @@ dialog.page h2{margin-top:6px}
 .fIn{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}.apF{display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:12px;border:1px solid transparent;background:#f6f1eb;color:#2B211A;cursor:pointer;font-size:14px}
 .ordInfo{background:#fff4e0;border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 8px;color:#2B211A}.ordC{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px;border:1px solid var(--line);border-radius:14px;margin:8px 0;background:#fff}.ordB{display:flex;gap:6px;flex:none}
 .hp .hpG{font-size:17px;margin:26px 0 4px;padding-top:12px;border-top:2px solid var(--line);color:#6B4528}.hp ul{padding-left:20px;margin:4px 0}.bkB{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:6px 0 14px;font-size:15px;border-radius:12px}label.bkB{background:#f6f1eb;color:#2B211A;cursor:pointer;font-weight:700}
+.apBig{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:64px!important;padding:10px 16px!important;font-size:16px!important;font-weight:800;text-align:start;margin:0 0 10px;border-radius:14px}.apBig small{font-size:12.5px;font-weight:400;opacity:.85}.apLink{background:none!important;border:0!important;text-decoration:underline;color:#6B4528;padding:0 4px!important}.biActs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.biActs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px!important;font-size:15px!important;font-weight:700;border-radius:12px}.biActs small{font-size:11.5px;font-weight:400;opacity:.8}.biWide{grid-column:1/3}
 </style>
 </head>
 <body>
@@ -323,7 +324,7 @@ dialog.page h2{margin-top:6px}
   <div class="hg"><span class="hgL">재고</span>
    <button type="button" data-go="stock"><i>📦</i><b>서랍 재고</b><small>전체 · 매입 · 위탁</small></button>
    <button type="button" data-go="cafe"><i>☕</i><b>카페 재고</b><small>재료 재고</small></button>
-   <button type="button" data-go="add"><i>➕</i><b>입고</b><small>새 품목 · 파일 · 주문</small></button>
+   <button type="button" data-go="add"><i>➕</i><b>입고</b><small>입고 · 주문 · 파일</small></button>
    <button type="button" data-go="log"><i>🗒️</i><b>입출고 기록</b><small>날짜별 기록</small></button>
   </div>
   <div class="hg"><span class="hgL">상품 출력</span>
@@ -369,7 +370,7 @@ dialog.page h2{margin-top:6px}
  <div class="row"><label>단위<input id="fUnit" placeholder="개, 팩, 봉, kg"></label><label>판매가 / 단가 (원)<input id="fPrice" type="number" inputmode="numeric" min="0"></label></div>
  <div class="row"><label>코드 / 바코드<span class="cw"><input id="fCode"><button type="button" id="fAuto">자동 생성</button></span></label><label>보관 위치<input id="fPlace"></label></div>
  <label>메모<input id="fMemo"></label>
- <div class="acts"><button type="button" class="danger" id="edDel" hidden>삭제</button><span style="flex:1"></span><button type="button" id="edCancel">취소</button><button class="pri" type="submit">저장</button></div>
+ <div class="acts"><button type="button" class="danger" id="edDel" hidden>삭제</button><span style="flex:1"></span><button type="button" id="edXls">바코드 출력</button><button type="button" id="edCancel">취소</button><button class="pri" type="submit">저장</button></div>
 </form></dialog>
 
 <dialog id="ts"><form class="dlg" id="tsForm" method="dialog">
@@ -398,12 +399,9 @@ dialog.page h2{margin-top:6px}
 </form></dialog>
 <dialog id="addPick"><form class="dlg" method="dialog">
  <h2>입고</h2>
- <button type="button" id="apOne">새 품목 하나 추가</button>
- <button type="button" id="apMany" class="pri">여러 개 한 번에 추가·입고</button>
- <label class="btn apF" for="apFileIn">📄 입고 리스트 파일로 입고</label><input id="apFileIn" class="fIn" type="file">
- <button type="button" id="apOrd">📦 주문한 것 입고하기</button>
- <div class="sub">여러 개 한 번에: 새 품목과 기존 품목 입고를 한 화면에서 하고, 바코드 엑셀도 같이 받아요.<br>파일로 입고: 거래처가 보낸 엑셀·워드 입고 리스트를 올리면 칸이 채워져요. 확인하고 저장하면 끝.<br>주문만 먼저 해 뒀다면: 여러 개 입고 화면에서 <b>주문만 등록</b> → 물건이 오면 <b>주문한 것 입고하기</b>.</div>
- <div class="acts"><button type="button" id="apClose">닫기</button></div>
+ <button type="button" id="apMany" class="pri apBig"><span>➕ 입고 · 주문 등록</span><small>새 상품도, 있는 상품도 한 화면에서 · 파일로 채우기</small></button>
+ <button type="button" id="apOrd" class="apBig"><span>📦 주문한 것 입고하기<span id="apOrdN"></span></span><small>주문해 둔 물건이 왔을 때</small></button>
+ <div class="acts" style="justify-content:space-between"><button type="button" id="apOne" class="apLink">상품 하나 자세히 등록</button><button type="button" id="apClose">닫기</button></div>
 </form></dialog>
 <dialog id="ord"><form class="dlg" method="dialog">
  <h2>주문한 것 입고하기</h2>
@@ -412,17 +410,18 @@ dialog.page h2{margin-top:6px}
  <div class="acts"><button type="button" id="ordClose">닫기</button></div>
 </form></dialog>
 <dialog id="bi"><form class="dlg" method="dialog">
- <h2>여러 개 한 번에 추가·입고</h2>
+ <h2>입고 · 주문 등록</h2>
  <div id="biOrdInfo" class="ordInfo" hidden></div>
- <div class="sub">상품명(또는 바코드)과 수량을 넣으세요. 목록에 없는 이름은 새 품목으로 추가되고 코드가 자동으로 붙어요. <b>입고 저장</b>은 재고를 바로 늘려요. <b>주문만 등록</b>은 재고는 그대로 두고 주문 목록에 넣어 둬요(물건이 오면 입고 › 주문한 것 입고하기). <b>바코드 출력</b>은 출력할 품목을 골라 엑셀(큐알·상품명·가격·수량)로 받고 재고는 그대로예요. 둘 다 필요하면 하나씩 누르세요.</div>
+ <div class="sub">상품명(또는 바코드)과 수량을 넣으세요. 없는 상품은 새로 등록되고 코드가 자동으로 붙어요.</div>
  <div class="row"><label>새 품목 구분<select id="biCat"><option value="소품">매입</option><option>위탁</option></select></label><label>거래처 (새 품목)<input id="biVendor"></label></div>
  <label>메모 (선택)<input id="biMemo" placeholder="예: 12/16 도매꾹 입고"></label>
- <div class="biImp"><label class="btn" for="biFile">📄 입고 리스트 불러오기</label><input id="biFile" class="fIn" type="file"><span class="sub">거래처가 보낸 엑셀·워드(.xlsx .xls .csv .docx)나 앱용 입고 파일(.json) 표를 읽어 아래 칸을 채워요. 확인 후 저장을 누르세요.</span></div>
+ <div class="biImp"><label class="btn" for="biFile">📄 입고 리스트 불러오기</label><input id="biFile" class="fIn" type="file"><span class="sub">거래처가 보낸 엑셀·워드 표로 아래 칸을 채워요.</span></div>
  <datalist id="biItems"></datalist>
  <div id="biRows"></div>
  <div class="acts" style="justify-content:space-between"><button type="button" id="biMore">줄 5개 더</button><button type="button" id="biClear">비우기</button></div>
  <div id="biSum" class="sub"></div>
- <div class="acts"><button type="button" id="biClose">닫기</button><button type="button" id="biXls">바코드 출력</button><button type="button" id="biOrd">주문만 등록</button><button type="button" id="biSave" class="pri">입고 저장</button></div>
+ <div class="biActs"><button type="button" id="biSave" class="pri biWide">입고 저장<small>재고가 바로 늘어요</small></button><button type="button" id="biOrd">주문만 등록<small>재고는 그대로</small></button><button type="button" id="biXls">바코드 출력<small>엑셀로 받기</small></button></div>
+ <div class="acts"><button type="button" id="biClose">닫기</button></div>
 </form></dialog>
 <dialog id="tp"><form class="dlg" method="dialog">
  <h2>미분류 판매</h2>
@@ -487,15 +486,17 @@ dialog.page h2{margin-top:6px}
 <h3>안 쓰는 상품 숨기기</h3>
  <p><b>상품</b>: 서랍 재고에서 상품 줄을 눌러 <b>비활성화</b>. 다시 쓰려면 <b>다시 활성화</b>.</p>
  <h3>입고</h3>
- <p>메뉴 › <b>입고</b>를 누르면 네 가지가 있어요.</p>
- <ul><li><b>새 품목 하나 추가</b>: 상품 하나를 등록해요.</li><li><b>여러 개 한 번에 추가·입고</b>: 새 품목과 이미 있는 품목을 한 화면에서 입고해요. 바코드 엑셀도 여기서 받을 수 있어요.</li><li><b>📄 입고 리스트 파일로 입고</b>: 거래처가 보낸 엑셀이나 워드 파일을 고르면 상품명·수량·판매가·바코드를 읽어 칸을 채워요. 새 품목 구분(위탁/매입)과 거래처를 확인하고 저장해요. 사진과 PDF는 아직 읽지 못해요.</li><li><b>📦 주문한 것 입고하기</b>: 미리 주문만 등록해 둔 것을 입고해요(아래 참고).</li></ul>
- <p><b>주문 먼저, 입고는 나중에</b>: 여러 개 입고 화면(파일로 채운 것도 돼요)에서 품목과 주문 수량을 넣고 <b>주문만 등록</b>을 누르면, 재고는 그대로이고 주문 목록에만 들어가요. 물건이 오면 입고 › <b>📦 주문한 것 입고하기</b> › 그 주문의 <b>입고하기</b>를 눌러, 실제 도착한 수량으로 고친 뒤 <b>입고 저장</b>. 덜 온 수량은 주문 목록에 남아서 다음에 이어서 입고할 수 있어요. 한 번에 하려면 바로 <b>입고 저장</b>을 누르면 돼요.</p>
+ <p>메뉴 › <b>입고</b>를 누르면 두 가지가 있어요.</p>
+ <ul><li><b>➕ 입고 · 주문 등록</b>: 상품명(또는 바코드)과 수량을 넣어요. 새 상품과 이미 있는 상품을 한 화면에서 같이 해요. 거래처가 보낸 엑셀·워드 표가 있으면 위쪽 <b>📄 입고 리스트 불러오기</b>로 칸을 채울 수 있어요(사진과 PDF는 아직 못 읽어요).<br>다 넣고 나서 아래 버튼을 골라요.<br>· <b>입고 저장</b>: 재고가 바로 늘어요.<br>· <b>주문만 등록</b>: 재고는 그대로, 주문 목록에만 들어가요.<br>· <b>바코드 출력</b>: 바코드 엑셀을 받아요(재고는 그대로).</li>
+ <li><b>📦 주문한 것 입고하기</b>: 주문만 등록해 둔 물건이 오면, 그 주문의 <b>입고하기</b>를 눌러 실제 도착한 수량으로 고치고 <b>입고 저장</b>. 덜 온 수량은 주문 목록에 남아서 다음에 이어서 입고할 수 있어요.</li></ul>
+ <p>보관 위치, 최소 재고 같은 정보까지 한 번에 넣고 싶으면 입고 창 아래 <b>상품 하나 자세히 등록</b>을 눌러요. 여기에도 <b>바코드 출력</b>이 있어요. 코드가 비어 있으면 새 코드를 만들어 넣어 주니, 출력한 뒤 <b>저장</b>도 꼭 눌러 주세요.</p>
  <p>새 매입 상품은 분류를 고르지 않아요. 모두 [소품]으로 들어가고, 코드는 <b>CAT-000-001</b>부터 차례로 겹치지 않게 붙어요. 예전에 붙은 코드는 바뀌지 않아요. 카페 재료와 위탁 상품은 제품에 붙어 있는 바코드를 그대로 넣어요(자동 번호를 붙이지 않아요).</p>
-<h3>토스 판매</h3>
+ <h3>토스 판매</h3>
  <p>토스에서 팔린 건 30분마다 자동으로 빠져요. 앱 상품과 이름이 안 맞는 판매는 오른쪽 위 <b>미분류 판매</b>에 모여요. 눌러서 어느 상품인지 골라 주세요. 판매 날짜, 시간, 가격이 같이 나와서 토스 영수증과 맞춰 보기 쉬워요.</p>
  <h3 class="hpG">상품 출력</h3>
 <h3>바코드 출력</h3>
  <p>메뉴 › 바코드 출력에서 상품을 눌러 골라요. 꾹 누른 채 위아래로 끌면 여러 개가 한 번에 골라져요. 다 고르면 '바코드 엑셀 만들기'.</p>
+ <p>입고 · 주문 등록 화면과 상품 하나 자세히 등록 화면에도 <b>바코드 출력</b> 버튼이 있어서, 넣은 상품을 바로 출력할 수 있어요.</p>
  <p>바코드 엑셀은 한 줄에 2장씩(바코드 · 상품명 · 가격 × 2) 나와요. 수량만큼 이어서 채워지니 그대로 출력하면 돼요.</p>
 <h3>토스 포스 업로드</h3>
  <p>날짜를 고르면 그 뒤에 새로 추가한 매입 상품을 <b>토스플레이스 상품 등록 양식</b> 그대로 엑셀로 받아요. 상품이름, 상품코드, 카테고리(소품), 고정 가격, 기본가격, 과세, 바코드, 제조사(거래처), 재고가 채워져요. 가격이 없는 상품은 빠지니 먼저 가격을 넣어 주세요. 토스 포스 › 상품 한 번에 등록에 올려요.</p>
@@ -512,7 +513,7 @@ dialog.page h2{margin-top:6px}
  <p>처음 한 번은 '엑셀로 넣기'로 식자재 원가율 엑셀을 넣으면 전부 채워져요. 그 뒤로는 앱에서만 고치면 돼요.</p>
  <h3 class="hpG">도움 · 백업</h3>
  <h3>백업</h3>
- <p>메뉴 › <b>백업</b>에서 상품과 재고 전체를 파일로 받거나(백업 내려받기), 받아 둔 파일을 다시 넣어요(백업 불러오기). 위탁 수수료·가격 파일 같은 앱용 파일도 백업 불러오기로 넣어요. 입고 파일(.json)은 입고 › 파일로 입고에서도 넣을 수 있어요.</p>
+ <p>메뉴 › <b>백업</b>에서 상품과 재고 전체를 파일로 받거나(백업 내려받기), 받아 둔 파일을 다시 넣어요(백업 불러오기). 위탁 수수료·가격 파일 같은 앱용 파일도 백업 불러오기로 넣어요. 입고 파일(.json)은 입고 › 입고 리스트 불러오기에서도 넣을 수 있어요.</p>
 <h3>앱이 예전 화면으로 보일 때</h3>
  <p>최근 앱 목록에서 밀어서 완전히 닫았다가 다시 열어 주세요.</p>
  </div>
@@ -522,6 +523,6 @@ dialog.page h2{margin-top:6px}
 <div id="toast" role="status"></div>
 <div id="prt"></div>
 
-<script src="app.js?v=6"></script>
+<script src="app.js?v=93"></script>
 </body>
 </html>
