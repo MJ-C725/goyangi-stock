@@ -121,7 +121,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 #tpList{max-height:60vh;overflow:auto}.tpr{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;display:grid;gap:8px}.tpr .acts{margin:0}.tpa{font-size:14px;display:flex;gap:6px;align-items:center}.tpa input{width:auto}
 .hist{font-size:13px;color:var(--mut);max-height:160px;overflow:auto;border-top:1px solid var(--line);padding-top:8px}
 .gate{min-height:100dvh;display:grid;place-items:center;background:var(--y);color:var(--yi);text-align:center;padding:24px}.gate h1{margin:12px 0 4px}.gate p{margin:0 0 20px}
-.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}.foot span{flex:1 1 100%}.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}.foot span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 32px);z-index:20}
 #toast.show{opacity:1}
 #status{font-size:13px}
@@ -533,6 +533,6 @@ dialog.page h2{margin-top:6px}
 <div id="toast" role="status"></div>
 <div id="prt"></div>
 
-<script src="app.js?v=101"></script>
+<script src="app.js?v=102"></script>
 </body>
 </html>
