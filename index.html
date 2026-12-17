@@ -323,6 +323,7 @@ dialog.page h2{margin-top:6px}
 .csSum{font-size:13px;color:#5a4638;margin:2px 0 10px;line-height:1.5}
 .csTplH{flex-direction:column;align-items:stretch!important}.csTplH small{display:block}.csTplH button{align-self:flex-end;flex:none;width:auto;padding:0 14px!important}
 .mlH{display:flex;align-items:center;justify-content:space-between;margin-top:18px}.mlH .cvH{margin:0}.mlH button{min-height:36px;padding:0 14px}#cvMail:not(.ed) textarea,#cvMail:not(.ed) input{background:#faf6f1!important;border-color:transparent!important;color:#3b2a20}.mlAc{display:flex;justify-content:flex-end;gap:8px;margin:8px 0}.mlAc button{min-height:42px;padding:0 18px}
+#logBar{flex-wrap:wrap!important}.lbCat{display:flex;gap:6px;width:100%;margin-bottom:8px}.lbCat button{flex:1;min-height:38px;border-radius:999px;border:1px solid #e6d9cb;background:#fff;font-size:14px}.lbCat button.on{background:#8B5E3C;color:#fff;border-color:#8B5E3C;font-weight:700}
 </style>
 </head>
 <body>
@@ -343,7 +344,7 @@ dialog.page h2{margin-top:6px}
  <div class="tabs" id="tabs">
   <button data-t="all" class="on">전체</button><button data-t="소품">매입</button><button data-t="위탁">위탁</button><button data-t="log">입출고 기록</button><button data-t="카페">카페</button>
  </div>
- <div class="logbar" id="logBar" hidden><button type="button" id="lbRecent" class="lbr">최근</button><select id="lbMonth" aria-label="월 선택"></select><span class="lbd"><input type="date" id="lbFrom" aria-label="시작 날짜">~<input type="date" id="lbTo" aria-label="끝 날짜"></span></div>
+ <div class="logbar" id="logBar" hidden><div id="lbCat" class="lbCat"><button type="button" data-c="">전체</button><button type="button" data-c="서랍">서랍</button><button type="button" data-c="카페">카페</button></div><button type="button" id="lbRecent" class="lbr">최근</button><select id="lbMonth" aria-label="월 선택"></select><span class="lbd"><input type="date" id="lbFrom" aria-label="시작 날짜">~<input type="date" id="lbTo" aria-label="끝 날짜"></span></div>
  <div class="bar" id="bar">
   <input id="q" type="search" placeholder="상품명, 분류, 거래처, 코드로 찾기" aria-label="검색">
   <select id="sort" aria-label="정렬"><option value="recent" selected>최근 바뀐순</option><option value="status">부족 먼저</option><option value="name">이름순</option><option value="qty">수량 적은순</option></select>
@@ -602,6 +603,7 @@ dialog.page h2{margin-top:6px}
  <ol><li>서랍 재고에서 상품 줄을 눌러요.</li><li>종류에서 <b>수량 맞추기</b>를 골라요.</li><li>실제로 센 개수를 넣고, 메모에 '실사' 같은 이유를 적고 저장해요.</li></ol>
  <p>기록에 얼마나 달랐는지 남고, 판매로 잡히지 않아 위탁 정산에도 들어가지 않아요.</p>
  <p>목록의 <b>− / +</b> 버튼도 <b>수량 맞추기</b>로 기록돼요(판매·입고로 잡히지 않아 위탁 정산에 들어가지 않아요). 한 개씩 고칠 때 편해요. 누르고 나면 아래에 <b>되돌리기</b>가 6초 동안 떠서, 잘못 눌렀으면 바로 되돌릴 수 있어요.</p>
+ <p><b>서랍 · 카페 나눠 보기</b>: 입출고 기록 위쪽 <b>전체 · 서랍 · 카페</b>를 누르면 서랍(매입·위탁) 기록과 카페 기록을 나눠서 봐요. 고른 것은 기억해서 다음에도 그대로예요. 월·날짜 고르기와 같이 쓸 수 있어요.</p>
  <p><b>기록 고치기</b>: 입출고 기록에서 줄을 누르면 구분(판매·입고·수량 맞추기 등)과 메모를 바꿀 수 있어요. 재고 수량은 그대로예요. 예전 − / + 로 판매·입고가 된 기록도 여기서 수량 맞추기로 바꾸면 돼요. 토스 자동 판매 기록은 정산이 꼬이지 않게 바꿀 수 없어요.</p>
  <p class="warn">실제로 팔았거나 들어온 건 상품 줄을 눌러 <b>판매</b>·<b>입고</b>로 저장해 주세요. (토스에서 팔린 건 자동으로 빠져요.)</p>
 <h3>판매가 바꾸기</h3>
@@ -677,6 +679,6 @@ dialog.page h2{margin-top:6px}
 <div id="undoBar" class="undoBar" hidden role="status"><span id="undoMsg"></span><button type="button" id="undoGo">되돌리기</button></div>
 <div id="prt"></div>
 
-<script src="app.js?v=140"></script>
+<script src="app.js?v=141"></script>
 </body>
 </html>
