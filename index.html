@@ -303,6 +303,7 @@ dialog.page h2{margin-top:6px}
 .vw-cafe .ochk{display:none!important}
 #logoutBtn{background:transparent!important;border:0!important;color:#5B3A24!important;font-weight:700!important;font-size:13px!important;text-decoration:underline;text-underline-offset:3px;padding:0 4px!important;min-height:36px!important}
 .lgR{cursor:pointer}.lgR:active{background:#F6EEE5}
+.cafeAdd{display:none}.vw-cafe .cafeAdd{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -329,6 +330,7 @@ dialog.page h2{margin-top:6px}
   <select id="sort" aria-label="정렬"><option value="recent" selected>최근 바뀐순</option><option value="status">부족 먼저</option><option value="name">이름순</option><option value="qty">수량 적은순</option></select>
   <button id="hoBtn" type="button" class="ho" hidden>품절 숨기기</button>
   <button id="lowBtn" type="button" class="ho">부족만 보기</button>
+  <button id="cafeAdd" type="button" class="pri cafeAdd">+ 재료 추가</button>
   <label class="ochk"><input type="checkbox" id="outChk">품절</label>
   <button id="offBtn" type="button" class="ho" hidden>비활성</button>
  </div>
@@ -525,6 +527,7 @@ dialog.page h2{margin-top:6px}
  <h3>서랍 재고와 카페 재고</h3>
  <p><b>서랍 재고</b>에는 매입·위탁 상품만, <b>카페 재고</b>에는 우유, 시럽, 컵 같은 카페 재료만 나와요. 서랍 재고는 품절(0개) 상품을 기본으로 숨기고(위 <b>품절</b> 체크로 보기), 카페 재고는 0개인 재료도 항상 보여요.</p>
  <p>카페 재고의 재료는 카페 원가 단가표와 연결돼 있어요. 정보 수정에서 단가·1개 용량을 고치면 원가 계산에도 반영돼요.</p>
+ <p>카페 재고 위쪽 <b>+ 재료 추가</b>로 새 재료나 부자재를 넣어요(분류에 '재료' 또는 '부자재', 단가와 1개 용량도 넣으면 원가 단가표에 같이 들어가요).</p>
  <p><b>카페 재고</b>는 판매·입고·폐기 구분 없이 수량만 맞춰요. 목록의 − / + 로 하나씩 고치거나, 재료 줄을 눌러 지금 수량을 바로 써 넣고 저장하면 돼요(수량 맞추기로 기록).</p>
 <h3>실제 재고와 숫자가 다를 때</h3>
  <ol><li>서랍 재고에서 상품 줄을 눌러요.</li><li>종류에서 <b>수량 맞추기</b>를 골라요.</li><li>실제로 센 개수를 넣고, 메모에 '실사' 같은 이유를 적고 저장해요.</li></ol>
@@ -588,6 +591,6 @@ dialog.page h2{margin-top:6px}
 <div id="undoBar" class="undoBar" hidden role="status"><span id="undoMsg"></span><button type="button" id="undoGo">되돌리기</button></div>
 <div id="prt"></div>
 
-<script src="app.js?v=122"></script>
+<script src="app.js?v=123"></script>
 </body>
 </html>
