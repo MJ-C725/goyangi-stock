@@ -272,6 +272,9 @@ dialog.page h2{margin-top:6px}
 #list .it{cursor:pointer}
 .ccRow input[inputmode],.ccR input[inputmode],.ccMf input[inputmode]{text-align:right}
 .cch span:not(:first-child){text-align:right}
+.ccRow>*,.ccR>*,.cch>*{min-width:0}.ccRow input,.ccR input{width:100%!important;min-width:0!important;box-sizing:border-box}
+.ccRow,.cch{grid-template-columns:minmax(0,1fr) 4.4em 5.4em 4em 2.4em!important;gap:5px!important}.ccR{grid-template-columns:minmax(0,1fr) 4.4em 5.4em 2.4em!important}
+.cch{font-size:12px;font-weight:700;color:#3b2a20}.cch span:first-child{padding-left:9px}.cch span:nth-child(2),.cch span:nth-child(3){text-align:right;padding-right:9px}.cch span:nth-child(4){text-align:right}
 </style>
 </head>
 <body>
