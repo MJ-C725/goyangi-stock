@@ -472,7 +472,7 @@ dialog.page h2{margin-top:6px}
  <div class="row"><label>정산월<input id="csMonth" type="month"></label><label>거래처<select id="csVendor"></select></label></div>
  <div class="row"><label>수수료율(%)<input id="csRate" type="number" readonly tabindex="-1"></label><label class="tpa" style="align-self:end"><input id="csVat" type="checkbox" disabled> 수수료 부가세(10%) 받기</label></div>
  <div class="row"><label>이메일<input id="csMail" type="email" readonly tabindex="-1" placeholder="거래처 관리에서 넣어요"></label></div>
- <details id="csMg"><summary>거래처 관리 (추가 · 수수료 · 이메일 · 계좌 · 비활성화)</summary><label class="csFromL">계좌·이메일 한 번에 넣기 (글 붙여넣기)<textarea id="csPaste" rows="4" placeholder="거래처 / 금액원&#10;은행 계좌번호 예금주(상호)&#10;이메일&#10;(거래처 사이는 빈 줄)"></textarea></label><div class="csTplH"><small class="sub">비어 있는 칸만 채워요. 이미 적힌 값은 그대로 둬요.</small><button type="button" id="csPasteGo" class="pri">넣기</button></div><label class="csFromL">메일 본문 (정산서 보낼 때 쓰는 글)<textarea id="csTpl" rows="7"></textarea></label><div class="csTplH"><small class="sub">{월} {거래처} {금액} 은 보낼 때 그 달, 거래처 이름, 최종 정산금액으로 바뀌어요.</small><button type="button" id="csTplReset">기본 문구로</button></div><label class="csFromL">우리 가게 이메일 (보내는 사람)<input id="csFrom" type="email" inputmode="email" placeholder="가게 이메일을 한 번 넣으면 기억해요"></label><label class="csFromL">메일 보내기 주소 (구글 Apps Script 웹 앱)<input id="csUrl" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec"></label><div id="csVl"></div>
+ <details id="csMg"><summary>거래처 관리 (추가 · 수수료 · 이메일 · 계좌 · 비활성화)</summary><label class="csFromL">메일 본문 (정산서 보낼 때 쓰는 글)<textarea id="csTpl" rows="7"></textarea></label><div class="csTplH"><small class="sub">{월} {거래처} {금액} 은 보낼 때 그 달, 거래처 이름, 최종 정산금액으로 바뀌어요.</small><button type="button" id="csTplReset">기본 문구로</button></div><label class="csFromL">우리 가게 이메일 (보내는 사람)<input id="csFrom" type="email" inputmode="email" placeholder="가게 이메일을 한 번 넣으면 기억해요"></label><label class="csFromL">메일 보내기 주소 (구글 Apps Script 웹 앱)<input id="csUrl" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec"></label><div id="csVl"></div>
  <div class="csAdd"><input id="csNew" placeholder="새 거래처(작가) 이름" aria-label="새 거래처 이름"><label class="csVr"><input id="csNewR" type="number" inputmode="decimal" min="0" max="100" step="any" value="30" aria-label="수수료율">%</label><label class="csVv"><input id="csNewT" type="checkbox" checked> 부가세 받기</label><button type="button" id="csNewGo">추가</button><input id="csNewE" type="email" inputmode="email" placeholder="이메일 (선택)" aria-label="새 거래처 이메일"><input id="csNewB" placeholder="입금 계좌 (선택)" aria-label="새 거래처 입금 계좌"></div></details>
  
  <div class="csTop"><button type="button" class="pri" id="csPrint">PDF 저장 · 인쇄</button><button type="button" id="csCopy">이 거래처 글로 복사</button><button type="button" id="csCopyAll">이번 달 전체 글로 복사</button><button type="button" id="csBodyCopy">메일 본문 복사</button><button type="button" id="csMonthly">월별 거래처 금액 보기</button></div>
@@ -583,7 +583,6 @@ dialog.page h2{margin-top:6px}
  <p><b>PDF 저장 · 인쇄</b>: 정산서 바로 위 큰 버튼이에요. 누르면 인쇄 창이 뜨고, 프린터를 <b>PDF로 저장</b>으로 고르면 PDF 파일로 받아져요.</p>
  <p><b>글로 복사</b>: '이 거래처 글로 복사'는 지금 고른 거래처만, '이번 달 전체 글로 복사'는 그 달 판매가 있는 거래처 전부를 아래처럼 복사해요. 업무 글에 그대로 붙여 넣으면 돼요.<br>거래처 / 최종금액원<br>은행 계좌번호 예금주(상호)<br>이메일</p>
  <p><b>메일 본문</b>: 거래처 관리 맨 위 '메일 본문' 칸에서 정산서 보낼 때 쓰는 글을 고쳐요. {월}, {거래처}, {금액} 은 저절로 그 달, 거래처 이름, 최종 정산금액으로 바뀌어요. 정산서 화면의 <b>메일 본문 복사</b>를 누르면 지금 거래처 기준으로 채워진 글이 복사되고, 메일로 보낼 때도 이 글이 들어가요. '기본 문구로'를 누르면 처음 문구로 돌아가요.</p>
- <p><b>계좌·이메일 한 번에 넣기</b>: 거래처 관리 맨 위 칸에 '글로 복사'와 같은 모양의 글(거래처 / 금액, 계좌, 이메일, 거래처 사이 빈 줄)을 붙여 넣고 <b>넣기</b>. 비어 있는 계좌·이메일만 채우고, 없는 거래처는 수수료 30%로 새로 추가해요.</p>
  <p>입금 계좌는 <b>거래처 관리</b>에서 거래처마다 '입금 계좌' 칸에 한 번 적어 두면 기억해요. 예: 국민 000000-00-000000 홍길동(상호)</p>
  <p><b>월별 거래처 금액 보기</b>: 연도를 고르면 달마다 거래처별 최종 정산금액이 나와요. 맨 위에는 한 해 동안 거래처별 합계가 있어요.</p>
 <h3>위탁 거래처(작가) 추가 · 계좌 · 비활성화</h3>
@@ -617,6 +616,6 @@ dialog.page h2{margin-top:6px}
 <div id="undoBar" class="undoBar" hidden role="status"><span id="undoMsg"></span><button type="button" id="undoGo">되돌리기</button></div>
 <div id="prt"></div>
 
-<script src="app.js?v=128"></script>
+<script src="app.js?v=129"></script>
 </body>
 </html>
