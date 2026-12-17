@@ -388,6 +388,55 @@ html :is(#cs,#cm,#cp,#ch,#cv,#cc,#set,#us,#bk,#tsDlg)[open] .row>label:not(.tpa)
 #bi .biD{grid-column:1/-1}
 }
 .csBot{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:6px!important}.csBot button{width:100%!important;min-width:0!important;min-height:46px;padding:8px 4px!important;font-size:14px;white-space:nowrap;margin:0!important}.csBot button[hidden]{display:none!important}
+
+/* PC 통일 레이아웃 */
+@media(min-width:1024px){
+html body{--pcw:1120px}
+html body header .wrap,html body nav .wrap,html body main .wrap,html body #app>.wrap{max-width:var(--pcw)!important;margin:0!important;padding-left:40px!important;padding-right:40px!important}
+html body header img.hlogo,html body header .hc1 h1{display:none!important}
+html body header .hx{min-height:0!important;padding:0!important;margin:0!important}
+html body header .sub#statusLine{font-size:12px}
+html body #vbar{padding:24px 0 12px!important}
+html body #vTitle{font-size:22px!important;font-weight:800!important}
+html body :is(dialog.page,dialog.pcPg)[open]>.dlg{max-width:var(--pcw)!important;margin:0!important;padding:24px 40px 48px!important}
+html body :is(dialog.page,dialog.pcPg)[open] h2{font-size:22px!important;font-weight:800!important;margin:0 0 6px!important}
+html body :is(dialog.page,dialog.pcPg)[open] .hp{max-width:none!important}
+/* 탭·기간 버튼: 작은 알약 모양 */
+html body :is(#tabs,#lbCat,#ccTabs,.cmQ){display:flex!important;flex-wrap:wrap;gap:6px!important;justify-content:flex-start!important;width:auto!important}
+html body :is(#tabs,#lbCat,#ccTabs,.cmQ)>button{flex:none!important;width:auto!important;min-width:72px;min-height:34px!important;height:34px;padding:0 16px!important;font-size:14px!important;border-radius:999px!important}
+/* 검색·정렬 줄 */
+html body #bar{display:flex!important;flex-wrap:wrap;gap:8px!important;align-items:center;grid-template-columns:none!important}
+html body #bar>*{flex:none!important;width:auto!important;grid-column:auto!important;min-height:36px!important;height:36px;margin:0!important}
+html body #bar>#q{width:340px!important}
+html body #bar>select{width:160px!important}
+html body #bar>button{padding:0 16px!important;font-size:14px!important;border-radius:8px!important}
+html body #bar>button[hidden]{display:none!important}
+html body #bar>#cafeAdd{margin-left:auto!important}
+html body #stats{display:flex!important;gap:6px!important;justify-content:flex-start!important;grid-template-columns:none!important}
+html body #stats>.st{flex:none!important;width:auto!important;min-width:84px;padding:4px 14px!important}
+html body #stats>.st[hidden]{display:none!important}
+html body :is(#tabs,#bar,#stats,#lbCat,#ccTabs,.cmQ,.cmAc)[hidden],html body:is(.vw-log,.vw-cafe) nav #tabs{display:none!important}
+html body :is(dialog.page,dialog.pcPg)[open] :is(.cmCopy,.bkB,label.btn,.cmAc,.csBot,.acts){justify-self:start!important;align-self:start}
+html body :is(dialog.page,dialog.pcPg)[open] .cmAc{justify-content:flex-start!important;width:auto!important}
+html body .logbar{display:flex!important;flex-wrap:wrap;gap:8px!important;align-items:center}
+html body .logbar[hidden]{display:none!important}
+html body #logBar :is(select,input){flex:none!important;width:170px!important;min-width:0!important;max-width:170px!important;height:34px}
+/* 큰 버튼 → 작은 버튼 */
+html body :is(dialog.page,dialog.pcPg)[open] :is(.cmAc,.cmCopy,.bkB,label.btn,#usAdd,#csNewGo,#tsGo,#ccTopAdd){width:auto!important;flex:none!important;min-height:36px!important;height:36px;padding:0 18px!important;font-size:14px!important;border-radius:8px!important;display:inline-flex!important;align-items:center;justify-content:center;grid-column:auto!important}
+html body :is(dialog.page,dialog.pcPg)[open] .cmAc{display:flex!important;gap:8px;padding:0!important;height:auto;justify-content:flex-start}
+html body :is(dialog.page,dialog.pcPg)[open] .cmAc>button{width:auto!important;flex:none!important;min-height:36px!important;padding:0 18px!important;font-size:14px!important;border-radius:8px!important}
+html body :is(dialog.page,dialog.pcPg)[open] .bkB{margin:4px 0 16px!important}
+/* 입력 한 줄 */
+html body .usAddR{display:flex!important;gap:8px;max-width:520px}
+html body .usAddR input{flex:1;height:36px;min-height:36px!important}
+html body .csAdd{display:flex!important;flex-wrap:wrap;gap:8px!important;align-items:center;grid-template-columns:none!important}
+html body .csAdd>*{grid-column:auto!important;margin:0!important}
+html body .csAdd>#csNew{width:220px!important;flex:none}
+html body .csAdd>#csNewE,html body .csAdd>#csNewB{width:220px!important;flex:none}
+html body .csAdd>#csNewGo{order:9}
+html body .csAdd input{height:36px;min-height:36px!important}
+html body #help .hpD{max-width:860px}
+}
 </style>
 </head>
 <body>
@@ -764,6 +813,6 @@ html :is(#cs,#cm,#cp,#ch,#cv,#cc,#set,#us,#bk,#tsDlg)[open] .row>label:not(.tpa)
 <div id="undoBar" class="undoBar" hidden role="status"><span id="undoMsg"></span><button type="button" id="undoGo">되돌리기</button></div>
 <div id="prt"></div>
 
-<script src="app.js?v=151"></script>
+<script src="app.js?v=152"></script>
 </body>
 </html>
