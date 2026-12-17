@@ -343,7 +343,9 @@ body{padding-left:240px}
 #home .sideSub button.on{color:#8B5E3C;font-weight:700}
 #home .hg button[data-go="cs"]::after{content:"⌄";grid-row:1/3;align-self:center;justify-self:end;font-size:16px;color:#a08b7a}
 #backBtn,dialog.page .pgBar{display:none!important}
-dialog.page[open]>.dlg{padding-top:28px!important}
+dialog.page[open]>.dlg{max-width:1100px!important;padding:28px 32px 40px!important}
+.wrap{max-width:none!important;padding:0 32px!important}
+#csHub .dlg>div:has(>[data-cs]){display:grid;grid-template-columns:1fr 1fr;gap:12px}
 body.vw .vbar{padding-top:4px}
 dialog.page[open],dialog.pcPg[open]{position:fixed!important;inset:0 0 0 240px!important;width:auto!important;max-width:none!important;height:100vh!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;z-index:30;overflow:auto;background:var(--bg)!important;padding:0}
 #bi .dlg{max-width:1100px;margin:0 auto;padding:20px 24px 40px}
@@ -730,6 +732,6 @@ dialog.page[open],dialog.pcPg[open]{position:fixed!important;inset:0 0 0 240px!i
 <div id="undoBar" class="undoBar" hidden role="status"><span id="undoMsg"></span><button type="button" id="undoGo">되돌리기</button></div>
 <div id="prt"></div>
 
-<script src="app.js?v=146"></script>
+<script src="app.js?v=147"></script>
 </body>
 </html>
