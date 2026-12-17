@@ -477,7 +477,6 @@ dialog.page h2{margin-top:6px}
  <div class="sub">재료·부자재 단가와 메뉴 레시피를 넣으면 원가와 원가율이 바로 계산돼요. 고치면 저절로 저장돼요.</div>
  <div class="seg" id="ccTabs"><button type="button" data-t="menu" class="on">메뉴 원가</button><button type="button" data-t="ing">재료 단가</button><button type="button" data-t="sub">부자재 단가</button></div>
  <div class="ccbar"><input id="ccQ" type="search" placeholder="메뉴나 재료 찾기" aria-label="찾기"><label class="btn" for="ccIn">엑셀로 넣기</label><input id="ccIn" type="file" hidden></div>
- <button type="button" id="ccToStock" class="ccTS">재료·부자재를 카페 재고에 올리기</button>
  <div id="ccInfo" class="sub"></div><div id="ccOut"></div><datalist id="ccIngL"></datalist><datalist id="ccSubL"></datalist>
  <div class="acts"><button type="button" id="ccClose">닫기</button></div>
 </form></dialog>
@@ -564,7 +563,7 @@ dialog.page h2{margin-top:6px}
  <p>메일은 가게 구글 계정에서 '고양이서랍' 이름으로 나가요. 답장과 참조는 <b>우리 가게 이메일</b>로 가요.</p>
 <h3>카페 원가</h3>
  <p>메뉴 › <b>카페 원가</b>. <b>재료 단가</b>·<b>부자재 단가</b> 탭에서 이름, 용량(수량), 금액을 넣으면 g당(개당) 원가가 나와요. <b>메뉴 원가</b> 탭에서 메뉴를 누르면 판매가, 재료와 g, 부자재와 개수를 고칠 수 있고 원가율이 바로 바뀌어요. 원가율 35%가 넘으면 빨갛게 보여요. 고치면 저절로 저장돼요.</p>
- <p><b>재료·부자재를 카페 재고에 올리기</b>를 누르면 재료 단가·부자재 단가 목록이 카페 재고에 수량 0으로 들어가요(분류: 재료/부자재, 단가와 1개 용량은 메모에). 카페 재고에 이미 같은 이름이 있으면 건너뛰어요. 이때 이미 있던 카페 재고도 모두 0개로 맞춰져요(수량 맞추기로 기록). 여러 번 눌러도 겹치지 않아요.</p>
+ <p>재료 단가·부자재 단가 목록은 카페 재고에도 들어가 있어요(분류: 재료/부자재).</p>
  <p>처음 한 번은 '엑셀로 넣기'로 식자재 원가율 엑셀을 넣으면 전부 채워져요. 그 뒤로는 앱에서만 고치면 돼요.</p>
  </details>
  <details class="hpD"><summary>도움 · 백업 · 계정</summary>
@@ -585,6 +584,6 @@ dialog.page h2{margin-top:6px}
 <div id="undoBar" class="undoBar" hidden role="status"><span id="undoMsg"></span><button type="button" id="undoGo">되돌리기</button></div>
 <div id="prt"></div>
 
-<script src="app.js?v=119"></script>
+<script src="app.js?v=120"></script>
 </body>
 </html>
