@@ -252,7 +252,7 @@
 <dialog id="dc" class="page"><form class="dlg" method="dialog"><div class="pgBar"><button type="button" class="pgBack" autofocus>‹ 메뉴</button></div>
  <h2>서랍 원가</h2>
  <div class="sub">매입 상품의 입고단가와 마진율이에요. 입고단가 칸을 고치면 바로 저장돼요. 주문 등록 때 <b>주문 총액</b>을 넣으면 저절로 채워져요.</div>
- <div class="ccbar"><input id="dcQ" type="search" placeholder="상품명·코드 찾기" aria-label="찾기"><select id="dcSort" aria-label="정렬"><option value="low">마진율 낮은순</option><option value="high">마진율 높은순</option><option value="name">이름순</option><option value="none">입고단가 없는 것</option></select><label class="btn" for="cstFile">예전 시트 원가 불러오기</label><input id="cstFile" class="fIn" type="file" accept=".xlsx,.xls,.csv" hidden></div>
+ <div class="ccbar"><input id="dcQ" type="search" placeholder="상품명·코드 찾기" aria-label="찾기"><select id="dcSort" aria-label="정렬"><option value="low">마진율 낮은순</option><option value="high">마진율 높은순</option><option value="name">이름순</option><option value="none">입고단가 없는 것</option></select></div>
  <div id="dcInfo" class="sub"></div>
  <div class="dcR dcH"><span>상품</span><span>판매가</span><span>입고단가</span><span>마진율</span></div>
  <div id="dcOut"></div><button type="button" class="more" id="dcMore" hidden>더 보기</button>
@@ -345,7 +345,6 @@
  <h3>입고단가 · 마진율 (매입 상품, 관리자만)</h3>
  <ol><li>입고 · 주문 등록 줄의 <b>주문 총액</b>에 그 상품에 낸 돈을 넣어요(주문 등록할 때 넣으면 돼요).</li><li><b>총액 ÷ 개수</b>가 입고단가로 계산되고, 판매가와 비교한 <b>마진율</b>이 줄 아래에 바로 보여요.</li><li><b>주문만 등록</b>이나 <b>입고 저장</b>을 누르면 입고단가가 저장돼요. 주문을 입고할 때는 총액이 자동으로 들어와요.</li></ol>
  <p class="sub">예전 시트처럼 메모에 <b>해외</b>가 들어가면 입고단가를 1.5배로 잡아요(배송·관세 몫). 입고단가는 가장 최근에 넣은 값으로 바뀌어요. 상품 줄에는 <b>마진 66%</b>처럼 보이고(30% 아래는 빨간색), 상품을 누르면 입고단가·마진 금액이 나와요. <b>정보 수정</b>에서 직접 고칠 수도 있고, 마진율 40%·60%일 때 가격도 알려 줘요.</p>
- <p class="sub">예전 시트 값 가져오기: 예전 재고 시트를 PC에서 열고 파일 › 다운로드 › <b>Microsoft Excel(.xlsx)</b>로 받은 뒤, 메뉴 › <b>서랍 원가</b>의 <b>예전 시트 원가 불러오기</b>로 고르면 코드(없으면 상품명)로 맞춰 채워요. 이미 넣은 값은 그대로 둬요.</p>
  <h3>새 상품 코드</h3>
  <p>새 매입 상품은 <b>CAT-000-001</b>부터 코드가 저절로 붙어요. 카페 재료·위탁 상품은 제품 바코드를 그대로 넣어요.</p>
  </details>
@@ -386,7 +385,7 @@
 
  <details class="hpD"><summary>서랍 원가</summary>
  <ol><li>메뉴 › <b>서랍 원가</b>(카페 원가 위)를 열어요.</li><li>매입 상품마다 판매가, 입고단가, 마진율이 보여요. 30% 아래는 빨간색이에요.</li><li>입고단가 칸을 고치면 바로 저장돼요.</li></ol>
- <p class="sub">위쪽에서 찾기, 정렬(마진율 낮은순·높은순·이름순·입고단가 없는 것)을 할 수 있어요. 예전 시트 원가는 같은 화면의 <b>예전 시트 원가 불러오기</b>로 넣어요. 관리자에게만 보여요.</p>
+ <p class="sub">위쪽에서 찾기, 정렬(마진율 낮은순·높은순·이름순·입고단가 없는 것)을 할 수 있어요. 관리자에게만 보여요.</p>
  </details>
  <details class="hpD"><summary>카페 원가</summary>
  <ol><li><b>메뉴 원가</b>에서 메뉴를 눌러 판매가, 재료, 부자재를 고쳐요.</li><li>원가와 원가율이 바로 나와요(35% 넘으면 빨강).</li><li>새 메뉴는 위쪽 <b>+ 메뉴 추가</b>.</li></ol>
@@ -427,6 +426,6 @@
 <div id="undoBar" class="undoBar" hidden role="status"><span id="undoMsg"></span><button type="button" id="undoGo">되돌리기</button></div>
 <div id="prt"></div>
 
-<script src="app.js?v=169"></script>
+<script src="app.js?v=170"></script>
 </body>
 </html>
