@@ -298,7 +298,7 @@
  <label>구분<select id="leType"></select></label>
  <label>메모<input id="leMemo"></label>
  <div class="sub">구분과 메모만 바뀌고 재고 수량은 그대로예요. 판매를 수량 맞추기로 바꾸면 판매·위탁 정산에서 빠져요.</div>
- <div class="acts"><button type="button" id="leClose">닫기</button><button type="button" id="leSave" class="pri">저장</button></div>
+ <div class="acts"><button type="button" id="leUndo" class="danger" hidden>미분류로 되돌리기</button><span style="flex:1"></span><button type="button" id="leClose">닫기</button><button type="button" id="leSave" class="pri">저장</button></div>
 </form></dialog>
 <dialog id="help" class="page"><form class="dlg" method="dialog"><div class="pgBar"><button type="button" class="pgBack" autofocus>‹ 메뉴</button></div>
  <h2>사용법</h2>
@@ -322,7 +322,8 @@
  <h3>품절·정렬</h3>
  <p>품절 상품은 위 <b>품절</b>에 체크하면 보여요. 정렬 칸에서 부족 먼저·이름순 등으로 바꿔요.</p>
  <h3>미분류 판매</h3>
- <p>오른쪽 위 <b>미분류 판매</b>를 눌러 어느 상품인지 골라 주세요.</p>
+ <p>오른쪽 위 <b>미분류 판매</b>를 눌러 어느 상품인지 고르고 <b>재고에서 ○개 빼기</b>를 누른 뒤, 확인 창에서 한 번 더 <b>확인</b>을 눌러요. <b>무시</b>도 한 번 더 물어봐요.</p>
+ <p class="sub">잘못 골랐으면: <b>입출고 기록</b>에서 메모가 "토스 판매 확인"인 줄을 눌러 <b>미분류로 되돌리기</b>. 뺀 수량이 다시 더해지고, 그 판매가 미분류 판매로 돌아오고, 그 이름 자동 연결도 풀려요. 그다음 맞는 상품을 다시 골라요.</p>
  </details>
 
  <details class="hpD"><summary>카페 재고</summary>
@@ -432,6 +433,6 @@
 <div id="undoBar" class="undoBar" hidden role="status"><span id="undoMsg"></span><button type="button" id="undoGo">되돌리기</button></div>
 <div id="prt"></div>
 
-<script src="app.js?v=173"></script>
+<script src="app.js?v=174"></script>
 </body>
 </html>
