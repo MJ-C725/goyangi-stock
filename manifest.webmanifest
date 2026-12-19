@@ -1,6 +1,6 @@
 {
-  "name": "고양이서랍 매장 관리",
-  "short_name": "고양이서랍",
+  "name": "서랍노트",
+  "short_name": "서랍노트",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
